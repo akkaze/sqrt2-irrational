@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>路线图：先看整条链 · √2 是无理数</title>
+<meta name="description" content="用 Lean 4 逐步证明 √2 不是有理数的中文教程。">
+<link rel="stylesheet" href="assets/site.css?v=20261225b">
+</head>
+<body>
+<div id="bar"></div>
+<div class="wrap">
+<nav class="side">
+  <a class="brand" href="index.html">√2 是无理数</a>
+  <div class="sub">Lean 4 证明 · 循序渐进的教程</div>
+  <div class="quote">「数学存于万物之中。」<span class="who">毕达哥拉斯</span></div>
+  <button class="navbtn" type="button" aria-expanded="false">目录 ▾</button>
+  <div class="navbody"><details class="navsec"><summary>I · 语言<span class="cnt">4</span></summary><ol><li><a class="" href="01-curry-howard.html">类型即命题：先弄懂这门语言的底层约定</a></li><li><a class="" href="02-types.html">Pi 与 Sigma：依赖类型的两大构造</a></li><li><a class="" href="03-inductive.html">归纳类型与递归：类型是怎么被定义出来的</a></li><li><a class="" href="04-notation.html">联结词、构造子与记号</a></li></ol></details><details class="navsec"><summary>II · 证明<span class="cnt">5</span></summary><ol><li><a class="" href="05-tactics.html">形式化证明与策略：把大目标拆成小目标</a></li><li><a class="" href="06-tactics-basic.html">拆与收：七个基本招式</a></li><li><a class="" href="07-tactics-structure.html">构造与判定：另外六个</a></li><li><a class="" href="08-mathlib.html">Mathlib 生态写法：rcases 与 rintro</a></li><li><a class="" href="09-lean-basics.html">先认清一段 Lean 代码的骨架</a></li></ol></details><details class="navsec"><summary>III · 工程<span class="cnt">2</span></summary><ol><li><a class="" href="10-engineering.html">工程结构：lake、文件与命名</a></li><li><a class="" href="11-trust.html">证明为什么可信：三条标准与三条公理</a></li></ol></details><details class="navsec" open><summary>IV · 应用<span class="cnt">9</span></summary><ol><li><a class="on" href="12-roadmap.html">路线图：先看整条链</a></li><li><a class="" href="13-goal.html">把「无理」翻译成一个方程</a></li><li><a class="" href="14-def.html">用「存在」工作：构造与解构</a></li><li><a class="" href="15-parity.html">非奇即偶：第一个归纳证明</a></li><li><a class="" href="16-exclusive.html">奇偶互斥：一条不等式就够</a></li><li><a class="" href="17-square.html">平方不改变奇偶</a></li><li><a class="" href="18-key.html">关键的一步：平方是偶数，底数就是偶数</a></li><li><a class="" href="19-descent.html">无限递降：为什么「更小的解」不可能存在</a></li><li><a class="" href="20-theorem.html">主定理：把引理接起来</a></li></ol></details><details class="navsec"><summary>V · 复盘<span class="cnt">2</span></summary><ol><li><a class="" href="21-map.html">回头看：整条链路与用到的招式</a></li><li><a class="" href="22-verify.html">自己验证：跑一遍，然后把它改坏</a></li></ol></details>
+  <div class="foot">
+    <a href="https://github.com/akkaze/sqrt2-irrational">源代码</a><br>
+    <a href="https://github.com/akkaze/sqrt2-irrational#readme">如何运行</a>
+  </div>
+  </div>
+</nav>
+<main>
+<article>
+<h1>路线图：先看整条链</h1>
+<p class="lede">正式动手之前，先看清终点与路径：主定理需要哪些引理，这些引理又各自需要什么。</p>
+<h2>依赖全景</h2>
+<figure><img src="assets/fig-15.svg" alt="引理依赖全景：从上到下是依赖方向，粉红节点是主定理" loading="lazy"><figcaption>引理依赖全景：从上到下是依赖方向，粉红节点是主定理</figcaption></figure>
+<ul>
+<li>箭头 <img class="eqi" src="assets/eqi-235.svg" alt="公式"> 表示「<img class="eqi" src="assets/eqi-236.svg" alt="公式"> 的证明引用了 <img class="eqi" src="assets/eqi-237.svg" alt="公式">」，所以<span class="hi">自上而下读就是自底向上建</span>。</li>
+<li>两条 <code>def</code> 是公共底座：<code>Even</code> 被 6 处引用、<code>Odd</code> 被 5 处引用。</li>
+<li><code>even_of_mul_self_even</code> 汇聚三条上游（非奇即偶、互斥、奇² 仍奇），是整个奇偶层的枢纽。</li>
+<li><code>even_mul_self</code> 那条支线<span class="hi">主定理并没有用到</span>，它是为完整性补的。</li>
+<li>依赖深度 7 层：记号 → 定义 → 基元引理 → 平方守恒 → 关键引理 → 核心事实 → 主定理。</li>
+</ul>
+<h2>每一层对应哪一章</h2>
+<table><thead><tr><th>层</th><th>产出</th><th>所在章</th></tr></thead><tbody><tr><td>记号</td><td><code>ℕ</code> 缩写</td><td>04 构造子与记号</td></tr><tr><td>定义</td><td><code>Even</code>、<code>Odd</code></td><td>14 用「存在」工作</td></tr><tr><td>基元引理</td><td>非奇即偶、奇偶互斥、奇² 仍奇</td><td>15、16、17</td></tr><tr><td>平方守恒</td><td><img class="eqi" src="assets/eqi-238.svg" alt="公式"> 与 <img class="eqi" src="assets/eqi-239.svg" alt="公式"> 同奇偶</td><td>17 平方不改变奇偶</td></tr><tr><td>关键引理</td><td>平方偶 ⇒ 根偶</td><td>18 关键的一步</td></tr><tr><td>核心事实</td><td>既约分数的平方 <img class="eqi" src="assets/eqi-240.svg" alt="公式"></td><td>19 无限递降</td></tr><tr><td>主定理</td><td><img class="eqi" src="assets/eqi-241.svg" alt="公式"> 不是分数</td><td>20 主定理</td></tr></tbody></table>
+<ul>
+<li>前两层是<strong>准备工作</strong>，中间三层是<strong>奇偶机器</strong>，后两层是<strong>收尾</strong>。</li>
+<li><span class="hi">这张表就是阅读顺序</span>：想跳到某一章，先确认它上面的行你都过了。</li>
+</ul>
+<h2>三种读法</h2>
+<p><strong>顺序读</strong>（推荐给第一次接触形式化的人）。逐章走，每章的产出都是下一章的原料。</p>
+<p><strong>倒着读</strong>（适合想先看结论的人）。先读 20 章的主定理，看它调用了什么，再回头补 19 章，如此往复。缺点是每一步都要往回跳。</p>
+<p><strong>跳读</strong>（适合只想要某一块的人）。三个入口：</p>
+<ul>
+<li>想学策略 → 05、06、07 三章自成一体；</li>
+<li>想学类型论 → 01、02、03 三章自成一体；</li>
+<li>只想知道「凭什么信」→ 11 章独立可读。</li>
+</ul>
+<h2>一个提醒</h2>
+<ul>
+<li>19 章（无限递降）是全篇<span class="hi">唯一需要「更小的解」这种整体论证</span>的地方，它比前面各章都绕。</li>
+<li>如果读到那里卡住，先回到 17 章确认平方守恒，再回 18 章确认关键引理——这两步错一处，递降就接不上。</li>
+<li>卡住时不要硬推：<span class="hi">依赖链的意义就在于，问题总能定位到下面某一层</span>。</li>
+</ul>
+</article>
+<nav class="pager"><a href="11-trust.html">← 证明为什么可信：三条标准与三条公理</a><a href="13-goal.html">把「无理」翻译成一个方程 →</a></nav>
+</main>
+</div>
+<script src="assets/site.js"></script>
+</body>
+</html>

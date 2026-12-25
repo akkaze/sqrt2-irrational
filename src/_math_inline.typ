@@ -267,6 +267,66 @@ $ x $
 #pagebreak()
 $ a = a $
 #pagebreak()
+$ n = 2k $
+#pagebreak()
+$ 0 = 2 dot 0 $
+#pagebreak()
+$ n = 2k $
+#pagebreak()
+$ n+1 = 2k+1 $
+#pagebreak()
+$ p $
+#pagebreak()
+$ p = 2a $
+#pagebreak()
+$ p = 2a $
+#pagebreak()
+$ q^2 = 2a^2 $
+#pagebreak()
+$ 2 != 0 $
+#pagebreak()
+$ 3 $
+#pagebreak()
+$ k = 1 $
+#pagebreak()
+$ A $
+#pagebreak()
+$ B $
+#pagebreak()
+$ A $
+#pagebreak()
+$ B $
+#pagebreak()
+$ A $
+#pagebreak()
+$ B $
+#pagebreak()
+$ x $
+#pagebreak()
+$ x $
+#pagebreak()
+$ P and Q $
+#pagebreak()
+$ P or Q $
+#pagebreak()
+$ P -> Q $
+#pagebreak()
+$ P $
+#pagebreak()
+$ Q $
+#pagebreak()
+$ not P $
+#pagebreak()
+$ P $
+#pagebreak()
+$ forall x, P x $
+#pagebreak()
+$ x $
+#pagebreak()
+$ exists x, P x $
+#pagebreak()
+$ a $
+#pagebreak()
 $ n $
 #pagebreak()
 $ a : "Nat" $
@@ -373,44 +433,6 @@ $ 4a^2 = 2q^2 $
 #pagebreak()
 $ n = 2k $
 #pagebreak()
-$ n = 2k $
-#pagebreak()
-$ 0 = 2 dot 0 $
-#pagebreak()
-$ n = 2k $
-#pagebreak()
-$ n+1 = 2k+1 $
-#pagebreak()
-$ p $
-#pagebreak()
-$ p = 2a $
-#pagebreak()
-$ p = 2a $
-#pagebreak()
-$ q^2 = 2a^2 $
-#pagebreak()
-$ 2 != 0 $
-#pagebreak()
-$ 3 $
-#pagebreak()
-$ k = 1 $
-#pagebreak()
-$ A $
-#pagebreak()
-$ B $
-#pagebreak()
-$ A $
-#pagebreak()
-$ B $
-#pagebreak()
-$ A $
-#pagebreak()
-$ B $
-#pagebreak()
-$ x $
-#pagebreak()
-$ x $
-#pagebreak()
 $ p $
 #pagebreak()
 $ n = 2k $
@@ -446,6 +468,20 @@ $ B $
 $ n $
 #pagebreak()
 $ p, q $
+#pagebreak()
+$ A -> B $
+#pagebreak()
+$ B $
+#pagebreak()
+$ A $
+#pagebreak()
+$ a^2 $
+#pagebreak()
+$ a $
+#pagebreak()
+$ != 2 $
+#pagebreak()
+$ sqrt(2) $
 #pagebreak()
 $ sqrt(2) $
 #pagebreak()

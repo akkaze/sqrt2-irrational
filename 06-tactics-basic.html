@@ -15,7 +15,7 @@
   <div class="sub">Lean 4 证明 · 循序渐进的教程</div>
   <div class="quote">「数学存于万物之中。」<span class="who">毕达哥拉斯</span></div>
   <button class="navbtn" type="button" aria-expanded="false">目录 ▾</button>
-  <div class="navbody"><details class="navsec"><summary>I · 语言<span class="cnt">3</span></summary><ol><li><a class="" href="01-curry-howard.html">类型即命题：先弄懂这门语言的底层约定</a></li><li><a class="" href="02-types.html">Pi 与 Sigma：依赖类型的两大构造</a></li><li><a class="" href="03-inductive.html">归纳类型与递归：类型是怎么被定义出来的</a></li></ol></details><details class="navsec" open><summary>II · 证明<span class="cnt">7</span></summary><ol><li><a class="" href="04-tactics.html">形式化证明与策略：把大目标拆成小目标</a></li><li><a class="on" href="05-tactics-basic.html">拆与收：七个基本招式</a></li><li><a class="" href="06-tactics-structure.html">构造与判定：另外六个</a></li><li><a class="" href="07-notation.html">构造子与记号：把「设」和「取」翻译成机制</a></li><li><a class="" href="08-mathlib.html">Mathlib 生态写法：rcases 与 rintro</a></li><li><a class="" href="09-lean-basics.html">先认清一段 Lean 代码的骨架</a></li><li><a class="" href="10-trust.html">证明为什么可信：三条标准与三条公理</a></li></ol></details><details class="navsec"><summary>III · 应用<span class="cnt">8</span></summary><ol><li><a class="" href="11-goal.html">把「无理」翻译成一个方程</a></li><li><a class="" href="12-def.html">用「存在」工作：构造与解构</a></li><li><a class="" href="13-parity.html">非奇即偶：第一个归纳证明</a></li><li><a class="" href="14-exclusive.html">奇偶互斥：一条不等式就够</a></li><li><a class="" href="15-square.html">平方不改变奇偶</a></li><li><a class="" href="16-key.html">关键的一步：平方是偶数，底数就是偶数</a></li><li><a class="" href="17-descent.html">无限递降：为什么「更小的解」不可能存在</a></li><li><a class="" href="18-theorem.html">主定理：把引理接起来</a></li></ol></details><details class="navsec"><summary>IV · 复盘<span class="cnt">2</span></summary><ol><li><a class="" href="19-map.html">回头看：整条链路与用到的招式</a></li><li><a class="" href="20-verify.html">自己验证：跑一遍，然后把它改坏</a></li></ol></details>
+  <div class="navbody"><details class="navsec"><summary>I · 语言<span class="cnt">4</span></summary><ol><li><a class="" href="01-curry-howard.html">类型即命题：先弄懂这门语言的底层约定</a></li><li><a class="" href="02-types.html">Pi 与 Sigma：依赖类型的两大构造</a></li><li><a class="" href="03-inductive.html">归纳类型与递归：类型是怎么被定义出来的</a></li><li><a class="" href="04-notation.html">联结词、构造子与记号</a></li></ol></details><details class="navsec" open><summary>II · 证明<span class="cnt">5</span></summary><ol><li><a class="" href="05-tactics.html">形式化证明与策略：把大目标拆成小目标</a></li><li><a class="on" href="06-tactics-basic.html">拆与收：七个基本招式</a></li><li><a class="" href="07-tactics-structure.html">构造与判定：另外六个</a></li><li><a class="" href="08-mathlib.html">Mathlib 生态写法：rcases 与 rintro</a></li><li><a class="" href="09-lean-basics.html">先认清一段 Lean 代码的骨架</a></li></ol></details><details class="navsec"><summary>III · 工程<span class="cnt">2</span></summary><ol><li><a class="" href="10-engineering.html">工程结构：lake、文件与命名</a></li><li><a class="" href="11-trust.html">证明为什么可信：三条标准与三条公理</a></li></ol></details><details class="navsec"><summary>IV · 应用<span class="cnt">9</span></summary><ol><li><a class="" href="12-roadmap.html">路线图：先看整条链</a></li><li><a class="" href="13-goal.html">把「无理」翻译成一个方程</a></li><li><a class="" href="14-def.html">用「存在」工作：构造与解构</a></li><li><a class="" href="15-parity.html">非奇即偶：第一个归纳证明</a></li><li><a class="" href="16-exclusive.html">奇偶互斥：一条不等式就够</a></li><li><a class="" href="17-square.html">平方不改变奇偶</a></li><li><a class="" href="18-key.html">关键的一步：平方是偶数，底数就是偶数</a></li><li><a class="" href="19-descent.html">无限递降：为什么「更小的解」不可能存在</a></li><li><a class="" href="20-theorem.html">主定理：把引理接起来</a></li></ol></details><details class="navsec"><summary>V · 复盘<span class="cnt">2</span></summary><ol><li><a class="" href="21-map.html">回头看：整条链路与用到的招式</a></li><li><a class="" href="22-verify.html">自己验证：跑一遍，然后把它改坏</a></li></ol></details>
   <div class="foot">
     <a href="https://github.com/akkaze/sqrt2-irrational">源代码</a><br>
     <a href="https://github.com/akkaze/sqrt2-irrational#readme">如何运行</a>
@@ -50,7 +50,7 @@
 <figure><img src="assets/fig-23.svg" alt="奇偶交替链：每加一次 1，奇偶互换，等式见证同步更新" loading="lazy"><figcaption>奇偶交替链：每加一次 1，奇偶互换，等式见证同步更新</figcaption></figure>
 <ul>
 <li>竖着读这条链：<strong>每加一次 1，奇偶就换一次</strong>，而每一步的等式见证都重新算过。</li>
-<li>链上的变形全部由 <code>rw</code> 完成：先 <code>rw</code> 把 <img class="eqi" src="assets/eqi-145.svg" alt="公式"> 里的 <img class="eqi" src="assets/eqi-146.svg" alt="公式"> 换成 <img class="eqi" src="assets/eqi-147.svg" alt="公式">，再整理成 <img class="eqi" src="assets/eqi-148.svg" alt="公式">。</li>
+<li>链上的变形全部由 <code>rw</code> 完成：先 <code>rw</code> 把 <img class="eqi" src="assets/eqi-175.svg" alt="公式"> 里的 <img class="eqi" src="assets/eqi-176.svg" alt="公式"> 换成 <img class="eqi" src="assets/eqi-177.svg" alt="公式">，再整理成 <img class="eqi" src="assets/eqi-178.svg" alt="公式">。</li>
 <li>这张图也解释了为什么 <code>even_or_odd</code> 的归纳只要处理「加一」这一种情况——<span class="hi">链的下一格完全由上一格决定</span>。</li>
 <p><strong>三个变体</strong>：</p>
 <li><code>rw [← l]</code>：反向。提公因子、把乘开的形式收回去，都靠它。</li>
@@ -123,7 +123,7 @@
 <li>①②③ 是<strong>数据</strong>：分子、分母；④⑤⑥ 是<strong>证据</strong>：非零、互质、平方等式。</li>
 <li><span class="hi">一个模式 <code>⟨p, q, hq, hcop, hsq⟩</code> 就能一次拿下全部六行</span>，不必写六次 <code>intro</code>。</li>
 <li>顺序必须与 <code>∃ p, ∃ q, A₀ ∧ A₁ ∧ A₂</code> 的分量顺序严格一致。</li>
-<li>目标看着是「不等于」，其实是一条蕴含：<span class="hi"><img class="eqi" src="assets/eqi-149.svg" alt="公式"> 就是 <img class="eqi" src="assets/eqi-150.svg" alt="公式"></span>。</li>
+<li>目标看着是「不等于」，其实是一条蕴含：<span class="hi"><img class="eqi" src="assets/eqi-179.svg" alt="公式"> 就是 <img class="eqi" src="assets/eqi-180.svg" alt="公式"></span>。</li>
 <li><code>intro p hp</code> 一口气搬进两个前提：一个数 <code>p</code>、一条等式 <code>hp</code>；搬完后目标只剩 <code>False</code>。</li>
 <li>剩下的事只有一件：用这些前提把矛盾找出来。</li>
 <p><strong>纸面说法</strong>：「反证：设……」「任取……」</p>
@@ -163,7 +163,7 @@
 | inl hn =&gt; <span class="k">exact</span> hn
 | inr hn =&gt; <span class="k">exact</span> (even_ne_odd h (odd_mul_self hn)).elim</code></pre>
 <ul>
-<li><code>inl</code> 那一支拿到「<img class="eqi" src="assets/eqi-151.svg" alt="公式"> 是偶数」，直接交差；<code>inr</code> 那一支拿到「<img class="eqi" src="assets/eqi-152.svg" alt="公式"> 是奇数」，与已知矛盾。</li>
+<li><code>inl</code> 那一支拿到「<img class="eqi" src="assets/eqi-181.svg" alt="公式"> 是偶数」，直接交差；<code>inr</code> 那一支拿到「<img class="eqi" src="assets/eqi-182.svg" alt="公式"> 是奇数」，与已知矛盾。</li>
 <li><span class="hi">两支都处理完，目标才算闭合</span>；漏一支会报 <code>unsolved goals</code>。</li>
 <p><strong>纸面说法</strong>：「分两种情形讨论」。</p>
 </ul>
@@ -172,20 +172,20 @@
 <p><strong>用法</strong>：<code>obtain ⟨a, ha⟩ := h</code>。</p>
 <p><strong>机制</strong>：</p>
 <ul>
-<li>一个 <code>∃ k, P k</code> 的证明，结构上就是一个依赖对：第一个分量是<strong>见证</strong>（那个具体的 <img class="eqi" src="assets/eqi-153.svg" alt="公式">），第二个分量是「这个 <img class="eqi" src="assets/eqi-154.svg" alt="公式"> 满足 <img class="eqi" src="assets/eqi-155.svg" alt="公式">」的证明。</li>
+<li>一个 <code>∃ k, P k</code> 的证明，结构上就是一个依赖对：第一个分量是<strong>见证</strong>（那个具体的 <img class="eqi" src="assets/eqi-183.svg" alt="公式">），第二个分量是「这个 <img class="eqi" src="assets/eqi-184.svg" alt="公式"> 满足 <img class="eqi" src="assets/eqi-185.svg" alt="公式">」的证明。</li>
 <li><code>⟨a, ha⟩</code> 这种尖括号模式就是按分量拆：<code>a</code> 接住见证，<code>ha</code> 接住证据。</li>
 <li>它等价于 <code>cases h with | intro a ha =&gt; ...</code>，只是写起来更贴近纸面。</li>
 <p><strong>本项目的实例</strong>：</p>
 </ul>
 <pre data-lang="lean"><code><span class="k">obtain</span> ⟨a, ha⟩ := even_of_mul_self_even hsq</code></pre>
 <ul>
-<li>从「<img class="eqi" src="assets/eqi-156.svg" alt="公式"> 是偶数」里取出见证 <code>a</code> 和等式 <code>ha : p = 2 * a</code>。</li>
-<li>这一步就是纸面上的<span class="hi">「设 <img class="eqi" src="assets/eqi-157.svg" alt="公式">」</span>，一句话换一条命令。</li>
+<li>从「<img class="eqi" src="assets/eqi-186.svg" alt="公式"> 是偶数」里取出见证 <code>a</code> 和等式 <code>ha : p = 2 * a</code>。</li>
+<li>这一步就是纸面上的<span class="hi">「设 <img class="eqi" src="assets/eqi-187.svg" alt="公式">」</span>，一句话换一条命令。</li>
 <li>后面所有推导都建立在这个 <code>a</code> 上，<span class="hi">没见过 <code>a</code> 就无法往下算</span>——这正是「见证」的意思：它必须被真正取出来。</li>
 <p><strong>与 <code>cases</code> 的分工</strong>：</p>
 </ul>
-<table><thead><tr><th></th><th><code>cases</code></th><th><code>obtain</code></th></tr></thead><tbody><tr><td>面对</td><td><code>∨</code>、归纳类型的枚举</td><td><code>∃</code>（或 <code>Σ</code>）这种带数据的结构</td></tr><tr><td>产生</td><td>多个分支</td><td>一个分支、多个绑定</td></tr><tr><td>纸面</td><td>「分情形」</td><td>「设 <img class="eqi" src="assets/eqi-158.svg" alt="公式">」</td></tr></tbody></table>
-<p><strong>纸面说法</strong>：「设 <img class="eqi" src="assets/eqi-159.svg" alt="公式">」「取出它的商」「存在某个 <img class="eqi" src="assets/eqi-160.svg" alt="公式">，取它」。</p>
+<table><thead><tr><th></th><th><code>cases</code></th><th><code>obtain</code></th></tr></thead><tbody><tr><td>面对</td><td><code>∨</code>、归纳类型的枚举</td><td><code>∃</code>（或 <code>Σ</code>）这种带数据的结构</td></tr><tr><td>产生</td><td>多个分支</td><td>一个分支、多个绑定</td></tr><tr><td>纸面</td><td>「分情形」</td><td>「设 <img class="eqi" src="assets/eqi-188.svg" alt="公式">」</td></tr></tbody></table>
+<p><strong>纸面说法</strong>：「设 <img class="eqi" src="assets/eqi-189.svg" alt="公式">」「取出它的商」「存在某个 <img class="eqi" src="assets/eqi-190.svg" alt="公式">，取它」。</p>
 <h2>induction：归纳</h2>
 <p><strong>一句话</strong>：对自然数按 <code>0</code> 与 <code>n + 1</code> 两个构造子分情形，归纳步额外得到归纳假设。</p>
 <p><strong>用法</strong>：<code>induction n with | zero =&gt; … | succ n ih =&gt; …</code>。</p>
@@ -196,10 +196,10 @@
 <li>主证明用的是<strong>强归纳</strong>：<code>induction q using Nat.strongRecOn</code>，归纳假设变成「所有小于 <code>q</code> 的都成立」，因为解是<span class="hi">直接减半</span>而不是减一。</li>
 </ul>
 <aside class="note warn"><b>常见坑</b><p>归纳变量如果在目标里已经被别的假设「钉死」，归纳会失效或变得没用——需要先用 <code>revert</code> 把它放回目标。</p></aside>
-<p><strong>纸面说法</strong>：「对 <img class="eqi" src="assets/eqi-161.svg" alt="公式"> 归纳。基例……归纳步假设……」</p>
+<p><strong>纸面说法</strong>：「对 <img class="eqi" src="assets/eqi-191.svg" alt="公式"> 归纳。基例……归纳步假设……」</p>
 <p>这七个招式到这里。下一章看剩下八个：它们不直接推进数学，而是<span class="hi">把证明组织得更像一篇可以读的文章</span>。</p>
 </article>
-<nav class="pager"><a href="04-tactics.html">← 形式化证明与策略：把大目标拆成小目标</a><a href="06-tactics-structure.html">构造与判定：另外六个 →</a></nav>
+<nav class="pager"><a href="05-tactics.html">← 形式化证明与策略：把大目标拆成小目标</a><a href="07-tactics-structure.html">构造与判定：另外六个 →</a></nav>
 </main>
 </div>
 <script src="assets/site.js"></script>

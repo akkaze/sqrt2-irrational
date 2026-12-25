@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>工程结构：lake、文件与命名 · √2 是无理数</title>
+<meta name="description" content="用 Lean 4 逐步证明 √2 不是有理数的中文教程。">
+<link rel="stylesheet" href="assets/site.css?v=20261225b">
+</head>
+<body>
+<div id="bar"></div>
+<div class="wrap">
+<nav class="side">
+  <a class="brand" href="index.html">√2 是无理数</a>
+  <div class="sub">Lean 4 证明 · 循序渐进的教程</div>
+  <div class="quote">「数学存于万物之中。」<span class="who">毕达哥拉斯</span></div>
+  <button class="navbtn" type="button" aria-expanded="false">目录 ▾</button>
+  <div class="navbody"><details class="navsec"><summary>I · 语言<span class="cnt">4</span></summary><ol><li><a class="" href="01-curry-howard.html">类型即命题：先弄懂这门语言的底层约定</a></li><li><a class="" href="02-types.html">Pi 与 Sigma：依赖类型的两大构造</a></li><li><a class="" href="03-inductive.html">归纳类型与递归：类型是怎么被定义出来的</a></li><li><a class="" href="04-notation.html">联结词、构造子与记号</a></li></ol></details><details class="navsec"><summary>II · 证明<span class="cnt">5</span></summary><ol><li><a class="" href="05-tactics.html">形式化证明与策略：把大目标拆成小目标</a></li><li><a class="" href="06-tactics-basic.html">拆与收：七个基本招式</a></li><li><a class="" href="07-tactics-structure.html">构造与判定：另外六个</a></li><li><a class="" href="08-mathlib.html">Mathlib 生态写法：rcases 与 rintro</a></li><li><a class="" href="09-lean-basics.html">先认清一段 Lean 代码的骨架</a></li></ol></details><details class="navsec" open><summary>III · 工程<span class="cnt">2</span></summary><ol><li><a class="on" href="10-engineering.html">工程结构：lake、文件与命名</a></li><li><a class="" href="11-trust.html">证明为什么可信：三条标准与三条公理</a></li></ol></details><details class="navsec"><summary>IV · 应用<span class="cnt">9</span></summary><ol><li><a class="" href="12-roadmap.html">路线图：先看整条链</a></li><li><a class="" href="13-goal.html">把「无理」翻译成一个方程</a></li><li><a class="" href="14-def.html">用「存在」工作：构造与解构</a></li><li><a class="" href="15-parity.html">非奇即偶：第一个归纳证明</a></li><li><a class="" href="16-exclusive.html">奇偶互斥：一条不等式就够</a></li><li><a class="" href="17-square.html">平方不改变奇偶</a></li><li><a class="" href="18-key.html">关键的一步：平方是偶数，底数就是偶数</a></li><li><a class="" href="19-descent.html">无限递降：为什么「更小的解」不可能存在</a></li><li><a class="" href="20-theorem.html">主定理：把引理接起来</a></li></ol></details><details class="navsec"><summary>V · 复盘<span class="cnt">2</span></summary><ol><li><a class="" href="21-map.html">回头看：整条链路与用到的招式</a></li><li><a class="" href="22-verify.html">自己验证：跑一遍，然后把它改坏</a></li></ol></details>
+  <div class="foot">
+    <a href="https://github.com/akkaze/sqrt2-irrational">源代码</a><br>
+    <a href="https://github.com/akkaze/sqrt2-irrational#readme">如何运行</a>
+  </div>
+  </div>
+</nav>
+<main>
+<article>
+<h1>工程结构：lake、文件与命名</h1>
+<p class="lede">前面讲的都是一段代码怎么写。这一章讲一个工程怎么放：文件怎么分、依赖怎么连、命令怎么跑。</p>
+<h2>一个 Lean 工程的最小形状</h2>
+<pre data-lang=""><code>sqrt2-irrational/
+├── lakefile.toml
+├── lean-toolchain
+└── IrrationalTwo/
+    ├── Basic.lean
+    ├── Parity.lean
+    ├── SqrtTwo.lean
+    └── Tutorial.lean</code></pre>
+<ul>
+<li><code>lakefile.toml</code> 声明工程名、版本与依赖。本项目没有 <code>require mathlib</code>，<span class="hi">唯一依赖就是 Lean 内核</span>。</li>
+<li><code>lean-toolchain</code> 只写一行，锁定编译器版本，例如 <code>leanprover/lean4:v4.7.0</code>。换机器时版本不会漂。</li>
+<li><code>IrrationalTwo/</code> 是源码目录，目录名同时充当命名空间的一部分。</li>
+</ul>
+<h2>四个文件的分工</h2>
+<table><thead><tr><th>文件</th><th>内容</th><th>依赖</th></tr></thead><tbody><tr><td><code>Basic.lean</code></td><td><code>Even</code>、<code>Odd</code> 的定义与最基础引理</td><td>无</td></tr><tr><td><code>Parity.lean</code></td><td>非奇即偶、奇偶互斥、平方保持奇偶</td><td><code>Basic</code></td></tr><tr><td><code>SqrtTwo.lean</code></td><td>关键引理、无限递降、主定理</td><td><code>Parity</code></td></tr><tr><td><code>Tutorial.lean</code></td><td>教程里出现的每个小例子</td><td>以上全部</td></tr></tbody></table>
+<ul>
+<li>依赖是一条直线：<code>Basic → Parity → SqrtTwo</code>。<span class="hi">没有循环 import，Lean 也不允许</span>。</li>
+<li>这样分的好处是改一处只重编下游：改 <code>Basic</code> 要全编，改 <code>Tutorial</code> 只编它自己。</li>
+</ul>
+<h2>import 与命名空间</h2>
+<p>每个文件开头两行：</p>
+<pre data-lang="lean"><code><span class="k">import</span> <span class="t">IrrationalTwo</span>.<span class="t">Basic</span>
+
+<span class="k">namespace</span> <span class="t">IrrationalTwo</span></code></pre>
+<ul>
+<li><code>import</code> 带完整路径，用点分隔，不带 <code>.lean</code> 后缀。</li>
+<li><code>namespace</code> 让名字自动加前缀：文件里写 <code>even_or_odd</code>，外部看到的是 <code>IrrationalTwo.even_or_odd</code>。</li>
+<li>同一命名空间下引用自家引理不用写前缀；跨文件引用要看是否 <code>open</code> 了该命名空间。</li>
+</ul>
+<aside class="note"><b>文件与命名空间可以不同名</b><p>目录 <code>IrrationalTwo/</code> 加文件名 <code>Basic.lean</code>，模块名是 <code>IrrationalTwo.Basic</code>，而 <code>namespace</code> 里写什么由人决定。本项目让两者一致，<span class="hi">因为不一致时读代码的负担全落在人身上</span>。</p></aside>
+<h2>三个命令</h2>
+<pre data-lang="bash"><code>lake build              # 编译整个工程
+lake env lean file.lean # 单独检查一个文件
+lake clean              # 清掉构建产物</code></pre>
+<ul>
+<li><code>lake build</code> 是最终验证：<span class="hi">它跑完没有报错，才谈得上「证明通过」</span>。</li>
+<li>改一行代码后重跑，Lake 只重编受影响的部分；第一次编译慢，之后是秒级。</li>
+<li>在编辑器里保存文件时会自动检查，但那只影响显示，<span class="hi">结论仍以 <code>lake build</code> 为准</span>。</li>
+</ul>
+<h2>命名约定</h2>
+<ul>
+<li>命题用陈述式：<code>even_or_odd</code>、<code>no_square_is_twice_square</code>，读名字就知道在说什么。</li>
+<li><span class="hi">不要用 <code>lemma1</code>、<code>aux</code> 这种名字</span>——两个月后自己也要靠名字回忆。</li>
+<li>假设名短、引理名长：假设是临时的（<code>h</code>、<code>hk</code>、<code>hsq</code>），引理要被反复引用。</li>
+<li>一条实用判断：如果一个引理的名字需要看代码才能懂，这个名字就该改。</li>
+</ul>
+</article>
+<nav class="pager"><a href="09-lean-basics.html">← 先认清一段 Lean 代码的骨架</a><a href="11-trust.html">证明为什么可信：三条标准与三条公理 →</a></nav>
+</main>
+</div>
+<script src="assets/site.js"></script>
+</body>
+</html>
