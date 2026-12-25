@@ -231,7 +231,8 @@ h3.subgrp{font-size:13px;color:#5b7186;font-weight:600;letter-spacing:.05em;marg
 
 /* 手机端：目录按钮调出抽屉 */
 .drawer-head{display:none}
-#navmask{display:none;position:fixed;inset:0;background:rgba(18,34,50,.42);z-index:29}
+/* 抽屉住在 nav.side 的层叠上下文里（z-index:8），遮罩必须排在它下面，否则会挡住点击 */
+#navmask{display:none;position:fixed;inset:0;background:rgba(18,34,50,.42);z-index:7}
 #navmask.on{display:block}
 @media (max-width:900px){
   .navbody ol li a{font-size:14px;padding:6px 10px}
