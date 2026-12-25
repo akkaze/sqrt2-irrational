@@ -2,9 +2,9 @@
   --ink:#1b2430; --muted:#5d6b7a; --line:#e2e6ec; --line-strong:#cbd3dd;
   --accent:#1f4e79; --accent-soft:#eaf1f8; --bg:#fbfbf9; --card:#ffffff;
   --code-bg:#f4f6f8; --key:#7d3c98; --ok:#1e7145; --warn:#b03a2e;
-  --mono:Consolas,"Cascadia Mono","SF Mono",Menlo,"DejaVu Sans Mono","Noto Sans Mono CJK SC",monospace;
+  --mono:"Courier New","Cascadia Mono",Consolas,"DejaVu Sans Mono","Noto Sans Mono CJK SC",monospace;
   --sans:"Microsoft YaHei","PingFang SC","Noto Sans CJK SC","Hiragino Sans GB",system-ui,sans-serif;
-  --kai:"KaiTi","STKaiti","Kaiti SC","楷体","Noto Serif CJK SC",serif;
+  --kai:"FangSong","STFangsong","FangSong_GB2312","仿宋","Noto Serif CJK SC",serif;
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}

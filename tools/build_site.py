@@ -91,7 +91,7 @@ def lean_highlight(code: str) -> str:
 
 D2_FONT_CSS = (
     '<style>text,text.text,text.text-bold,text.text-italic{'
-    'font-family:KaiTi,STKaiti,"Kaiti SC","楷体","Noto Serif CJK SC",'
+    'font-family:FangSong,STFangsong,"FangSong_GB2312","仿宋","Noto Serif CJK SC",'
     '"Source Han Serif SC",serif !important}</style>'
 )
 
