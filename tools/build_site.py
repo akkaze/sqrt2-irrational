@@ -142,6 +142,15 @@ class Converter:
         self.blocks = []     # 行间公式
         self.inlines = []    # 行内公式
         self.codes = []      # 代码块
+        self.heads = []      # 本页二三级标题 (level, 纯文本)
+
+    @staticmethod
+    def plain(text: str) -> str:
+        """标题转侧栏文本：去掉行内公式占位与各类标记。"""
+        text = re.sub(r"\x00EQI\d+\x00", "", text)
+        text = re.sub(r"`([^`]+)`", r"\1", text)
+        text = re.sub(r"==|\*\*|!!|\^\^|%%", "", text)
+        return text.strip()
 
     # ---------- 行内 ----------
     def inline(self, text: str) -> str:
@@ -248,7 +257,12 @@ class Converter:
                 flush()
                 close_lists()
                 lv = len(m.group(1))
-                out.append(f"<h{lv}>{self.inline(m.group(2))}</h{lv}>")
+                text = m.group(2)
+                hid = ""
+                if lv in (2, 3):
+                    self.heads.append((lv, self.plain(text)))
+                    hid = f' id="s{len(self.heads)}"'
+                out.append(f"<h{lv}{hid}>{self.inline(text)}</h{lv}>")
                 i += 1
                 continue
 
@@ -345,7 +359,7 @@ PAGE = """<!DOCTYPE html>
 <meta name="description" content="用 Lean 4 逐步证明 √2 不是有理数的中文教程。">
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta name="build" content="{build}">
-<link rel="stylesheet" href="assets/site.css?v=20261226a">
+<link rel="stylesheet" href="assets/site.css?v=20261226b">
 </head>
 <body>
 <div id="bar"></div>
@@ -354,8 +368,10 @@ PAGE = """<!DOCTYPE html>
   <a class="brand" href="index.html">√2 是无理数</a>
   <div class="sub">Lean 4 证明 · 循序渐进的教程</div>
   <div class="quote">「数学存于万物之中。」<span class="who">毕达哥拉斯</span></div>
-  <button class="navbtn" type="button" aria-expanded="false">目录 ▾</button>
-  <div class="navbody">{nav}
+  <button class="navbtn" type="button" aria-expanded="false" aria-controls="navbody">目录 ▾</button>
+  <div class="navbody" id="navbody">
+  <div class="drawer-head"><span>目录</span><button class="drawer-close" type="button" aria-label="关闭目录">×</button></div>
+  {nav}
   <div class="foot">
     <a href="https://github.com/akkaze/sqrt2-irrational">源代码</a><br>
     <a href="https://github.com/akkaze/sqrt2-irrational#readme">如何运行</a>
@@ -369,7 +385,8 @@ PAGE = """<!DOCTYPE html>
 <nav class="pager">{prev}{next}</nav>
 </main>
 </div>
-<script src="assets/site.js?v=20261226a"></script>
+<div id="navmask"></div>
+<script src="assets/site.js?v=20261226b"></script>
 </body>
 </html>
 """
@@ -393,7 +410,9 @@ def main():
         m = re.search(r"^#\s+(.+)$", raw, re.M)
         title = m.group(1).strip() if m else f.stem
         slug = "index" if f.stem.startswith("00-") else f.stem
-        pages.append((slug, title, conv.convert(raw)))
+        conv.heads = []
+        body = conv.convert(raw)
+        pages.append((slug, title, body, list(conv.heads)))
 
     # 占位符里的编号就是全局公式序号
     def fix_eq(body):
@@ -426,12 +445,27 @@ def main():
         d2s += 1
 
     total = len(pages)
-    for idx, (slug, title, body) in enumerate(pages):
+    for idx, (slug, title, body, _heads) in enumerate(pages):
         body = fix_eq(body)
+
         def _link(item):
-            _s, _t, _ = item
+            _s, _t, _b, _h = item
             short = _t.split("：")[0].split(":")[0]
-            return f'<li><a class="{"on" if _s == slug else ""}" href="{_s}.html">{short}</a></li>'
+            cur = _s == slug
+            cls = "on" if cur else ""
+            if not _h:
+                return (f'<li class="pg"><div class="pgrow">'
+                        f'<a class="{cls}" href="{_s}.html">{short}</a></div></li>')
+            subs = []
+            for k, (lv, _txt) in enumerate(_h, 1):
+                href = f"#s{k}" if cur else f"{_s}.html#s{k}"
+                subs.append(f'<li class="lv{lv}"><a href="{href}">{html.escape(_txt)}</a></li>')
+            return (f'<li class="pg has-sub{" open" if cur else ""}">'
+                    f'<div class="pgrow"><a class="{cls}" href="{_s}.html">{short}</a>'
+                    f'<button class="caret" type="button" aria-expanded="{"true" if cur else "false"}" '
+                    f'aria-label="展开 {html.escape(short)} 的子章节"></button></div>'
+                    f'<ol class="subs">{"".join(subs)}</ol></li>')
+
         SECTIONS = [("I · 语言", ("01", "02", "03", "04")),
                     ("II · 证明", ("05", "06", "07", "08", "09")),
                     ("III · 工程", ("10", "11")),
@@ -443,7 +477,7 @@ def main():
             if not items:
                 continue
             nav += (f'<div class="navsec"><div class="grp">{grp}'
-                    f'<span class="cnt">{len(items)}</span></div><ol>'
+                    f'<span class="cnt">{len(items)}</span></div><ol class="pages">'
                     + "".join(_link(p) for p in items) + '</ol></div>')
         prev = (f'<a href="{pages[idx - 1][0]}.html">← {pages[idx - 1][1]}</a>'
                 if idx > 0 else '<span class="ph">←</span>')
