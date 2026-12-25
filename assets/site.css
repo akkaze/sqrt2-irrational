@@ -71,7 +71,7 @@ button.copy{
 pre:hover button.copy{opacity:1}
 figure{margin:26px 0}
 figure img{width:100%;height:auto;display:block}
-figure img[src$=".svg"]{width:auto;max-width:100%;margin:0 auto;background:#fff;border:1px solid var(--line);border-radius:6px;padding:12px}
+figure img[src$=".svg"]{width:auto;max-width:min(100%,540px);max-height:600px;margin:0 auto;background:#fff;border:1px solid var(--line);border-radius:6px;padding:10px}
 figcaption{margin-top:9px;font-size:13px;color:var(--muted);text-align:center}
 img.eqi{height:1.18em;vertical-align:-.24em;margin:0 .1em}
 div.eqb{margin:22px 0;text-align:center}
@@ -114,7 +114,7 @@ aside.note p:last-child{margin-bottom:0}
   nav.side .foot{margin-top:14px;border-top:0;padding-top:0}
   main{padding:34px 20px 70px}
   h1{font-size:26px}
-  figure img[src$=".svg"]{padding:6px}
+  figure img[src$=".svg"]{padding:6px;max-width:100%;max-height:70vh}
 }
 @media print{
   nav.side,.pager,#bar,button.copy{display:none}
