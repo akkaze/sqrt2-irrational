@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mathlib 生态写法：rcases 与 rintro · √2 是无理数</title>
+<meta name="description" content="用 Lean 4 逐步证明 √2 不是有理数的中文教程。">
+<link rel="stylesheet" href="assets/site.css?v=20261225b">
+</head>
+<body>
+<div id="bar"></div>
+<div class="wrap">
+<nav class="side">
+  <a class="brand" href="index.html">√2 是无理数</a>
+  <div class="sub">Lean 4 证明 · 循序渐进的教程</div>
+  <div class="quote">「数学存于万物之中。」<span class="who">毕达哥拉斯</span></div>
+  <button class="navbtn" type="button" aria-expanded="false">目录 ▾</button>
+  <div class="navbody"><div class="grp">上篇 · 基础</div><ol><li><a class="" href="index.html">√2 是无理数</a></li><li><a class="" href="01-curry-howard.html">类型即命题：先弄懂这门语言的底层约定</a></li><li><a class="" href="02-types.html">Pi 类型与 Prop 宇宙：Lean 里所有东西的归属</a></li><li><a class="" href="03-tactics.html">形式化证明与策略：把大目标拆成小目标</a></li><li><a class="" href="04-tactics-basic.html">拆与收：七个基本招式</a></li><li><a class="" href="05-tactics-structure.html">构造与判定：另外六个</a></li><li><a class="on" href="06-mathlib.html">Mathlib 生态写法：rcases 与 rintro</a></li><li><a class="" href="07-notation.html">构造子与记号：把「设」和「取」翻译成机制</a></li><li><a class="" href="08-lean-basics.html">先认清一段 Lean 代码的骨架</a></li></ol><div class="grp">下篇 · 应用</div><ol><li><a class="" href="09-goal.html">把「无理」翻译成一个方程</a></li><li><a class="" href="10-def.html">用「存在」工作：构造与解构</a></li><li><a class="" href="11-parity.html">非奇即偶：第一个归纳证明</a></li><li><a class="" href="12-exclusive.html">奇偶互斥：一条不等式就够</a></li><li><a class="" href="13-square.html">平方不改变奇偶</a></li><li><a class="" href="14-key.html">关键的一步：平方是偶数，底数就是偶数</a></li><li><a class="" href="15-descent.html">无限递降：为什么「更小的解」不可能存在</a></li><li><a class="" href="16-theorem.html">主定理：把引理接起来</a></li><li><a class="" href="17-trust.html">证明为什么可信：三条标准与三条公理</a></li><li><a class="" href="18-map.html">回头看：整条链路与用到的招式</a></li><li><a class="" href="19-verify.html">自己验证：跑一遍，然后把它改坏</a></li></ol>
+  <div class="foot">
+    <a href="https://github.com/akkaze/sqrt2-irrational">源代码</a><br>
+    <a href="https://github.com/akkaze/sqrt2-irrational#readme">如何运行</a>
+  </div>
+  </div>
+</nav>
+<main>
+<article>
+<h1>Mathlib 生态写法：rcases 与 rintro</h1>
+<p class="lede">这两个策略不属于 Lean 4 core，而来自 Mathlib。本项目不用它们，但读别人的代码绕不开——这一章专门讲清楚差别。</p>
+<h2>为什么值得单开一章</h2>
+<p>Lean 4 自带的内核很小，<code>intro</code>、<code>cases</code>、<code>rw</code> 这些都在里面。而 <strong>Mathlib</strong> 是一个独立的数学库，它在 core 之上又提供了一大批策略：<code>rcases</code>、<code>rintro</code>、<code>simp</code>、<code>linarith</code>、<code>positivity</code> 等等。</p>
+<ul>
+<li>本项目<span class="hi">刻意零依赖</span>：<code>lakefile.toml</code> 里没有 <code>require mathlib</code>，整个证明只靠 core。</li>
+<li>但你在 GitHub 上看到的绝大多数 Lean 代码都会 <code>import Mathlib</code>，那时 <code>rcases</code> 遍地都是。</li>
+<li>所以这一章的目标不是「用」，而是<span class="hi">「认得、读得懂、必要时能换成本项目的写法」</span>。</li>
+</ul>
+<aside class="note"><b>一句话区别</b><p><code>rcases</code> = <code>obtain</code> + <code>cases</code> 的合体增强版；<code>rintro</code> = <code>intro</code> + <code>rcases</code> 的合体。它们都是<strong>语法糖</strong>，不是新能力。</p></aside>
+<h2>rcases：一次拆到底</h2>
+<p><strong>一句话</strong>：<code>obtain</code> 的增强版，一次拆开多层存在、合取与析取，还能按分支写。</p>
+<p><strong>用法</strong>：<code>rcases h with ⟨a, ha⟩ | ⟨b, hb⟩</code>。</p>
+<p><strong>机制</strong>：</p>
+<ul>
+<li><code>|</code> 分隔析取的分支，<code>⟨⟩</code> 逐层剥开嵌套结构；</li>
+<li>可以一路拆到需要的原子事实，不必写中间的临时名字；</li>
+<li>每支作用域独立，<span class="hi">不同分支可以用同一个名字</span>。</li>
+<p><strong>对照</strong>：</p>
+</ul>
+<pre data-lang="lean"><code><span class="c">-- Mathlib 写法</span>
+<span class="k">rcases</span> even_or_odd n <span class="k">with</span> hn | hn
+· <span class="k">exact</span> hn
+· <span class="k">exact</span> (even_ne_odd h (odd_mul_self hn)).elim
+
+<span class="c">-- 本项目（core）的等价写法</span>
+<span class="k">cases</span> even_or_odd n <span class="k">with</span>
+| inl hn =&gt; <span class="k">exact</span> hn
+| inr hn =&gt; <span class="k">exact</span> (even_ne_odd h (odd_mul_self hn)).elim</code></pre>
+<ul>
+<li>第一行同时完成了「按 <code>∨</code> 分两支」和「两支都取名为 <code>hn</code>」，比 <code>cases</code> 紧凑。</li>
+<li>拆存在时更明显：<code>rcases h with ⟨k, hk⟩</code> 等价于 <code>obtain ⟨k, hk⟩ := h</code>。</li>
+<li>嵌套结构也能一步到底：<code>rcases h with ⟨a, ⟨b, hb⟩⟩</code> 一次剥两层。</li>
+</ul>
+<h2>rintro：引入即解构</h2>
+<p><strong>一句话</strong>：<code>intro</code> 与 <code>rcases</code> 合体，一边搬前提一边拆结构。</p>
+<p><strong>用法</strong>：<code>rintro ⟨p, hp⟩</code>、<code>rintro rfl</code>。</p>
+<p><strong>机制</strong>：</p>
+<ul>
+<li>目标是 <code>∀ p, P p → Q</code> 时，<code>rintro p hp</code> 一步完成两步 <code>intro</code>；</li>
+<li>目标是 <code>∃ p, P p → Q</code> 时，<code>rintro ⟨p, hp⟩</code> 一步取出见证并搬入假设；</li>
+<li><code>rintro rfl</code> 还能顺便把等式代入，省掉一次 <code>subst</code>。</li>
+<p><strong>对照</strong>：</p>
+</ul>
+<pre data-lang="lean"><code><span class="c">-- Mathlib 写法</span>
+<span class="k">rintro</span> ⟨p, hp⟩
+<span class="c">-- 本项目写法</span>
+<span class="k">obtain</span> ⟨p, hp⟩ := h</code></pre>
+<ul>
+<li>当结论是「存在某个 <img class="eqi" src="assets/eqi-120.svg" alt="公式">，使得……」的否定形式时，两者结构一样，只是名字不同。</li>
+<li>本项目用 <code>obtain</code>，因为它属于 core，且在 <code>have</code> 内部同样能用。</li>
+</ul>
+<h2>常用 Mathlib 策略与 core 对照</h2>
+<p>读别人代码时，这张表最实用：</p>
+<table><thead><tr><th>Mathlib 写法</th><th>core 里的等价做法</th><th>说明</th></tr></thead><tbody><tr><td><code>rcases</code></td><td><code>obtain</code> / <code>cases</code></td><td>增强解构</td></tr><tr><td><code>rintro</code></td><td><code>intro</code> + <code>obtain</code></td><td>引入并解构</td></tr><tr><td><code>simp</code></td><td>一串 <code>rw</code> + <code>rfl</code></td><td>自动化化简，本项目手工写</td></tr><tr><td><code>linarith</code></td><td><code>omega</code>（线性部分）</td><td>线性算术</td></tr><tr><td><code>norm_num</code></td><td><code>decide</code> / <code>omega</code></td><td>数值计算</td></tr><tr><td><code>exact_mod_cast</code></td><td>显式 <code>Nat</code> 与 <code>Int</code> 转换</td><td>类型转换</td></tr><tr><td><code>positivity</code></td><td>手写不等式</td><td>证明「这个式子为正」</td></tr></tbody></table>
+<ul>
+<li><code>simp</code> 是最常见的：它一次尝试大量重写规则，<span class="hi">方便但不可控</span>——同一个 <code>simp</code> 在不同 Mathlib 版本下可能给出不同结果。</li>
+<li>本项目的等量替换全部手写 <code>rw</code>，好处是每一步都能指出来「用的是哪条引理」。</li>
+<li><code>omega</code> 是少数既在 core、又能自动化的策略，所以本项目可以放心用它。</li>
+</ul>
+<h2>如果要用 Mathlib</h2>
+<p>在自己的项目里启用只需两步：</p>
+<pre data-lang="toml"><code>-- lakefile.toml
+require mathlib from git
+  &quot;https://github.com/leanprover-community/mathlib4&quot;</code></pre>
+<pre data-lang="lean"><code><span class="c">-- 文件开头</span>
+<span class="k">import</span> <span class="t">Mathlib</span></code></pre>
+<p>代价也很明确：</p>
+<ul>
+<li><strong>编译时间</strong>：完整 Mathlib 首次构建以小时计，缓存下载也有几个 GB。</li>
+<li><strong>版本绑定</strong>：<code>rcases</code>、<code>simp</code> 的行为会随 Mathlib 版本变化，一年后可能编译不过。</li>
+<li><strong>审计成本</strong>：依赖越多，<code>#print axioms</code> 的追溯链越长。</li>
+<p>正因如此，这份教程的主证明坚持零依赖：<span class="hi">一条 <code>rw</code> 能说清楚的事，不必交给 <code>simp</code> 去猜</span>。</p>
+<p>策略讲到这里告一段落。下一章换个角度：看构造子怎么把「设 <img class="eqi" src="assets/eqi-121.svg" alt="公式">」变成一条命令。</p>
+</ul>
+</article>
+<nav class="pager"><a href="05-tactics-structure.html">← 构造与判定：另外六个</a><a href="07-notation.html">构造子与记号：把「设」和「取」翻译成机制 →</a></nav>
+</main>
+</div>
+<script src="assets/site.js"></script>
+</body>
+</html>

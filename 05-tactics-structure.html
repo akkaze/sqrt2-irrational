@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>构造、判定与生态写法：另外八个 · √2 是无理数</title>
+<title>构造与判定：另外六个 · √2 是无理数</title>
 <meta name="description" content="用 Lean 4 逐步证明 √2 不是有理数的中文教程。">
 <link rel="stylesheet" href="assets/site.css?v=20261225b">
 </head>
@@ -15,7 +15,7 @@
   <div class="sub">Lean 4 证明 · 循序渐进的教程</div>
   <div class="quote">「数学存于万物之中。」<span class="who">毕达哥拉斯</span></div>
   <button class="navbtn" type="button" aria-expanded="false">目录 ▾</button>
-  <div class="navbody"><div class="grp">上篇 · 基础</div><ol><li><a class="" href="index.html">√2 是无理数</a></li><li><a class="" href="01-curry-howard.html">类型即命题：先弄懂这门语言的底层约定</a></li><li><a class="" href="02-types.html">Pi 类型与 Prop 宇宙：Lean 里所有东西的归属</a></li><li><a class="" href="03-tactics.html">形式化证明与策略：把大目标拆成小目标</a></li><li><a class="" href="04-tactics-basic.html">拆与收：七个基本招式</a></li><li><a class="on" href="05-tactics-structure.html">构造、判定与生态写法：另外八个</a></li><li><a class="" href="06-notation.html">构造子与记号：把「设」和「取」翻译成机制</a></li><li><a class="" href="07-lean-basics.html">先认清一段 Lean 代码的骨架</a></li></ol><div class="grp">下篇 · 应用</div><ol><li><a class="" href="08-goal.html">把「无理」翻译成一个方程</a></li><li><a class="" href="09-def.html">用「存在」工作：构造与解构</a></li><li><a class="" href="10-parity.html">非奇即偶：第一个归纳证明</a></li><li><a class="" href="11-exclusive.html">奇偶互斥：一条不等式就够</a></li><li><a class="" href="12-square.html">平方不改变奇偶</a></li><li><a class="" href="13-key.html">关键的一步：平方是偶数，底数就是偶数</a></li><li><a class="" href="14-descent.html">无限递降：为什么「更小的解」不可能存在</a></li><li><a class="" href="15-theorem.html">主定理：把引理接起来</a></li><li><a class="" href="16-trust.html">证明为什么可信：三条标准与三条公理</a></li><li><a class="" href="17-map.html">回头看：整条链路与用到的招式</a></li><li><a class="" href="18-verify.html">自己验证：跑一遍，然后把它改坏</a></li></ol>
+  <div class="navbody"><div class="grp">上篇 · 基础</div><ol><li><a class="" href="index.html">√2 是无理数</a></li><li><a class="" href="01-curry-howard.html">类型即命题：先弄懂这门语言的底层约定</a></li><li><a class="" href="02-types.html">Pi 类型与 Prop 宇宙：Lean 里所有东西的归属</a></li><li><a class="" href="03-tactics.html">形式化证明与策略：把大目标拆成小目标</a></li><li><a class="" href="04-tactics-basic.html">拆与收：七个基本招式</a></li><li><a class="on" href="05-tactics-structure.html">构造与判定：另外六个</a></li><li><a class="" href="06-mathlib.html">Mathlib 生态写法：rcases 与 rintro</a></li><li><a class="" href="07-notation.html">构造子与记号：把「设」和「取」翻译成机制</a></li><li><a class="" href="08-lean-basics.html">先认清一段 Lean 代码的骨架</a></li></ol><div class="grp">下篇 · 应用</div><ol><li><a class="" href="09-goal.html">把「无理」翻译成一个方程</a></li><li><a class="" href="10-def.html">用「存在」工作：构造与解构</a></li><li><a class="" href="11-parity.html">非奇即偶：第一个归纳证明</a></li><li><a class="" href="12-exclusive.html">奇偶互斥：一条不等式就够</a></li><li><a class="" href="13-square.html">平方不改变奇偶</a></li><li><a class="" href="14-key.html">关键的一步：平方是偶数，底数就是偶数</a></li><li><a class="" href="15-descent.html">无限递降：为什么「更小的解」不可能存在</a></li><li><a class="" href="16-theorem.html">主定理：把引理接起来</a></li><li><a class="" href="17-trust.html">证明为什么可信：三条标准与三条公理</a></li><li><a class="" href="18-map.html">回头看：整条链路与用到的招式</a></li><li><a class="" href="19-verify.html">自己验证：跑一遍，然后把它改坏</a></li></ol>
   <div class="foot">
     <a href="https://github.com/akkaze/sqrt2-irrational">源代码</a><br>
     <a href="https://github.com/akkaze/sqrt2-irrational#readme">如何运行</a>
@@ -24,8 +24,8 @@
 </nav>
 <main>
 <article>
-<h1>构造、判定与生态写法：另外八个</h1>
-<p class="lede">这八个不推进数学。它们的职责是命名、分段、留白、判定，最后两个是生态里的常见写法。</p>
+<h1>构造与判定：另外六个</h1>
+<p class="lede">这六个不推进数学。它们的职责是命名、分段、留白、判定。</p>
 <h2>refine：先构造一半</h2>
 <p><strong>一句话</strong>：猜出结论的骨架，把剩下的校验留给后面的步骤。</p>
 <p><strong>用法</strong>：<code>refine ⟨见证, ?_⟩</code>，<code>?_</code> 处生成一个新的子目标。</p>
@@ -144,43 +144,16 @@
 </ul>
 <aside class="note warn"><b>常见坑</b><p>用它证含平方的等式（比如 <img class="eqi" src="assets/eqi-118.svg" alt="公式">）会失败——那是非线性的，得先用 <code>rw</code> 把两边整理成「2 乘某物」的形状再约去。</p></aside>
 <p><strong>纸面说法</strong>：「显然矛盾」「由奇偶性知不可能」「简单计算可得」。</p>
-<h2>rcases：一次拆到底</h2>
-<p><strong>一句话</strong>：<code>obtain</code> 的增强版，一次拆开多层存在、合取与析取，还能按分支写。</p>
-<p><strong>用法</strong>：<code>rcases h with ⟨a, ha⟩ | ⟨b, hb⟩</code>。</p>
-<p><strong>机制</strong>：<code>|</code> 分隔析取的分支，<code>⟨⟩</code> 逐层剥开嵌套的结构；可以一路拆到需要的原子事实，不必写中间的临时名字。</p>
-<p><strong>本项目的等价写法</strong>：</p>
-<pre data-lang="lean"><code><span class="k">rcases</span> even_or_odd n <span class="k">with</span> hn | hn
-· <span class="k">exact</span> hn
-· <span class="k">exact</span> (even_ne_odd h (odd_mul_self hn)).elim</code></pre>
-<ul>
-<li>这一行同时完成了「按 <code>∨</code> 分两支」和「给两支取同名 <code>hn</code>」，比 <code>cases</code> 更紧凑。</li>
-<li>两种分支都叫 <code>hn</code> 是刻意的：各分支独立作用域，<span class="hi">同名不会冲突</span>。</li>
-</ul>
-<aside class="note warn"><b>注意</b><p><code>rcases</code> 来自 Mathlib 的策略扩展，本项目只依赖 Lean 4 core，所以正文里统一写 <code>obtain</code> / <code>cases</code>。读别人的代码时会大量遇到 <code>rcases</code>，认得出就够。</p></aside>
-<h2>rintro：引入即解构</h2>
-<p><strong>一句话</strong>：<code>intro</code> 与 <code>rcases</code> 合体，一边搬前提一边拆结构。</p>
-<p><strong>用法</strong>：<code>rintro ⟨p, hp⟩</code>、<code>rintro rfl</code>。</p>
-<p><strong>机制</strong>：面对 <code>∃ p, P p → Q</code> 这类目标，<code>rintro ⟨p, hp⟩</code> 一步完成「取见证 <code>p</code>」和「搬入假设 <code>hp</code>」；<code>rintro rfl</code> 还能顺便把等式代入。</p>
-<p><strong>本项目的等价写法</strong>：</p>
-<pre data-lang="lean"><code><span class="c">-- 生态写法</span>
-<span class="k">rintro</span> p hp
-<span class="c">-- 本项目写法</span>
-<span class="k">intro</span> p hp</code></pre>
-<ul>
-<li>当目标是「对所有 <img class="eqi" src="assets/eqi-119.svg" alt="公式">，若……则……」这种两层结构时，两步 <code>intro</code> 就等价于一次 <code>rintro</code>。</li>
-<li><code>rintro ⟨p, hp⟩</code> 的威力在嵌套结构上：<code>∃ p, P p</code> 这样的目标，一行就能取出见证与证据。</li>
-</ul>
-<aside class="note warn"><b>注意</b><p><code>rintro</code> 同样属于 Mathlib 生态。<span class="hi">看懂就好，本项目不用</span>——核心证明保持零依赖，才能在只有 Lean 4 core 的环境里编译。</p></aside>
 <h2>十二个招式合起来是什么</h2>
 <ul>
 <li>六个基础招式负责<span class="hi">推进</span>：拆、代、收；</li>
 <li>六个组织招式负责<span class="hi">可读</span>：命名、分段、留白、判定；</li>
 <li>真正「算」的只有 <code>rfl</code>、<code>decide</code>、<code>omega</code> 三个，其余都在搬运信息。</li>
 <p>这也解释了为什么形式化证明读起来慢：它不省略任何一步，连「两边显然相等」都要写出来。</p>
-<p>策略这一层通了。下一章换个角度：看构造子怎么把「设 <img class="eqi" src="assets/eqi-120.svg" alt="公式">」变成一条命令，以及三张随时可以回来查的记号表。</p>
+<p>策略这一层通了。下一章换个角度：看构造子怎么把「设 <img class="eqi" src="assets/eqi-119.svg" alt="公式">」变成一条命令，以及三张随时可以回来查的记号表。</p>
 </ul>
 </article>
-<nav class="pager"><a href="04-tactics-basic.html">← 拆与收：七个基本招式</a><a href="06-notation.html">构造子与记号：把「设」和「取」翻译成机制 →</a></nav>
+<nav class="pager"><a href="04-tactics-basic.html">← 拆与收：七个基本招式</a><a href="06-mathlib.html">Mathlib 生态写法：rcases 与 rintro →</a></nav>
 </main>
 </div>
 <script src="assets/site.js"></script>
