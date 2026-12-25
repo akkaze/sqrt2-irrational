@@ -1,0 +1,9 @@
+{"plugins": [],
+ "package": "irrational_two",
+ "options": {},
+ "name": "IrrationalTwo.Parity",
+ "isModule": false,
+ "importArts":
+ {"IrrationalTwo.Basic":
+  [["/home/zhengankun/tmp/sqrt2-irrational/.lake/build/lib/lean/IrrationalTwo/Basic.olean"]]},
+ "dynlibs": []}

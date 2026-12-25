@@ -1,3 +1,4 @@
-.lake/
-__pycache__/
-*.olean
+src/
+tools/
+diagrams/
+build.sh

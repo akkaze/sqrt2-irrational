@@ -1,0 +1,15 @@
+{"plugins": [],
+ "package": "irrational_two",
+ "options": {},
+ "name": "IrrationalTwo",
+ "isModule": false,
+ "importArts":
+ {"IrrationalTwo.Tutorial":
+  [["/home/zhengankun/tmp/sqrt2-irrational/.lake/build/lib/lean/IrrationalTwo/Tutorial.olean"]],
+  "IrrationalTwo.SqrtTwo":
+  [["/home/zhengankun/tmp/sqrt2-irrational/.lake/build/lib/lean/IrrationalTwo/SqrtTwo.olean"]],
+  "IrrationalTwo.Parity":
+  [["/home/zhengankun/tmp/sqrt2-irrational/.lake/build/lib/lean/IrrationalTwo/Parity.olean"]],
+  "IrrationalTwo.Basic":
+  [["/home/zhengankun/tmp/sqrt2-irrational/.lake/build/lib/lean/IrrationalTwo/Basic.olean"]]},
+ "dynlibs": []}

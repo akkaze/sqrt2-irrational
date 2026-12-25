@@ -1,0 +1,36 @@
+{"synthetic": false,
+ "schemaVersion": "2025-09-10",
+ "outputs":
+ {"o": ["c53db81c53256814.olean"],
+  "m": false,
+  "i": "15aa6c08ca626afd.ilean",
+  "c": "3b429d276c3798fe.c"},
+ "log":
+ [{"message":
+   ".> LEAN_PATH=/home/zhengankun/tmp/sqrt2-irrational/.lake/build/lib/lean /home/zhengankun/.elan/toolchains/leanprover--lean4---v4.36.0/bin/lean /home/zhengankun/tmp/sqrt2-irrational/IrrationalTwo/Tutorial.lean -o /home/zhengankun/tmp/sqrt2-irrational/.lake/build/lib/lean/IrrationalTwo/Tutorial.olean -i /home/zhengankun/tmp/sqrt2-irrational/.lake/build/lib/lean/IrrationalTwo/Tutorial.ilean -c /home/zhengankun/tmp/sqrt2-irrational/.lake/build/ir/IrrationalTwo/Tutorial.c --setup /home/zhengankun/tmp/sqrt2-irrational/.lake/build/ir/IrrationalTwo/Tutorial.setup.json --json",
+   "level": "trace"},
+  {"message":
+   "stderr:\n[1257254:1257254:20261225,124948.756007:WARNING crashpad_client_linux.cc:377] prctl: Invalid argument (22)",
+   "level": "info"}],
+ "inputs":
+ [["deps",
+   [["irrational_two/IrrationalTwo:extraDep",
+     [["@irrational_two:extraDep", "00000000000006bb"]]],
+    ["imports",
+     [["IrrationalTwo.SqrtTwo transitive imports (legacy)", "db6f78123ad300e7"],
+      ["IrrationalTwo.SqrtTwo:importAllArts", "78a5b3a6179fa72b"]]]]],
+  ["libs",
+   [["import dynlibs", "00000000000006bb"],
+    ["package external libraries", "00000000000006bb"],
+    ["module dynlibs", "00000000000006bb"],
+    ["module plugins", "00000000000006bb"]]],
+  ["Lean 4.36.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9",
+   "bd5dd4b1191d6a49"],
+  ["/home/zhengankun/tmp/sqrt2-irrational/IrrationalTwo/Tutorial.lean",
+   "638d5931b189b249"],
+  ["options", "00000000000006bb"],
+  ["isModule: false", "feefd2a0d3a1847e"],
+  ["Module.name: IrrationalTwo.Tutorial", "b1c8242af0f2c434"],
+  ["Package.id?: (some irrational_two)", "38d3f96d6414e88f"],
+  ["Module.leanArgs: #[]", "00000000000006bb"]],
+ "depHash": "b42eb719b7757b7e"}
