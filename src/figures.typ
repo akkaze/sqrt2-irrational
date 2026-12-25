@@ -2,7 +2,8 @@
 // 统一用 grid 排卡片，保证宽高比在 0.9–1.8 之间，PC 与手机都能读。
 
 #set page(width: auto, height: auto, margin: 10pt)
-#set text(size: 10.5pt, font: ("Noto Sans CJK SC", "Libertinus Serif"))
+#set text(size: 10.5pt, font: ("Noto Serif CJK SC", "Libertinus Serif"))
+#show raw: set text(font: ("DejaVu Sans Mono", "Noto Sans Mono CJK SC"), size: 9.5pt)
 #set par(justify: false, leading: 0.72em)
 
 #let accent = rgb("#1f4e79")

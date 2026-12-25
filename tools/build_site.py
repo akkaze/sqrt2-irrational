@@ -8,7 +8,6 @@
 公式内容是 Typst 数学语法，不是 LaTeX。
 """
 
-import hashlib
 import html
 import re
 import shutil
@@ -88,6 +87,19 @@ def lean_highlight(code: str) -> str:
             out.append(html.escape(code[i]))
             i += 1
     return "".join(out)
+
+
+D2_FONT_CSS = (
+    '<style>text,text.text,text.text-bold,text.text-italic{'
+    'font-family:KaiTi,STKaiti,"Kaiti SC","楷体","Noto Serif CJK SC",'
+    '"Source Han Serif SC",serif !important}</style>'
+)
+
+
+def inject_d2_font(path: Path):
+    svg = path.read_text(encoding="utf-8")
+    i = svg.find(">", svg.find("<svg")) + 1
+    path.write_text(svg[:i] + D2_FONT_CSS + svg[i:], encoding="utf-8")
 
 
 def render_typst(typ_path: Path, out_pattern: str):
@@ -327,7 +339,7 @@ PAGE = """<!DOCTYPE html>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{page_title}</title>
 <meta name="description" content="用 Lean 4 逐步证明 √2 不是有理数的中文教程。">
-<link rel="stylesheet" href="assets/site.css?v={cssv}">
+<link rel="stylesheet" href="assets/site.css">
 </head>
 <body>
 <div id="bar"></div>
@@ -348,7 +360,7 @@ PAGE = """<!DOCTYPE html>
 <nav class="pager">{prev}{next}</nav>
 </main>
 </div>
-<script src="assets/site.js?v={jsv}"></script>
+<script src="assets/site.js"></script>
 </body>
 </html>
 """
@@ -398,10 +410,9 @@ def main():
         if res.returncode != 0:
             sys.stderr.write(res.stderr)
             raise SystemExit(f"d2 渲染失败：{src.name}")
+        inject_d2_font(out)
         d2s += 1
 
-    cssv = hashlib.md5((ASSETS / "site.css").read_bytes()).hexdigest()[:8]
-    jsv = hashlib.md5((ASSETS / "site.js").read_bytes()).hexdigest()[:8]
     total = len(pages)
     for idx, (slug, title, body) in enumerate(pages):
         body = fix_eq(body)
@@ -416,8 +427,7 @@ def main():
         escaped = html.escape(title)
         page_title = escaped if slug == "index" else f"{escaped} · √2 是无理数"
         (ROOT / f"{slug}.html").write_text(
-            PAGE.format(title=escaped, page_title=page_title, nav=nav, body=body,
-                        prev=prev, next=nxt, cssv=cssv, jsv=jsv),
+            PAGE.format(title=escaped, page_title=page_title, nav=nav, body=body, prev=prev, next=nxt),
             encoding="utf-8")
 
     (ROOT / ".nojekyll").write_text("", encoding="utf-8")
