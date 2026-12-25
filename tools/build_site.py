@@ -298,11 +298,21 @@ class Converter:
                     re.match(r"^\|[\s:|-]+\|$", lines[i + 1].strip()):
                 flush()
                 close_lists()
-                head = [c.strip() for c in line.strip("|").split("|")]
+
+                def cells(row: str):
+                    row = row.strip()
+                    if row.startswith("|"):
+                        row = row[1:]
+                    if row.endswith("|") and not row.endswith("\\|"):
+                        row = row[:-1]
+                    return [c.replace("\\|", "|").strip()
+                            for c in re.split(r"(?<!\\)\|", row)]
+
+                head = cells(line)
                 i += 2
                 rows = []
                 while i < len(lines) and lines[i].strip().startswith("|"):
-                    rows.append([c.strip() for c in lines[i].strip().strip("|").split("|")])
+                    rows.append(cells(lines[i]))
                     i += 1
                 ths = "".join(f"<th>{self.inline(c)}</th>" for c in head)
                 trs = "".join("<tr>" + "".join(f"<td>{self.inline(c)}</td>" for c in r) + "</tr>"
