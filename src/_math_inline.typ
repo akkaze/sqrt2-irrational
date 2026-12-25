@@ -127,6 +127,84 @@ $ A $
 #pagebreak()
 $ A and B $
 #pagebreak()
+$ p = 2a $
+#pagebreak()
+$ n = 2a $
+#pagebreak()
+$ n $
+#pagebreak()
+$ n^2 = 2 dot (2k^2) $
+#pagebreak()
+$ 2k^2 $
+#pagebreak()
+$ 2k^2 $
+#pagebreak()
+$ 2k^2 $
+#pagebreak()
+$ n dot 2k $
+#pagebreak()
+$ 2(n k) $
+#pagebreak()
+$ a = b = c $
+#pagebreak()
+$ a = b = c $
+#pagebreak()
+$ 2 != 0 $
+#pagebreak()
+$ 2 != 0 $
+#pagebreak()
+$ 2 != 0 $
+#pagebreak()
+$ k dot k $
+#pagebreak()
+$ 2a $
+#pagebreak()
+$ n+1 $
+#pagebreak()
+$ q/2 $
+#pagebreak()
+$ n = 2a $
+#pagebreak()
+$ n = 2b+1 $
+#pagebreak()
+$ 2a = 2b+1 $
+#pagebreak()
+$ q = 2b $
+#pagebreak()
+$ b != 0 $
+#pagebreak()
+$ b < 2b $
+#pagebreak()
+$ 4a^2 = 2q^2 $
+#pagebreak()
+$ n = 2k $
+#pagebreak()
+$ 0 = 2 dot 0 $
+#pagebreak()
+$ n = 2k $
+#pagebreak()
+$ n+1 = 2k+1 $
+#pagebreak()
+$ 3 $
+#pagebreak()
+$ k = 1 $
+#pagebreak()
+$ A $
+#pagebreak()
+$ B $
+#pagebreak()
+$ A $
+#pagebreak()
+$ B $
+#pagebreak()
+$ A $
+#pagebreak()
+$ B $
+#pagebreak()
+$ x $
+#pagebreak()
+$ x $
+#pagebreak()
 $ k $
 #pagebreak()
 $ n = 2k $

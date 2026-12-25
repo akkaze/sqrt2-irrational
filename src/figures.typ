@@ -135,3 +135,70 @@
   card([#text(fill: c-amber, weight: "bold")[参数与陈述] #linebreak() `(p q : Nat) (hq : q ≠ 0) : p * p ≠ 2 * (q * q)`], fill: amber, stroke: c-amber),
   card([#text(fill: c-green, weight: "bold")[`:=`] #h(0.5em)后面跟着证明项], fill: green, stroke: c-green),
 ))
+
+#pagebreak()
+
+// ---------------------------------------------------------------- 9 策略分类
+#align(center, grid(
+  columns: (322pt,),
+  row-gutter: 8pt,
+  card([#text(fill: c-blue, weight: "bold")[① 搬前提] #text(size: 9.5pt, fill: c-gray)[把信息拆进假设区] #linebreak()
+        `intro` · `obtain` · `rcases`],
+       fill: blue, stroke: c-blue),
+  card([#text(fill: c-amber, weight: "bold")[② 改目标] #text(size: 9.5pt, fill: c-gray)[换一个更容易的说法] #linebreak()
+        `rw` · `refine` · `have` · `calc` #linebreak()
+        `exfalso` · `by_cases`],
+       fill: amber, stroke: c-amber),
+  card([#text(fill: c-green, weight: "bold")[③ 收尾] #text(size: 9.5pt, fill: c-gray)[判定并闭合当前目标] #linebreak()
+        `exact` · `rfl` · `decide` · `omega` · `absurd`],
+       fill: green, stroke: c-green),
+))
+
+#pagebreak()
+
+// ---------------------------------------------------------------- 10 rw 的四步
+#align(center, grid(
+  columns: (322pt,),
+  row-gutter: 7pt,
+  card([#text(fill: c-blue, weight: "bold")[① 找匹配] #linebreak()
+        在目标里找*第一个*与引理左端匹配的子项], fill: blue, stroke: c-blue),
+  card([#text(fill: c-blue, weight: "bold")[② 替换] #linebreak()
+        把该模式的所有出现换成右端], fill: blue, stroke: c-blue),
+  card([#text(fill: c-green, weight: "bold")[③ 自动收尾] #linebreak()
+        清单处理完后试一次 `rfl`，定义相等即闭合], fill: green, stroke: c-green),
+  card([#text(fill: c-red, weight: "bold")[④ 失败] #linebreak()
+        找不到模式：`did not find instance of the pattern`], fill: red, stroke: c-red),
+))
+
+#pagebreak()
+
+// ---------------------------------------------------------------- 11 omega 流水线
+#align(center, grid(
+  columns: (322pt,),
+  row-gutter: 7pt,
+  card([#text(fill: c-gray, weight: "bold")[① 收集约束] #linebreak()
+        从上下文与目标里取出所有线性关系], fill: white, stroke: c-gray),
+  card([#text(fill: c-blue, weight: "bold")[② 非线性项原子化] #linebreak()
+        把 $k dot k$ 这类项当作不透明原子], fill: blue, stroke: c-blue),
+  card([#text(fill: c-blue, weight: "bold")[③ 整数线性判定] #linebreak()
+        分支消解，找出矛盾或给出赋值], fill: blue, stroke: c-blue),
+  card([#text(fill: c-green, weight: "bold")[④ 反射出证明项] #linebreak()
+        产出的证明仍要过内核检查，不是「相信我」], fill: green, stroke: c-green),
+))
+
+#pagebreak()
+
+// ---------------------------------------------------------------- 12 两棵树
+#align(center, grid(
+  columns: (172pt, 172pt),
+  column-gutter: 10pt,
+  row-gutter: 7pt,
+  card([#text(fill: c-blue, weight: "bold")[数据] #linebreak() $3$], fill: blue, stroke: c-blue, width: 100%),
+  card([#text(fill: c-purple, weight: "bold")[证明] #linebreak() $"Odd" 3$], fill: purple, stroke: c-purple, width: 100%),
+  card([`succ` #linebreak() #text(size: 9pt, fill: c-gray)[$3 = "succ" 2$]], fill: white, stroke: c-gray, width: 100%),
+  card([`Exists.intro` #linebreak() #text(size: 9pt, fill: c-gray)[造出存在证明]], fill: white, stroke: c-gray, width: 100%),
+  card([`succ` #linebreak() #text(size: 9pt, fill: c-gray)[$2 = "succ" 1$]], fill: white, stroke: c-gray, width: 100%),
+  card([见证 #linebreak() #text(size: 9pt, fill: c-gray)[$k = 1$]], fill: white, stroke: c-gray, width: 100%),
+  card([`zero` #linebreak() #text(size: 9pt, fill: c-gray)[$0$]], fill: white, stroke: c-gray, width: 100%),
+  card([等式证明 #linebreak() #text(size: 9pt, fill: c-gray)[$3 = 2 dot 1 + 1$]], fill: white, stroke: c-gray, width: 100%),
+))

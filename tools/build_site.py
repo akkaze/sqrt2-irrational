@@ -113,6 +113,9 @@ def render_typst(typ_path: Path, out_pattern: str):
 def quote_idents(expr: str) -> str:
     """兼容 LaTeX 风格的写法；Typst 数学里多字母标识符要加引号。"""
     expr = re.sub(r"\\([a-zA-Z]+)", r"\1", expr)
+    for a, b in (("cdot", "dot"), ("ne", "!="), ("le", "<="), ("ge", ">="),
+                 ("to", "->"), ("rightarrow", "->"), ("iff", "<==>")):
+        expr = re.sub(rf"\b{a}\b", b, expr)
     return re.sub(r'(?<![\w."])(Nat|Prop|False|True|Even|Odd)(?![\w."])', r'"\1"', expr)
 
 
