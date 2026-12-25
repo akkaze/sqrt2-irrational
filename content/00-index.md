@@ -20,7 +20,7 @@
 <div class="part"><span class="tag">I</span><h2>语言：命题、类型、构造子</h2></div>
 <p class="part-desc">四章。立住四句话：命题即类型，类型由构造子穷举，量词是依赖函数与依赖对，联结词的造与拆严格对称。</p>
 
-<div class="cards"><a href="01-curry-howard.html"><span class="num">01</span><span class="tt">类型即命题</span><span class="dd">Curry–Howard：为什么证明就是一项</span></a><a href="02-types.html"><span class="num">02</span><span class="tt">Pi 与 Sigma</span><span class="dd">依赖函数与依赖对：对偶表、Subtype、Sort 层级</span></a><a href="03-inductive.html"><span class="num">03</span><span class="tt">归纳类型与递归</span><span class="dd">类型由构造子穷举，证明按构造子分情形</span></a><a href="04-notation.html"><span class="num">04</span><span class="tt">联结词、构造子与记号</span><span class="dd">六个联结词的造与拆，符号速查十六行</span></a></div>
+<div class="cards"><a href="01-curry-howard.html"><span class="num">01</span><span class="tt">类型即命题</span><span class="dd">Curry–Howard：为什么证明就是一项</span></a><a href="02-types.html"><span class="num">02</span><span class="tt">类型的世界</span><span class="dd">依赖函数与依赖对：对偶表、Subtype、Sort 层级</span></a><a href="03-inductive.html"><span class="num">03</span><span class="tt">归纳类型与递归</span><span class="dd">类型由构造子穷举，证明按构造子分情形</span></a><a href="04-notation.html"><span class="num">04</span><span class="tt">联结词、构造子与记号</span><span class="dd">六个联结词的造与拆，符号速查十六行</span></a></div>
 
 <div class="part"><span class="tag alt">II</span><h2>证明：从目标到内核</h2></div>
 <p class="part-desc">五章。证明状态怎么看，十五个招式怎么用，Mathlib 怎么写，代码骨架与报错怎么读。</p>
