@@ -32,8 +32,8 @@ nav.side .quote{
 nav.side .quote .who{display:block;font-size:11.5px;color:#8a99a8;margin-top:2px;letter-spacing:.02em}
 .navbtn{display:none}
 nav.side .grp{
-  font-size:11.5px;letter-spacing:.08em;color:var(--accent);font-weight:700;
-  margin:16px 0 6px;padding-left:10px;
+  font-size:13.5px;letter-spacing:.03em;color:var(--accent);font-weight:700;
+  margin:20px 0 6px;padding-left:10px;
 }
 nav.side ol{list-style:none;margin:0;padding:0;font-size:13.5px}
 nav.side li{margin:0}
