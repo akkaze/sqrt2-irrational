@@ -324,7 +324,7 @@ PAGE = """<!DOCTYPE html>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{title} · √2 是无理数</title>
+<title>{page_title}</title>
 <meta name="description" content="用 Lean 4 逐步证明 √2 不是有理数的中文教程。">
 <link rel="stylesheet" href="assets/site.css">
 </head>
@@ -410,8 +410,10 @@ def main():
                 if idx > 0 else '<span class="ph">←</span>')
         nxt = (f'<a href="{pages[idx + 1][0]}.html">{pages[idx + 1][1]} →</a>'
                if idx + 1 < total else '<span class="ph">→</span>')
+        escaped = html.escape(title)
+        page_title = escaped if slug == "index" else f"{escaped} · √2 是无理数"
         (ROOT / f"{slug}.html").write_text(
-            PAGE.format(title=html.escape(title), nav=nav, body=body, prev=prev, next=nxt),
+            PAGE.format(title=escaped, page_title=page_title, nav=nav, body=body, prev=prev, next=nxt),
             encoding="utf-8")
 
     (ROOT / ".nojekyll").write_text("", encoding="utf-8")
