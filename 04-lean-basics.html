@@ -13,7 +13,7 @@
 <nav class="side">
   <a class="brand" href="index.html">√2 是无理数</a>
   <div class="sub">Lean 4 证明 · 循序渐进的教程</div>
-  <ol><li><a class="" href="index.html">√2 是无理数</a></li><li><a class="" href="01-curry-howard.html">类型即命题：先弄懂这门语言的底层约定</a></li><li><a class="" href="02-tactics.html">形式化证明与策略：把大目标拆成小目标</a></li><li><a class="" href="03-tactics-basic.html">六个基础招式：拆、代、收</a></li><li><a class="" href="04-tactics-structure.html">另外六个招式：把证明写成文章</a></li><li><a class="" href="05-notation.html">构造子与记号：把「设」和「取」翻译成机制</a></li><li><a class="on" href="06-lean-basics.html">先认清一段 Lean 代码的骨架</a></li><li><a class="" href="07-goal.html">把「无理」翻译成一个方程</a></li><li><a class="" href="08-def.html">用「存在」工作：构造与解构</a></li><li><a class="" href="09-parity.html">非奇即偶：第一个归纳证明</a></li><li><a class="" href="10-exclusive.html">奇偶互斥：一条不等式就够</a></li><li><a class="" href="11-square.html">平方不改变奇偶</a></li><li><a class="" href="12-key.html">关键的一步：平方是偶数，底数就是偶数</a></li><li><a class="" href="13-descent.html">无限递降：为什么「更小的解」不可能存在</a></li><li><a class="" href="14-theorem.html">主定理：把引理接起来</a></li><li><a class="" href="15-map.html">回头看：整条链路与用到的招式</a></li><li><a class="" href="16-verify.html">自己验证：跑一遍，然后把它改坏</a></li></ol>
+  <ol><li><a class="" href="index.html">√2 是无理数</a></li><li><a class="" href="01-curry-howard.html">类型即命题：先弄懂这门语言的底层约定</a></li><li><a class="" href="02-tactics.html">形式化证明与策略：把大目标拆成小目标</a></li><li><a class="" href="03-notation.html">构造子与记号：把「设」和「取」翻译成机制</a></li><li><a class="on" href="04-lean-basics.html">先认清一段 Lean 代码的骨架</a></li><li><a class="" href="05-goal.html">把「无理」翻译成一个方程</a></li><li><a class="" href="06-def.html">用「存在」工作：构造与解构</a></li><li><a class="" href="07-parity.html">非奇即偶：第一个归纳证明</a></li><li><a class="" href="08-exclusive.html">奇偶互斥：一条不等式就够</a></li><li><a class="" href="09-square.html">平方不改变奇偶</a></li><li><a class="" href="10-key.html">关键的一步：平方是偶数，底数就是偶数</a></li><li><a class="" href="11-descent.html">无限递降：为什么「更小的解」不可能存在</a></li><li><a class="" href="12-theorem.html">主定理：把引理接起来</a></li><li><a class="" href="13-map.html">回头看：整条链路与用到的招式</a></li><li><a class="" href="14-verify.html">自己验证：跑一遍，然后把它改坏</a></li></ol>
   <div class="foot">
     <a href="https://github.com/akkaze/sqrt2-irrational">源代码</a><br>
     <a href="https://github.com/akkaze/sqrt2-irrational#readme">如何运行</a>
@@ -38,7 +38,7 @@
 <ul>
 <li><code>def</code> 表示「定义」。它引入一个新名字 <code>Even</code>，并把它的含义固定下来。</li>
 <li><code>(n : Nat) : Prop</code> 读作：给一个自然数，返回一个命题。所以 <code>Even</code> 本身不是一个命题，<span class="hi"><code>Even 3</code> 才是命题</span>。</li>
-<li><code>∃ k, n = 2 * k</code> 是「存在某个自然数 <img class="eqi" src="assets/eqi-103.svg" alt="公式">，使 <img class="eqi" src="assets/eqi-104.svg" alt="公式">」。</li>
+<li><code>∃ k, n = 2 * k</code> 是「存在某个自然数 <img class="eqi" src="assets/eqi-104.svg" alt="公式">，使 <img class="eqi" src="assets/eqi-105.svg" alt="公式">」。</li>
 <p>再看奇数，只改了右端：</p>
 </ul>
 <pre data-lang="lean"><code><span class="k">def</span> <span class="t">Odd</span> (n : <span class="t">Nat</span>) : <span class="t">Prop</span> := ∃ k, n = <span class="n">2</span> * k + <span class="n">1</span></code></pre>
@@ -51,14 +51,14 @@
 <p>定义摆好，马上就能证一个具体结论：</p>
 <pre data-lang="lean"><code><span class="k">theorem</span> even_zero : <span class="t">Even</span> <span class="n">0</span> := ⟨<span class="n">0</span>, <span class="k">rfl</span>⟩</code></pre>
 <ul>
-<li><code>Even 0</code> 展开是 <code>∃ k, 0 = 2 * k</code>。要证它，得<span class="hi">交出两样东西</span>：一个具体的 <img class="eqi" src="assets/eqi-105.svg" alt="公式">，以及「等式成立」的证明。</li>
+<li><code>Even 0</code> 展开是 <code>∃ k, 0 = 2 * k</code>。要证它，得<span class="hi">交出两样东西</span>：一个具体的 <img class="eqi" src="assets/eqi-106.svg" alt="公式">，以及「等式成立」的证明。</li>
 <li><code>⟨0, rfl⟩</code> 就是这份打包：<code>0</code> 是见证，<code>rfl</code> 证明 <code>0 = 2 * 0</code>（因为 <code>2 * 0</code> 计算出来就是 <code>0</code>）。</li>
 <li>尖括号 <code>⟨ ⟩</code> 是匿名构造子的写法，在这里对应「存在」的引入规则。</li>
 <p>同理，任何偶数都能由它的见证造出来：</p>
 </ul>
 <pre data-lang="lean"><code><span class="k">theorem</span> even_two_mul (k : <span class="t">Nat</span>) : <span class="t">Even</span> (<span class="n">2</span> * k) := ⟨k, <span class="k">rfl</span>⟩</code></pre>
 <ul>
-<li>这个定理的陈述里带参数 <code>(k : Nat)</code>，意思是「对任意 <img class="eqi" src="assets/eqi-106.svg" alt="公式">」。</li>
+<li>这个定理的陈述里带参数 <code>(k : Nat)</code>，意思是「对任意 <img class="eqi" src="assets/eqi-107.svg" alt="公式">」。</li>
 <li>证明依然是打包：见证就是 <code>k</code> 自己，等式 <code>2 * k = 2 * k</code> 由 <code>rfl</code> 完成。</li>
 <li>读法上，<span class="hi">这条引理几乎是把定义念了一遍</span>。形式化证明里有大量这种「把定义念一遍」的步骤，它们是后面所有推理的落脚点。</li>
 </ul>
@@ -85,7 +85,7 @@
 <aside class="note warn"><b>别看最后一行，看第一处</b><p>报错会级联：第一条错误往往才是根因，后面的都是它的连锁反应。修完第一条再重新编译，别一口气改五处。</p></aside>
 <p>骨架清楚了，从下一章开始正面进攻。</p>
 </article>
-<nav class="pager"><a href="05-notation.html">← 构造子与记号：把「设」和「取」翻译成机制</a><a href="07-goal.html">把「无理」翻译成一个方程 →</a></nav>
+<nav class="pager"><a href="03-notation.html">← 构造子与记号：把「设」和「取」翻译成机制</a><a href="05-goal.html">把「无理」翻译成一个方程 →</a></nav>
 </main>
 </div>
 <script src="assets/site.js"></script>

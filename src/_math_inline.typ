@@ -117,16 +117,6 @@ $ A $
 #pagebreak()
 $ A $
 #pagebreak()
-$ A and B $
-#pagebreak()
-$ A $
-#pagebreak()
-$ B $
-#pagebreak()
-$ A $
-#pagebreak()
-$ A and B $
-#pagebreak()
 $ p = 2a $
 #pagebreak()
 $ n = 2a $
@@ -176,6 +166,18 @@ $ b != 0 $
 $ b < 2b $
 #pagebreak()
 $ 4a^2 = 2q^2 $
+#pagebreak()
+$ A and B $
+#pagebreak()
+$ A $
+#pagebreak()
+$ B $
+#pagebreak()
+$ A $
+#pagebreak()
+$ A and B $
+#pagebreak()
+$ n = 2k $
 #pagebreak()
 $ n = 2k $
 #pagebreak()
