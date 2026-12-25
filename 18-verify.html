@@ -15,7 +15,7 @@
   <div class="sub">Lean 4 证明 · 循序渐进的教程</div>
   <div class="quote">「数学存于万物之中。」<span class="who">毕达哥拉斯</span></div>
   <button class="navbtn" type="button" aria-expanded="false">目录 ▾</button>
-  <div class="navbody"><div class="grp">上篇 · 基础</div><ol><li><a class="" href="index.html">√2 是无理数</a></li><li><a class="" href="01-curry-howard.html">类型即命题：先弄懂这门语言的底层约定</a></li><li><a class="" href="02-types.html">Pi 类型与 Prop 宇宙：Lean 里所有东西的归属</a></li><li><a class="" href="03-tactics.html">形式化证明与策略：把大目标拆成小目标</a></li><li><a class="" href="04-tactics-basic.html">六个基础招式：拆、代、收</a></li><li><a class="" href="05-tactics-structure.html">另外六个招式：把证明写成文章</a></li><li><a class="" href="06-notation.html">构造子与记号：把「设」和「取」翻译成机制</a></li><li><a class="" href="07-lean-basics.html">先认清一段 Lean 代码的骨架</a></li></ol><div class="grp">下篇 · 应用</div><ol><li><a class="" href="08-goal.html">把「无理」翻译成一个方程</a></li><li><a class="" href="09-def.html">用「存在」工作：构造与解构</a></li><li><a class="" href="10-parity.html">非奇即偶：第一个归纳证明</a></li><li><a class="" href="11-exclusive.html">奇偶互斥：一条不等式就够</a></li><li><a class="" href="12-square.html">平方不改变奇偶</a></li><li><a class="" href="13-key.html">关键的一步：平方是偶数，底数就是偶数</a></li><li><a class="" href="14-descent.html">无限递降：为什么「更小的解」不可能存在</a></li><li><a class="" href="15-theorem.html">主定理：把引理接起来</a></li><li><a class="" href="16-trust.html">证明为什么可信：三条标准与三条公理</a></li><li><a class="" href="17-map.html">回头看：整条链路与用到的招式</a></li><li><a class="on" href="18-verify.html">自己验证：跑一遍，然后把它改坏</a></li></ol>
+  <div class="navbody"><div class="grp">上篇 · 基础</div><ol><li><a class="" href="index.html">√2 是无理数</a></li><li><a class="" href="01-curry-howard.html">类型即命题：先弄懂这门语言的底层约定</a></li><li><a class="" href="02-types.html">Pi 类型与 Prop 宇宙：Lean 里所有东西的归属</a></li><li><a class="" href="03-tactics.html">形式化证明与策略：把大目标拆成小目标</a></li><li><a class="" href="04-tactics-basic.html">拆与收：七个基本招式</a></li><li><a class="" href="05-tactics-structure.html">构造、判定与生态写法：另外八个</a></li><li><a class="" href="06-notation.html">构造子与记号：把「设」和「取」翻译成机制</a></li><li><a class="" href="07-lean-basics.html">先认清一段 Lean 代码的骨架</a></li></ol><div class="grp">下篇 · 应用</div><ol><li><a class="" href="08-goal.html">把「无理」翻译成一个方程</a></li><li><a class="" href="09-def.html">用「存在」工作：构造与解构</a></li><li><a class="" href="10-parity.html">非奇即偶：第一个归纳证明</a></li><li><a class="" href="11-exclusive.html">奇偶互斥：一条不等式就够</a></li><li><a class="" href="12-square.html">平方不改变奇偶</a></li><li><a class="" href="13-key.html">关键的一步：平方是偶数，底数就是偶数</a></li><li><a class="" href="14-descent.html">无限递降：为什么「更小的解」不可能存在</a></li><li><a class="" href="15-theorem.html">主定理：把引理接起来</a></li><li><a class="" href="16-trust.html">证明为什么可信：三条标准与三条公理</a></li><li><a class="" href="17-map.html">回头看：整条链路与用到的招式</a></li><li><a class="on" href="18-verify.html">自己验证：跑一遍，然后把它改坏</a></li></ol>
   <div class="foot">
     <a href="https://github.com/akkaze/sqrt2-irrational">源代码</a><br>
     <a href="https://github.com/akkaze/sqrt2-irrational#readme">如何运行</a>
@@ -35,15 +35,15 @@
 <li>想确认没有偷偷用假设，写 <code>#print axioms sqrt_two_irrational</code>，它会列出这条定理依赖的全部公理。</li>
 </ul>
 <h2>三个可以马上做的实验</h2>
-<p><strong>实验一：删掉一条前提</strong>。把主定理里的 <code>(hq : q ≠ 0)</code> 去掉，改写成对任意 <img class="eqi" src="assets/eqi-296.svg" alt="公式"> 成立。你会发现它证不出来了——因为 <img class="eqi" src="assets/eqi-297.svg" alt="公式"> 时等式显然可以成立（<img class="eqi" src="assets/eqi-298.svg" alt="公式">）。<span class="hi">前提不是装饰，缺了就是假的</span>。</p>
+<p><strong>实验一：删掉一条前提</strong>。把主定理里的 <code>(hq : q ≠ 0)</code> 去掉，改写成对任意 <img class="eqi" src="assets/eqi-308.svg" alt="公式"> 成立。你会发现它证不出来了——因为 <img class="eqi" src="assets/eqi-309.svg" alt="公式"> 时等式显然可以成立（<img class="eqi" src="assets/eqi-310.svg" alt="公式">）。<span class="hi">前提不是装饰，缺了就是假的</span>。</p>
 <p><strong>实验二：改坏一个见证</strong>。在 <code>odd_mul_self</code> 里把见证从 <code>2*k*k + 2*k</code> 改成 <code>2*k*k</code>，编译会失败并留下一个无法闭合的等式。把目标打印出来，对着纸面展开式比对，你就能看到差在哪一项。</p>
-<p><strong>实验三：把强归纳换成普通归纳</strong>。把 <code>Nat.strongRecOn</code> 改成普通 <code>induction</code>，会立刻卡住：你需要「<img class="eqi" src="assets/eqi-299.svg" alt="公式"> 时结论成立」，而普通归纳只给你「<img class="eqi" src="assets/eqi-300.svg" alt="公式"> 时成立」。<span class="hi">这一步是整条证明里唯一必须用强归纳的地方</span>。</p>
+<p><strong>实验三：把强归纳换成普通归纳</strong>。把 <code>Nat.strongRecOn</code> 改成普通 <code>induction</code>，会立刻卡住：你需要「<img class="eqi" src="assets/eqi-311.svg" alt="公式"> 时结论成立」，而普通归纳只给你「<img class="eqi" src="assets/eqi-312.svg" alt="公式"> 时成立」。<span class="hi">这一步是整条证明里唯一必须用强归纳的地方</span>。</p>
 <h2>接下来可以往哪走</h2>
 <p>这条证明刻意做得很小，方便读完。真实的数学库会在此基础上继续长：</p>
 <ul>
-<li><strong>换成整数或有理数</strong>：把结论改写成「不存在有理数 <img class="eqi" src="assets/eqi-301.svg" alt="公式"> 使 <img class="eqi" src="assets/eqi-302.svg" alt="公式">」，需要引入有理数的表示与约分。</li>
-<li><strong>推广到一般的素数</strong>：<img class="eqi" src="assets/eqi-303.svg" alt="公式"> 对任意素数 <img class="eqi" src="assets/eqi-304.svg" alt="公式"> 都无理。证明结构与本文几乎一样，只是把「偶数」换成「<img class="eqi" src="assets/eqi-305.svg" alt="公式"> 的倍数」。</li>
-<li><strong>换个更强的结论</strong>：<img class="eqi" src="assets/eqi-306.svg" alt="公式"> 的无理性等价于「<img class="eqi" src="assets/eqi-307.svg" alt="公式"> 不是有理数的平方」，后者可以进一步推广到「非完全平方数的平方根都无理」。</li>
+<li><strong>换成整数或有理数</strong>：把结论改写成「不存在有理数 <img class="eqi" src="assets/eqi-313.svg" alt="公式"> 使 <img class="eqi" src="assets/eqi-314.svg" alt="公式">」，需要引入有理数的表示与约分。</li>
+<li><strong>推广到一般的素数</strong>：<img class="eqi" src="assets/eqi-315.svg" alt="公式"> 对任意素数 <img class="eqi" src="assets/eqi-316.svg" alt="公式"> 都无理。证明结构与本文几乎一样，只是把「偶数」换成「<img class="eqi" src="assets/eqi-317.svg" alt="公式"> 的倍数」。</li>
+<li><strong>换个更强的结论</strong>：<img class="eqi" src="assets/eqi-318.svg" alt="公式"> 的无理性等价于「<img class="eqi" src="assets/eqi-319.svg" alt="公式"> 不是有理数的平方」，后者可以进一步推广到「非完全平方数的平方根都无理」。</li>
 </ul>
 <aside class="note"><b>一个诚实的提醒</b><p>形式化证明不难在数学，难在<strong>耐心</strong>：把一个「显然」拆成五步，再确认每一步都对。这条证明只有几十行，已经能让你体会到那种「必须说清楚」的压力。真正的收获不是记住这段代码，而是习惯这种压力。</p></aside>
 </article>

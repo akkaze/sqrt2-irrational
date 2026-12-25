@@ -111,6 +111,14 @@ $ n^2 $
 #pagebreak()
 $ n $
 #pagebreak()
+$ n = 2k $
+#pagebreak()
+$ k $
+#pagebreak()
+$ n = 2k $
+#pagebreak()
+$ k $
+#pagebreak()
 $ A $
 #pagebreak()
 $ B $
@@ -163,9 +171,25 @@ $ a != b $
 #pagebreak()
 $ a = b -> "False" $
 #pagebreak()
+$ n $
+#pagebreak()
+$ n $
+#pagebreak()
+$ k $
+#pagebreak()
+$ k $
+#pagebreak()
+$ P $
+#pagebreak()
+$ p $
+#pagebreak()
 $ p = 2a $
 #pagebreak()
+$ n = 2k $
+#pagebreak()
 $ n = 2a $
+#pagebreak()
+$ k $
 #pagebreak()
 $ n $
 #pagebreak()

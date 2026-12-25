@@ -15,7 +15,7 @@
   <div class="sub">Lean 4 证明 · 循序渐进的教程</div>
   <div class="quote">「数学存于万物之中。」<span class="who">毕达哥拉斯</span></div>
   <button class="navbtn" type="button" aria-expanded="false">目录 ▾</button>
-  <div class="navbody"><div class="grp">上篇 · 基础</div><ol><li><a class="" href="index.html">√2 是无理数</a></li><li><a class="" href="01-curry-howard.html">类型即命题：先弄懂这门语言的底层约定</a></li><li><a class="" href="02-types.html">Pi 类型与 Prop 宇宙：Lean 里所有东西的归属</a></li><li><a class="" href="03-tactics.html">形式化证明与策略：把大目标拆成小目标</a></li><li><a class="" href="04-tactics-basic.html">六个基础招式：拆、代、收</a></li><li><a class="" href="05-tactics-structure.html">另外六个招式：把证明写成文章</a></li><li><a class="" href="06-notation.html">构造子与记号：把「设」和「取」翻译成机制</a></li><li><a class="" href="07-lean-basics.html">先认清一段 Lean 代码的骨架</a></li></ol><div class="grp">下篇 · 应用</div><ol><li><a class="" href="08-goal.html">把「无理」翻译成一个方程</a></li><li><a class="" href="09-def.html">用「存在」工作：构造与解构</a></li><li><a class="" href="10-parity.html">非奇即偶：第一个归纳证明</a></li><li><a class="" href="11-exclusive.html">奇偶互斥：一条不等式就够</a></li><li><a class="" href="12-square.html">平方不改变奇偶</a></li><li><a class="on" href="13-key.html">关键的一步：平方是偶数，底数就是偶数</a></li><li><a class="" href="14-descent.html">无限递降：为什么「更小的解」不可能存在</a></li><li><a class="" href="15-theorem.html">主定理：把引理接起来</a></li><li><a class="" href="16-trust.html">证明为什么可信：三条标准与三条公理</a></li><li><a class="" href="17-map.html">回头看：整条链路与用到的招式</a></li><li><a class="" href="18-verify.html">自己验证：跑一遍，然后把它改坏</a></li></ol>
+  <div class="navbody"><div class="grp">上篇 · 基础</div><ol><li><a class="" href="index.html">√2 是无理数</a></li><li><a class="" href="01-curry-howard.html">类型即命题：先弄懂这门语言的底层约定</a></li><li><a class="" href="02-types.html">Pi 类型与 Prop 宇宙：Lean 里所有东西的归属</a></li><li><a class="" href="03-tactics.html">形式化证明与策略：把大目标拆成小目标</a></li><li><a class="" href="04-tactics-basic.html">拆与收：七个基本招式</a></li><li><a class="" href="05-tactics-structure.html">构造、判定与生态写法：另外八个</a></li><li><a class="" href="06-notation.html">构造子与记号：把「设」和「取」翻译成机制</a></li><li><a class="" href="07-lean-basics.html">先认清一段 Lean 代码的骨架</a></li></ol><div class="grp">下篇 · 应用</div><ol><li><a class="" href="08-goal.html">把「无理」翻译成一个方程</a></li><li><a class="" href="09-def.html">用「存在」工作：构造与解构</a></li><li><a class="" href="10-parity.html">非奇即偶：第一个归纳证明</a></li><li><a class="" href="11-exclusive.html">奇偶互斥：一条不等式就够</a></li><li><a class="" href="12-square.html">平方不改变奇偶</a></li><li><a class="on" href="13-key.html">关键的一步：平方是偶数，底数就是偶数</a></li><li><a class="" href="14-descent.html">无限递降：为什么「更小的解」不可能存在</a></li><li><a class="" href="15-theorem.html">主定理：把引理接起来</a></li><li><a class="" href="16-trust.html">证明为什么可信：三条标准与三条公理</a></li><li><a class="" href="17-map.html">回头看：整条链路与用到的招式</a></li><li><a class="" href="18-verify.html">自己验证：跑一遍，然后把它改坏</a></li></ol>
   <div class="foot">
     <a href="https://github.com/akkaze/sqrt2-irrational">源代码</a><br>
     <a href="https://github.com/akkaze/sqrt2-irrational#readme">如何运行</a>
@@ -31,14 +31,14 @@
 <ul>
 <li>注意方向：<span class="hi">从平方推到底数</span>，不是反过来。</li>
 <li>反过来（底数偶 ⇒ 平方偶）在上一章已经证过，很容易；这个方向才需要分类讨论。</li>
-<li>它在主证明里会出场两次：一次对 <img class="eqi" src="assets/eqi-208.svg" alt="公式">，一次对 <img class="eqi" src="assets/eqi-209.svg" alt="公式">。</li>
+<li>它在主证明里会出场两次：一次对 <img class="eqi" src="assets/eqi-220.svg" alt="公式">，一次对 <img class="eqi" src="assets/eqi-221.svg" alt="公式">。</li>
 </ul>
 <h2>证明思路</h2>
-<p>手上只有一个信息：<img class="eqi" src="assets/eqi-210.svg" alt="公式"> 是偶数。要对 <img class="eqi" src="assets/eqi-211.svg" alt="公式"> 下手，就得先知道 <img class="eqi" src="assets/eqi-212.svg" alt="公式"> 长什么样。于是回到那条分类许可证：</p>
+<p>手上只有一个信息：<img class="eqi" src="assets/eqi-222.svg" alt="公式"> 是偶数。要对 <img class="eqi" src="assets/eqi-223.svg" alt="公式"> 下手，就得先知道 <img class="eqi" src="assets/eqi-224.svg" alt="公式"> 长什么样。于是回到那条分类许可证：</p>
 <figure><img src="assets/fig-4.svg" alt="关键引理：对 p 分类，偶的那支直接成立，奇的那支撞上矛盾" loading="lazy"><figcaption>关键引理：对 p 分类，偶的那支直接成立，奇的那支撞上矛盾</figcaption></figure>
 <ul>
-<li>若 <img class="eqi" src="assets/eqi-213.svg" alt="公式"> 是偶数：这正是要证的，分支闭合。</li>
-<li>若 <img class="eqi" src="assets/eqi-214.svg" alt="公式"> 是奇数：由上一章的引理，<img class="eqi" src="assets/eqi-215.svg" alt="公式"> 也是奇数；但已知 <img class="eqi" src="assets/eqi-216.svg" alt="公式"> 是偶数，两者互斥，矛盾。</li>
+<li>若 <img class="eqi" src="assets/eqi-225.svg" alt="公式"> 是偶数：这正是要证的，分支闭合。</li>
+<li>若 <img class="eqi" src="assets/eqi-226.svg" alt="公式"> 是奇数：由上一章的引理，<img class="eqi" src="assets/eqi-227.svg" alt="公式"> 也是奇数；但已知 <img class="eqi" src="assets/eqi-228.svg" alt="公式"> 是偶数，两者互斥，矛盾。</li>
 <li><span class="hi">两支都处理完，结论成立</span>。</li>
 <p>这是一次标准的<strong>反证 + 分类</strong>组合：分类负责穷尽可能，矛盾负责关掉死路。</p>
 </ul>
@@ -49,7 +49,7 @@
   · <span class="k">exact</span> (even_ne_odd h (odd_mul_self hn)).elim</code></pre>
 <p>逐行：</p>
 <ul>
-<li><code>rcases even_or_odd n with hn | hn</code> 对 <img class="eqi" src="assets/eqi-217.svg" alt="公式"> 分类。<code>rcases</code> 和 <code>obtain</code> 是同一个工具的不同名字，都用来拆结构，<code>|</code> 表示「两种情形」。</li>
+<li><code>rcases even_or_odd n with hn | hn</code> 对 <img class="eqi" src="assets/eqi-229.svg" alt="公式"> 分类。<code>rcases</code> 和 <code>obtain</code> 是同一个工具的不同名字，都用来拆结构，<code>|</code> 表示「两种情形」。</li>
 <li>第一个 <code>·</code> 开始处理第一支：<code>hn : Even n</code>，直接交卷。</li>
 <li>第二个 <code>·</code> 处理第二支：<code>hn : Odd n</code>。<code>odd_mul_self hn</code> 给出 <code>Odd (n * n)</code>，与 <code>h</code> 撞车，<code>even_ne_odd</code> 直接产出 <code>False</code>。</li>
 <li>末尾 <code>.elim</code> 的意思是：<span class="hi">这个 <code>False</code> 没有内容，所以任何目标都能从这里闭合</span>。</li>
@@ -57,14 +57,14 @@
 <aside class="note"><b>为什么 .elim 能收尾</b><p><code>False</code> 是空类型，没有任何元素。既然你「造出了」一个 <code>False</code>，就等于证明了不可能发生的事已经发生——从它出发，什么都能推出。这条规则叫<strong>爆炸原理</strong>，是空类型的消除规则。</p></aside>
 <h2>这里各条引理的分工</h2>
 <p>把这一章看成一次装配：</p>
-<table><thead><tr><th>引理</th><th>在这一步的角色</th></tr></thead><tbody><tr><td><code>even_or_odd</code></td><td>提供分类，保证两支穷尽</td></tr><tr><td><code>odd_mul_self</code></td><td>把「<img class="eqi" src="assets/eqi-218.svg" alt="公式"> 奇」翻译成「<img class="eqi" src="assets/eqi-219.svg" alt="公式"> 奇」</td></tr><tr><td><code>even_ne_odd</code></td><td>判定「<img class="eqi" src="assets/eqi-220.svg" alt="公式"> 既偶又奇」不可能</td></tr></tbody></table>
+<table><thead><tr><th>引理</th><th>在这一步的角色</th></tr></thead><tbody><tr><td><code>even_or_odd</code></td><td>提供分类，保证两支穷尽</td></tr><tr><td><code>odd_mul_self</code></td><td>把「<img class="eqi" src="assets/eqi-230.svg" alt="公式"> 奇」翻译成「<img class="eqi" src="assets/eqi-231.svg" alt="公式"> 奇」</td></tr><tr><td><code>even_ne_odd</code></td><td>判定「<img class="eqi" src="assets/eqi-232.svg" alt="公式"> 既偶又奇」不可能</td></tr></tbody></table>
 <ul>
 <li>三条引理缺一不可，<span class="hi">少任何一条都无法闭合这条引理</span>。</li>
 <li>注意它们的来源：前两条来自「形状」层面的推理，第三条来自纯算术判定。</li>
 <li>这也是形式化证明的常见结构：<span class="hi">一条引理的证明，就是几条更小的引理各就各位</span>。</li>
 </ul>
 <h2>到这里的进度</h2>
-<p>我们已经能回答「<img class="eqi" src="assets/eqi-221.svg" alt="公式"> 偶 ⇒ <img class="eqi" src="assets/eqi-222.svg" alt="公式"> 偶」这个问题了。主证明还差最后一环：为什么「得到更小的一对解」是不能接受的。</p>
+<p>我们已经能回答「<img class="eqi" src="assets/eqi-233.svg" alt="公式"> 偶 ⇒ <img class="eqi" src="assets/eqi-234.svg" alt="公式"> 偶」这个问题了。主证明还差最后一环：为什么「得到更小的一对解」是不能接受的。</p>
 <p>下一章处理这件事，那里会第一次出现强归纳。</p>
 </article>
 <nav class="pager"><a href="12-square.html">← 平方不改变奇偶</a><a href="14-descent.html">无限递降：为什么「更小的解」不可能存在 →</a></nav>

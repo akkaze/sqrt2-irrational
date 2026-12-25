@@ -143,7 +143,7 @@
   columns: (322pt,),
   row-gutter: 8pt,
   card([#text(fill: c-blue, weight: "bold")[① 搬前提] #text(size: 9.5pt, fill: c-gray)[把信息拆进假设区] #linebreak()
-        `intro` · `obtain` · `rcases`],
+        `intro` · `obtain` · `cases` · `rcases` · `rintro`],
        fill: blue, stroke: c-blue),
   card([#text(fill: c-amber, weight: "bold")[② 改目标] #text(size: 9.5pt, fill: c-gray)[换一个更容易的说法] #linebreak()
         `rw` · `refine` · `have` · `calc` #linebreak()
