@@ -91,7 +91,7 @@
 
 - 记不住没关系，==用的时候回来查表就行==；重要的是知道每一格属于「搬前提 / 改目标 / 收尾」哪一类。
 
-记号这一层通了，语言部分就到这里。接下来进入证明：[第 5 章](05-tactics.html)看证明状态，[第 6 章](06-tactics-basic.html)和[第 7 章](07-tactics-structure.html)把十五个招式逐个拆开，[第 8 章](08-mathlib.html)、[第 9 章](09-lean-basics.html)讲生态与代码骨架，[第 10 章](10-engineering.html)、[第 11 章](11-trust.html)讲工程与可信。应用篇要等[第 12 章](12-roadmap.html)的路线图才开场。
+记号这一层通了，语言部分就到这里。接下来进入证明：<a href="05-tactics.html">第 5 章</a>看证明状态，<a href="06-tactics-basic.html">第 6 章</a>和<a href="07-tactics-structure.html">第 7 章</a>把十五个招式逐个拆开，<a href="08-mathlib.html">第 8 章</a>、<a href="09-lean-basics.html">第 9 章</a>讲生态与代码骨架，<a href="10-engineering.html">第 10 章</a>、<a href="11-trust.html">第 11 章</a>讲工程与可信。应用篇要等<a href="12-roadmap.html">第 12 章</a>的路线图才开场。
 
 ## 符号速查：`:=`、`=`、`:` 和一批怪符号
 

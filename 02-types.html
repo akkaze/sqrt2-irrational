@@ -26,7 +26,7 @@
 <main>
 <article>
 <h1>Pi 与 Sigma：依赖类型的两大构造</h1>
-<p class="lede">[上一章](01-curry-howard.html)说「命题即类型」。这一章回答更基础的问题：类型本身住在哪，函数类型为什么能表达「对所有」，命题和数据的层级差在哪里。</p>
+<p class="lede"><a href="01-curry-howard.html">上一章</a>说「命题即类型」。这一章回答更基础的问题：类型本身住在哪，函数类型为什么能表达「对所有」，命题和数据的层级差在哪里。</p>
 <h2>Pi：依赖函数，对应全称</h2>
 <p>Lean 里所有的「对所有」都是<strong>依赖函数类型</strong>，写作 <code>∀ x : α, β x</code>：</p>
 <pre data-lang="lean"><code><span class="c">-- 依赖函数：返回的类型依赖输入</span>

@@ -92,7 +92,7 @@ theorem even_mul_self {n : Nat} (h : Even n) : Even (n * n)
 报错会级联：第一条错误往往才是根因，后面的都是它的连锁反应。修完第一条再重新编译，别一口气改五处。
 :::
 
-骨架清楚了。[下一章](10-engineering.html)先把工程摆好，再讨论凭什么相信编译结果——之后才进入应用篇。
+骨架清楚了。<a href="10-engineering.html">下一章</a>先把工程摆好，再讨论凭什么相信编译结果——之后才进入应用篇。
 
 ## 读真实代码的三个工具
 
@@ -121,5 +121,5 @@ variable (n : Nat)
 
 - `#check foo`：看类型，最快弄清「这个东西是什么」。
 - `#print foo`：看定义或证明的完整内容。
-- `#print axioms foo`：看它依赖哪些公理（[第 11 章](11-trust.html)细讲）。
+- `#print axioms foo`：看它依赖哪些公理（<a href="11-trust.html">第 11 章</a>细讲）。
 
