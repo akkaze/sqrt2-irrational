@@ -60,4 +60,19 @@ theorem even_of_mul_self_even {n : Nat} (h : Even (n * n)) : Even n := by
 
 我们已经能回答「$p^2$ 偶 ⇒ $p$ 偶」这个问题了。主证明还差最后一环：为什么「得到更小的一对解」是不能接受的。
 
+## 纸面说法 ↔ Lean 对照
+
+把这一章的话在两种表述之间对一遍：
+
+| 纸面上怎么说 | Lean 里怎么写 | 背后的机制 |
+|---|---|---|
+| $n$ 要么偶、要么奇，没有第三种 | `rcases even_or_odd n with` 后接两个 `·` 分支 | 分类许可证保证两支穷尽 |
+| 偶的那一支：这正是要证的 | `exact hn` | 假设与目标相同，直接交卷 |
+| 奇的那一支：$n^2$ 也是奇数 | `odd_mul_self hn` | <a href="17-square.html">17 章</a>的守恒引理把「$n$ 奇」翻成「$n^2$ 奇」 |
+| 可它已知是偶数，两者互斥 | `even_ne_odd h (odd_mul_self hn)` | 互斥引理判定「既偶又奇」不可能，产出 `False` |
+| 这支不可能，于是结论照样成立 | `(even_ne_odd h (odd_mul_self hn)).elim` | `False` 是空类型，可以闭合任意目标 |
+| 平方是偶数，底数必然是偶数 | `even_of_mul_self_even` 的类型 | 前提是 `Even (n * n)`，结论是 `Even n`，方向不可反过来 |
+
+- ==两支必须都闭合==：偶的那支靠 `exact`，奇的那支靠矛盾，缺一支证明就停在半路。
+
 <a href="19-descent.html">下一章</a>处理这件事，那里会第一次出现强归纳。

@@ -109,4 +109,18 @@ import Mathlib
 
 正因如此，这份教程的主证明坚持零依赖：==一条 `rw` 能说清楚的事，不必交给 `simp` 去猜==。
 
+## 纸面说法 ↔ Lean 对照
+
+把这一章的话在两种表述之间对一遍：
+
+| 纸面上怎么说 | Lean 里怎么写 | 背后的机制 |
+|---|---|---|
+| 「分两种情形」 | `rcases h with hn \| hn`，core 里是 `cases h with \| inl hn => …` | `rcases` 是 `obtain` 与 `cases` 的合体，不是新能力 |
+| 「先把这个存在拆开」 | `rcases h with ⟨k, hk⟩`，等于 `obtain ⟨k, hk⟩ := h` | 尖括号模式逐层剥开依赖对 |
+| 「任取 $p$，再设它满足……」 | `rintro p hp`，等于两步 `intro` | 引入与解构做成了一条命令 |
+| 「设 $p = a$，直接代进去」 | `rintro rfl`，core 里要一次 `subst` | 等式模式顺便完成代入 |
+| 「这个式子化简一下」 | `simp`，约等于一串 `rw` 加 `rfl` | 自动重写，方便但不可控 |
+
+- 读别人的代码先做一次翻译：`rcases` 换成 `obtain` / `cases`，`rintro` 换成 `intro`，剩下的才是真正的新东西。
+
 生态写法看完了。<a href="09-lean-basics.html">下一章</a>回到具体代码：一段定理由哪几个部件组成，报错该怎么读。
