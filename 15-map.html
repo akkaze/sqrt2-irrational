@@ -13,7 +13,7 @@
 <nav class="side">
   <a class="brand" href="index.html">√2 是无理数</a>
   <div class="sub">Lean 4 证明 · 循序渐进的教程</div>
-  <ol><li><a class="" href="index.html">√2 是无理数</a></li><li><a class="" href="01-curry-howard.html">类型即命题：先弄懂这门语言的底层约定</a></li><li><a class="" href="02-tactics.html">形式化证明与策略：把大目标拆成小目标</a></li><li><a class="" href="03-notation.html">构造子与记号：把「设」和「取」翻译成机制</a></li><li><a class="" href="04-lean-basics.html">先认清一段 Lean 代码的骨架</a></li><li><a class="" href="05-goal.html">把「无理」翻译成一个方程</a></li><li><a class="" href="06-def.html">用「存在」工作：构造与解构</a></li><li><a class="" href="07-parity.html">非奇即偶：第一个归纳证明</a></li><li><a class="" href="08-exclusive.html">奇偶互斥：一条不等式就够</a></li><li><a class="" href="09-square.html">平方不改变奇偶</a></li><li><a class="" href="10-key.html">关键的一步：平方是偶数，底数就是偶数</a></li><li><a class="" href="11-descent.html">无限递降：为什么「更小的解」不可能存在</a></li><li><a class="" href="12-theorem.html">主定理：把引理接起来</a></li><li><a class="on" href="13-map.html">回头看：整条链路与用到的招式</a></li><li><a class="" href="14-verify.html">自己验证：跑一遍，然后把它改坏</a></li></ol>
+  <ol><li><a class="" href="index.html">√2 是无理数</a></li><li><a class="" href="01-curry-howard.html">类型即命题：先弄懂这门语言的底层约定</a></li><li><a class="" href="02-tactics.html">形式化证明与策略：把大目标拆成小目标</a></li><li><a class="" href="03-tactics-basic.html">六个基础招式：拆、代、收</a></li><li><a class="" href="04-tactics-structure.html">另外六个招式：把证明写成文章</a></li><li><a class="" href="05-notation.html">构造子与记号：把「设」和「取」翻译成机制</a></li><li><a class="" href="06-lean-basics.html">先认清一段 Lean 代码的骨架</a></li><li><a class="" href="07-goal.html">把「无理」翻译成一个方程</a></li><li><a class="" href="08-def.html">用「存在」工作：构造与解构</a></li><li><a class="" href="09-parity.html">非奇即偶：第一个归纳证明</a></li><li><a class="" href="10-exclusive.html">奇偶互斥：一条不等式就够</a></li><li><a class="" href="11-square.html">平方不改变奇偶</a></li><li><a class="" href="12-key.html">关键的一步：平方是偶数，底数就是偶数</a></li><li><a class="" href="13-descent.html">无限递降：为什么「更小的解」不可能存在</a></li><li><a class="" href="14-theorem.html">主定理：把引理接起来</a></li><li><a class="on" href="15-map.html">回头看：整条链路与用到的招式</a></li><li><a class="" href="16-verify.html">自己验证：跑一遍，然后把它改坏</a></li></ol>
   <div class="foot">
     <a href="https://github.com/akkaze/sqrt2-irrational">源代码</a><br>
     <a href="https://github.com/akkaze/sqrt2-irrational#readme">如何运行</a>
@@ -24,7 +24,7 @@
 <h1>回头看：整条链路与用到的招式</h1>
 <p class="lede">把走过的路重走一遍，这次只看骨架。</p>
 <h2>一句话版本</h2>
-<p>证明的全部内容是：<span class="hi">假设 <img class="eqi" src="assets/eqi-259.svg" alt="公式">，一步步造出更小的解，直到无法继续</span>。</p>
+<p>证明的全部内容是：<span class="hi">假设 <img class="eqi" src="assets/eqi-260.svg" alt="公式">，一步步造出更小的解，直到无法继续</span>。</p>
 <ul>
 <li>用到的数学：奇偶性、一次分类讨论、一次强归纳。</li>
 <li>用到的工具：存在量词的拆装、乘法重写、线性算术判定。</li>
@@ -33,13 +33,13 @@
 <h2>链条</h2>
 <p>从底到顶一共七层：</p>
 <ol>
-<li><strong>定义</strong>：<img class="eqi" src="assets/eqi-260.svg" alt="公式">、<img class="eqi" src="assets/eqi-261.svg" alt="公式"> 写成存在量词。</li>
+<li><strong>定义</strong>：<img class="eqi" src="assets/eqi-261.svg" alt="公式">、<img class="eqi" src="assets/eqi-262.svg" alt="公式"> 写成存在量词。</li>
 <li><strong>分类</strong>：任何自然数非偶即奇。</li>
 <li><strong>互斥</strong>：不可能同时是两种。</li>
 <li><strong>守恒</strong>：奇数的平方仍奇。</li>
 <li><strong>关键</strong>：平方偶 ⇒ 底数偶。</li>
-<li><strong>核心</strong>：等式 <img class="eqi" src="assets/eqi-262.svg" alt="公式"> 只有平凡解。</li>
-<li><strong>主定理</strong>：<img class="eqi" src="assets/eqi-263.svg" alt="公式"> 不是有理数。</li>
+<li><strong>核心</strong>：等式 <img class="eqi" src="assets/eqi-263.svg" alt="公式"> 只有平凡解。</li>
+<li><strong>主定理</strong>：<img class="eqi" src="assets/eqi-264.svg" alt="公式"> 不是有理数。</li>
 <p><span class="hi">每一层只依赖它下面那层</span>，没有跨层引用。这是好证明的共同特征：结构清楚，替换任意一层都不影响其他部分。</p>
 </ol>
 <h2>招式表</h2>
@@ -52,10 +52,10 @@
 <p><strong>模式一：拆开—代入—重装</strong>。几乎所有引理都是这个三步：把假设里的存在拆开，把见证代进目标，再把结果重新包装成需要的形状。</p>
 <p><strong>模式二：分类要配互斥</strong>。每次说「分两种情形」，都得确认两种情形不重叠。少这一步，证明会留下一个隐蔽的漏洞。</p>
 <p><strong>模式三：矛盾用来关死路</strong>。当某条分支不可能成立时，不必硬证结论，直接造矛盾，再用空类型收尾即可。</p>
-<aside class="note"><b>一个反直觉的收获</b><p>这套证明里最难的部分不是数学，而是<strong>把「显然」写清楚</strong>：<img class="eqi" src="assets/eqi-264.svg" alt="公式"> 要几步重写，<img class="eqi" src="assets/eqi-265.svg" alt="公式"> 可以约去要先证明 <img class="eqi" src="assets/eqi-266.svg" alt="公式">。形式化的价值正在于此——它逼你把省略的每一处都补上。</p></aside>
+<aside class="note"><b>一个反直觉的收获</b><p>这套证明里最难的部分不是数学，而是<strong>把「显然」写清楚</strong>：<img class="eqi" src="assets/eqi-265.svg" alt="公式"> 要几步重写，<img class="eqi" src="assets/eqi-266.svg" alt="公式"> 可以约去要先证明 <img class="eqi" src="assets/eqi-267.svg" alt="公式">。形式化的价值正在于此——它逼你把省略的每一处都补上。</p></aside>
 <p>最后一步：自己跑一遍，看看它是不是真的成立。</p>
 </article>
-<nav class="pager"><a href="12-theorem.html">← 主定理：把引理接起来</a><a href="14-verify.html">自己验证：跑一遍，然后把它改坏 →</a></nav>
+<nav class="pager"><a href="14-theorem.html">← 主定理：把引理接起来</a><a href="16-verify.html">自己验证：跑一遍，然后把它改坏 →</a></nav>
 </main>
 </div>
 <script src="assets/site.js"></script>
