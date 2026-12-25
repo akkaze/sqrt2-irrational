@@ -26,6 +26,16 @@
 #let c-purple = rgb("#7c3aed")
 #let c-gray = rgb("#64748b")
 
+#let nb(body, fill: rgb("#e8ebef"), line: rgb("#9aa7b4")) = box(
+  fill: fill, stroke: 0.7pt + line, radius: 4pt, inset: 5pt, body,
+)
+#let f-g = rgb("#e8ebef")
+#let f-gl = rgb("#96a3b0")
+#let f-b = rgb("#dde4fb")
+#let f-bl = rgb("#2b4bab")
+#let f-p = rgb("#fbe0db")
+#let f-pl = rgb("#b5533f")
+
 #let card(body, fill: white, stroke: accent, width: 100%) = box(
   stroke: 0.7pt + stroke,
   fill: fill,
@@ -179,17 +189,17 @@
 #pagebreak()
 
 // ---------------------------------------------------------------- 11 omega 流水线
-#align(center, grid(
-  columns: (322pt,),
-  row-gutter: 7pt,
-  card([#text(fill: c-gray, weight: "bold")[① 收集约束] #linebreak()
-        从上下文与目标里取出所有线性关系], fill: white, stroke: c-gray),
-  card([#text(fill: c-blue, weight: "bold")[② 非线性项原子化] #linebreak()
-        把 $k dot k$ 这类项当作不透明原子], fill: blue, stroke: c-blue),
-  card([#text(fill: c-blue, weight: "bold")[③ 整数线性判定] #linebreak()
-        分支消解，找出矛盾或给出赋值], fill: blue, stroke: c-blue),
-  card([#text(fill: c-green, weight: "bold")[④ 反射出证明项] #linebreak()
-        产出的证明仍要过内核检查，不是「相信我」], fill: green, stroke: c-green),
+#align(center, diagram(
+  spacing: 2.0em,
+  node((0, 0), nb([*上下文 + 目标* #linebreak() 所有已知事实与待证命题], fill: f-g, line: f-gl)),
+  node((0, 1), nb([*收集线性约束* #linebreak() $2a$，$n + 1$，$dots$], fill: f-b, line: f-bl)),
+  node((0, 2), nb([*非线性子项原子化* #linebreak() $k dot k -> "atom"$], fill: f-g, line: f-gl)),
+  node((0, 3), nb([*整数线性判定* #linebreak() 分支消解], fill: f-b, line: f-bl)),
+  node((0, 4), nb([*反射构造证明项* #linebreak() 交回内核复核], fill: f-p, line: f-pl)),
+  edge((0, 0), (0, 1), [`omega` 启动]),
+  edge((0, 1), (0, 2)),
+  edge((0, 2), (0, 3)),
+  edge((0, 3), (0, 4)),
 ))
 
 #pagebreak()
@@ -245,15 +255,6 @@
 #pagebreak()
 
 // ---------------------------------------------------------------- 15 引理依赖全景
-#let nb(body, fill: rgb("#e8ebef"), line: rgb("#9aa7b4")) = box(
-  fill: fill, stroke: 0.7pt + line, radius: 4pt, inset: 5pt, body,
-)
-#let f-g = rgb("#e8ebef")
-#let f-gl = rgb("#96a3b0")
-#let f-b = rgb("#dde4fb")
-#let f-bl = rgb("#2b4bab")
-#let f-p = rgb("#fbe0db")
-#let f-pl = rgb("#b5533f")
 
 #{
   set text(size: 9.2pt)

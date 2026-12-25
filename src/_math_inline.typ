@@ -337,6 +337,10 @@ $ 2 != 0 $
 #pagebreak()
 $ 2 != 0 $
 #pagebreak()
+$ 2a $
+#pagebreak()
+$ n+1 $
+#pagebreak()
 $ k dot k $
 #pagebreak()
 $ 2a $

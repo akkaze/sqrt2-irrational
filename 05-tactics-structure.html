@@ -125,16 +125,17 @@
 <p><strong>一句话</strong>：目标是线性算术（加减、常数乘、比较）时，直接交给判定器。</p>
 <p><strong>用法</strong>：<code>omega</code>。</p>
 <p><strong>机制</strong>是一条流水线：</p>
-<figure><img src="assets/fig-11.svg" alt="omega 的工作流程：收集约束、原子化非线性项、线性判定、反射出证明项" loading="lazy"><figcaption>omega 的工作流程：收集约束、原子化非线性项、线性判定、反射出证明项</figcaption></figure>
+<figure><img src="assets/fig-11.svg" alt="omega 的五步流水线：从上下文与目标出发，一步步走到可检查的证明项" loading="lazy"><figcaption>omega 的五步流水线：从上下文与目标出发，一步步走到可检查的证明项</figcaption></figure>
 <ol>
-<li>从上下文与目标里收集所有线性约束；</li>
-<li>把非线性子项（如 <img class="eqi" src="assets/eqi-169.svg" alt="公式">）当作不透明原子；</li>
-<li>在整数上做线性判定，分支消解；</li>
-<li>把判定结果<strong>反射</strong>成一份可检查的证明项。</li>
+<li><strong>上下文 + 目标</strong>：所有已知事实与待证命题，是这条流水线的入口；</li>
+<li><strong>收集线性约束</strong>：把 <img class="eqi" src="assets/eqi-169.svg" alt="公式">、<img class="eqi" src="assets/eqi-170.svg" alt="公式"> 这类关系全部抽出来；</li>
+<li><strong>非线性子项原子化</strong>：<img class="eqi" src="assets/eqi-171.svg" alt="公式"> 不参与判定，先当不透明原子处理；</li>
+<li><strong>整数线性判定</strong>：分支消解，找出矛盾或给出赋值；</li>
+<li><strong>反射构造证明项</strong>：把判定结果转成内核能复核的项，交回去检查。</li>
 </ol>
 <ul>
-<li>第 4 步很关键：<code>omega</code> 不是「相信我」，而是<span class="hi">产出一个内核能验证的证明</span>。</li>
-<li>它能处理 <img class="eqi" src="assets/eqi-170.svg" alt="公式">、<img class="eqi" src="assets/eqi-171.svg" alt="公式">、<img class="eqi" src="assets/eqi-172.svg" alt="公式"> 这类常数运算；不能处理变量乘变量。</li>
+<li>第 5 步很关键：<code>omega</code> 不是「相信我」，而是<span class="hi">产出一个内核能验证的证明</span>。</li>
+<li>它能处理 <img class="eqi" src="assets/eqi-172.svg" alt="公式">、<img class="eqi" src="assets/eqi-173.svg" alt="公式">、<img class="eqi" src="assets/eqi-174.svg" alt="公式"> 这类常数运算；不能处理变量乘变量。</li>
 <li>所以本项目的分工很明确：<strong>等式变形归 <code>rw</code>，一句话线性矛盾归 <code>omega</code></strong>。</li>
 <p><strong>本项目的两处出场</strong>：</p>
 </ul>
@@ -143,15 +144,15 @@
   <span class="k">obtain</span> ⟨b, hb⟩ := ho
   <span class="k">omega</span></code></pre>
 <ul>
-<li>拆完得到 <img class="eqi" src="assets/eqi-173.svg" alt="公式"> 与 <img class="eqi" src="assets/eqi-174.svg" alt="公式">，两式相减就是 <img class="eqi" src="assets/eqi-175.svg" alt="公式">——左边偶数、右边奇数，<code>omega</code> 一眼判死。</li>
+<li>拆完得到 <img class="eqi" src="assets/eqi-175.svg" alt="公式"> 与 <img class="eqi" src="assets/eqi-176.svg" alt="公式">，两式相减就是 <img class="eqi" src="assets/eqi-177.svg" alt="公式">——左边偶数、右边奇数，<code>omega</code> 一眼判死。</li>
 </ul>
 <pre data-lang="lean"><code><span class="k">have</span> hlt : b &lt; q := <span class="k">by</span>
   <span class="k">rw</span> [hb]
   <span class="k">omega</span></code></pre>
 <ul>
-<li>已知 <img class="eqi" src="assets/eqi-176.svg" alt="公式"> 且 <img class="eqi" src="assets/eqi-177.svg" alt="公式">，要证 <img class="eqi" src="assets/eqi-178.svg" alt="公式">。这是纯线性不等式，同样一句话。</li>
+<li>已知 <img class="eqi" src="assets/eqi-178.svg" alt="公式"> 且 <img class="eqi" src="assets/eqi-179.svg" alt="公式">，要证 <img class="eqi" src="assets/eqi-180.svg" alt="公式">。这是纯线性不等式，同样一句话。</li>
 </ul>
-<aside class="note warn"><b>常见坑</b><p>用它证含平方的等式（比如 <img class="eqi" src="assets/eqi-179.svg" alt="公式">）会失败——那是非线性的，得先用 <code>rw</code> 把两边整理成「2 乘某物」的形状再约去。</p></aside>
+<aside class="note warn"><b>常见坑</b><p>用它证含平方的等式（比如 <img class="eqi" src="assets/eqi-181.svg" alt="公式">）会失败——那是非线性的，得先用 <code>rw</code> 把两边整理成「2 乘某物」的形状再约去。</p></aside>
 <p><strong>纸面说法</strong>：「显然矛盾」「由奇偶性知不可能」「简单计算可得」。</p>
 <h2>十二个招式合起来是什么</h2>
 <ul>
@@ -159,7 +160,7 @@
 <li>六个组织招式负责<span class="hi">可读</span>：命名、分段、留白、判定；</li>
 <li>真正「算」的只有 <code>rfl</code>、<code>decide</code>、<code>omega</code> 三个，其余都在搬运信息。</li>
 <p>这也解释了为什么形式化证明读起来慢：它不省略任何一步，连「两边显然相等」都要写出来。</p>
-<p>策略这一层通了。下一章换个角度：看构造子怎么把「设 <img class="eqi" src="assets/eqi-180.svg" alt="公式">」变成一条命令，以及三张随时可以回来查的记号表。</p>
+<p>策略这一层通了。下一章换个角度：看构造子怎么把「设 <img class="eqi" src="assets/eqi-182.svg" alt="公式">」变成一条命令，以及三张随时可以回来查的记号表。</p>
 </ul>
 </article>
 <nav class="pager"><a href="04-tactics-basic.html">← 拆与收：七个基本招式</a><a href="06-mathlib.html">Mathlib 生态写法：rcases 与 rintro →</a></nav>
