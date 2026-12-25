@@ -70,6 +70,14 @@
 <li>记不住没关系，<span class="hi">用的时候回来查表就行</span>；重要的是知道每一格属于「搬前提 / 改目标 / 收尾」哪一类。</li>
 <p>记号这一层通了，就可以回到数学本身。下一章从「无理」这个词开始，把它翻译成一个可操作的方程。</p>
 </ul>
+<h2>符号速查：<code>:=</code>、<code>=</code>、<code>:</code> 和一批怪符号</h2>
+<p>Lean 的符号大多有固定读法，混用会写出「看着对但编译不过」的代码。</p>
+<table><thead><tr><th>符号</th><th>读法</th><th>作用</th><th>陷阱</th></tr></thead><tbody><tr><td><code>:</code></td><td>「的类型是」</td><td>声明类型：<code>x : Nat</code></td><td>不是赋值，也不是「等于」</td></tr><tr><td><code>:=</code></td><td>「定义为」</td><td>给出定义体或值：<code>def two := 2</code></td><td>与 <code>:</code> 只差一个等号，含义完全不同</td></tr><tr><td><code>=</code></td><td>「等于」</td><td>等式<strong>命题</strong>：<code>n = 2 * k</code></td><td>它是个类型，不是赋值语句</td></tr><tr><td><code>==</code></td><td>——</td><td><strong>Lean 里没有这个符号</strong></td><td>从其它语言带过来的习惯，会直接报错</td></tr><tr><td><code>→</code></td><td>「若…则」或函数</td><td><code>P → Q</code>、<code>Nat → Nat</code></td><td>命题与函数共用同一符号，这是 Curry–Howard</td></tr><tr><td><code>←</code></td><td>「反向」</td><td><code>rw [← h]</code> 反向重写</td><td>也用于 <code>← h</code> 取反？不，取反是 <code>¬</code></td></tr><tr><td><code>¬</code></td><td>「不成立」</td><td><code>¬ P</code> 即 <code>P → False</code></td><td>本质是函数类型，不是原始符号</td></tr><tr><td><code>⟨ ⟩</code></td><td>「打包」</td><td><code>⟨k, hk⟩</code> 造对或存在</td><td>逗号两侧的顺序必须与构造子一致</td></tr><tr><td>`</td><td>`</td><td>「或者」/「分支」</td><td><code>Or.inl</code>、<code>match</code> 分支</td><td>在 <code>induction ... with</code> 里分隔情形</td></tr><tr><td><code>.</code></td><td>「取成员」/「命名空间」</td><td><code>h.1</code>、<code>Nat.add</code></td><td>两个用途容易混淆，看左边是大写还是变量</td></tr><tr><td><code>_</code></td><td>「由你推断」</td><td><code>⟨_, hk⟩</code> 忽略分量</td><td>用多了会让证明失去可读性</td></tr><tr><td><code>&#x27;</code></td><td>名字的一部分</td><td><code>h&#x27;</code>、<code>ih&#x27;</code></td><td>不是运算符，只是变量名里的撇号</td></tr><tr><td><code>#</code></td><td>「命令」</td><td><code>#check</code>、<code>#print</code></td><td>只在文件顶层用，不能写在 <code>by</code> 里</td></tr><tr><td><code>@</code></td><td>「关掉隐式」</td><td><code>@foo Nat 3</code></td><td>一旦用 <code>@</code>，所有隐式参数都要显式给</td></tr><tr><td><code>by</code></td><td>「开始证明」</td><td><code>:= by</code></td><td>进入策略模式；<code>by</code> 后面必须跟策略</td></tr><tr><td><code>·</code></td><td>「处理这个子目标」</td><td><code>· exact h</code></td><td>焦点符号，等价于缩进加 <code>case</code></td></tr></tbody></table>
+<ul>
+<li>最容易踩的两条：<span class="hi"><code>:</code> 不是赋值、<code>=</code> 不是赋值</span>；Lean 里赋值只有 <code>:=</code> 一处。</li>
+<li><code>==</code> 不存在，判断相等要用 <code>=</code> 或 <code>decide</code>；比较数值用 <code>Nat.beq</code> 之类，而不是 <code>==</code>。</li>
+<li><code>→</code> 与 <code>¬</code> 都是「函数类型」的语法糖，<span class="hi">所以 <code>intro</code> 对它们全都有效</span>。</li>
+</ul>
 </article>
 <nav class="pager"><a href="06-mathlib.html">← Mathlib 生态写法：rcases 与 rintro</a><a href="08-inductive.html">归纳类型与递归：类型是怎么被定义出来的 →</a></nav>
 </main>

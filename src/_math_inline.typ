@@ -657,6 +657,16 @@ $ (a, b) $
 #pagebreak()
 $ b < q $
 #pagebreak()
+$ p $
+#pagebreak()
+$ q $
+#pagebreak()
+$ 0 < 2 $
+#pagebreak()
+$ 2 mid 1 $
+#pagebreak()
+$ 1 $
+#pagebreak()
 $ sqrt(2) = p \/ q $
 #pagebreak()
 $ p^2 $

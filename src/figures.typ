@@ -358,12 +358,23 @@
 #pagebreak()
 
 // ---------------------------------------------------------------- 22 核心事实四步
-#align(center, grid(
-  columns: (330pt,), row-gutter: 7pt,
-  card([*假设* $sqrt(2) = p \/ q$ 既约，$q != 0$], fill: blue, stroke: c-blue),
-  card([*平方假设* $p^2 = 2q^2$（记作 `hsq`）], fill: white, stroke: c-gray),
-  card([*第 1 步* $p = 2a$ #linebreak() $Ev(p^2) -> Ev(p)$], fill: white, stroke: c-gray),
-  card([*第 2 步* $q^2 = 2a^2$ #linebreak() 代入后两边除以 2], fill: green, stroke: c-green),
+#align(center, diagram(
+  spacing: 2.2em,
+  node((0, 0), nb([*假设* $sqrt(2) = p \/ q$，既约 #linebreak() $q != 0$，$Gd(p, q) = 1$], fill: rgb("#fbe0db"), line: rgb("#b5533f"))),
+  node((0, 1), nb([$p^2 = 2q^2$ #linebreak() 平方假设 `hsq`], fill: white, line: c-gray)),
+  node((0, 2), nb([*第 1 步* $p = 2a$ #linebreak() $Ev(p^2) -> Ev(p)$], fill: blue, line: c-blue)),
+  node((0, 3), nb([*第 2 步* $q^2 = 2 a^2$ #linebreak() 代入后两边除以 2], fill: white, line: c-gray)),
+  node((0, 4), nb([*第 3 步* $q = 2b$ #linebreak() 同构：$q$ 也拆半], fill: blue, line: c-blue)),
+  node((0, 5), nb([*第 4 步* $2 divides Gd(2a, 2b)$ #linebreak() 2 是两数的公约数], fill: white, line: c-gray)),
+  node((0, 6), nb([*第 5 步* $2 divides 1$ 与 $Op(1)$ 矛盾 #linebreak() 1 既「偶」又「奇」], fill: blue, line: c-blue)),
+  node((0, 7), nb([*结论* 不存在这样的 $p, q$ #linebreak() $sqrt(2) in.not QQ$：不是分数], fill: rgb("#fbe0db"), line: rgb("#b5533f"))),
+  edge((0, 0), (0, 1), [$q != 0$ · `intro`]),
+  edge((0, 1), (0, 2), [`ha` · 引理 · `cases`]),
+  edge((0, 2), (0, 3), [`hq2` · 消去 2 · `rw`]),
+  edge((0, 3), (0, 4), [`hb` · 引理 · `cases`]),
+  edge((0, 4), (0, 5), [`hcop` · `have`]),
+  edge((0, 5), (0, 6), [引理 2 · `rw` · `cases`]),
+  edge((0, 6), (0, 7), [矛盾 · `exact`]),
 ))
 
 #pagebreak()
@@ -402,4 +413,22 @@
   card([④ `hq` : $q != 0$ → 分母非零], fill: white, stroke: c-gray),
   card([⑤ `hcop` : $Gd(p, q) = 1$ → 既约], fill: white, stroke: c-gray),
   card([⑥ `hsq` : $2 q^2 = p^2$ → 平方假设], fill: green, stroke: c-green),
+))
+
+#pagebreak()
+
+// ---------------------------------------------------------------- 26 exact 四实参
+#align(center, diagram(
+  spacing: 2.4em,
+  node((0, 0), nb([`p` · 分子], fill: blue, line: c-blue)),
+  node((1, 0), nb([`q` · 分母], fill: blue, line: c-blue)),
+  node((2, 0), nb([`hcop` · $Gd(p, q) = 1$], fill: rgb("#dbf0e0"), line: c-green)),
+  node((3, 0), nb([`hsq` · $2 q^2 = p^2$], fill: rgb("#dbf0e0"), line: c-green)),
+  node((1.5, 1), nb([`no_square_is_twice_square` #linebreak() $NN -> NN -> (Gd = 1) -> (2 q^2 = p^2) -> "False"$], fill: blue, line: c-blue)),
+  node((1.5, 2), nb([`False` #linebreak() 恰为目标，证明完成], fill: rgb("#fbe0db"), line: rgb("#b5533f"))),
+  edge((0, 0), (1.5, 1), [实参 1]),
+  edge((1, 0), (1.5, 1), [实参 2]),
+  edge((2, 0), (1.5, 1), [实参 3]),
+  edge((3, 0), (1.5, 1), [实参 4]),
+  edge((1.5, 1), (1.5, 2), [返回值 · `exact` 闭合]),
 ))

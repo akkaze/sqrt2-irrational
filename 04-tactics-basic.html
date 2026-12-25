@@ -143,6 +143,13 @@
 </ul>
 <aside class="note warn"><b>常见坑</b><p>最常见的报错是「差一层包装」：目标是 <code>Even 1</code>，手头是 <code>∃ k, 1 = 2 * k</code> 的证明。这时用类型标注 <code>(⟨c, hc⟩ : Even 1)</code> 或先 <code>show</code> 对齐，而不是反复改表达式。</p></aside>
 <p><strong>纸面说法</strong>：「由……即得」「正是所证」。</p>
+<figure><img src="assets/fig-26.svg" alt="四个实参汇入核心事实，返回值恰好是目标 <code>False</code>" loading="lazy"><figcaption>四个实参汇入核心事实，返回值恰好是目标 <code>False</code></figcaption></figure>
+<ul>
+<li>前两个实参是<strong>数据</strong>（<code>p</code>、<code>q</code>），后两个是<strong>证据</strong>（互质、平方等式）——注意顺序与类型签名严格一致。</li>
+<li>引理的返回值就是 <code>False</code>，而当前目标也正是 <code>False</code>，所以 <code>exact</code> 一步闭合，不需要额外动作。</li>
+<li><span class="hi"><code>exact</code> 只做一件事：核对类型是否完全相同</span>；不做搜索、不做变形、不做猜测。</li>
+<li>若类型差一点点（例如目标写成 <code>¬ (p * p = 2 * (q * q))</code>），Lean 会自动展开 <code>Not</code> 的定义，仍然匹配。</li>
+</ul>
 <h2>cases：按构造子分情形</h2>
 <p><strong>一句话</strong>：把一个假设按构造子拆成若干情形，逐个处理。</p>
 <p><strong>用法</strong>：<code>cases h with | inl h =&gt; … | inr h =&gt; …</code>。</p>
