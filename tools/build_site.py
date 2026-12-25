@@ -325,7 +325,7 @@ class Converter:
                 while i < len(lines) and lines[i].strip():
                     buf.append(lines[i])
                     i += 1
-                out.append("\n".join(buf))
+                out.append("\n".join(self.inline(l) for l in buf))
                 continue
 
             para.append(line)
@@ -344,7 +344,8 @@ PAGE = """<!DOCTYPE html>
 <title>{page_title}</title>
 <meta name="description" content="用 Lean 4 逐步证明 √2 不是有理数的中文教程。">
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
-<link rel="stylesheet" href="assets/site.css?v=20261225d">
+<meta name="build" content="{build}">
+<link rel="stylesheet" href="assets/site.css?v=20261226a">
 </head>
 <body>
 <div id="bar"></div>
@@ -368,13 +369,16 @@ PAGE = """<!DOCTYPE html>
 <nav class="pager">{prev}{next}</nav>
 </main>
 </div>
-<script src="assets/site.js?v=20261225d"></script>
+<script src="assets/site.js?v=20261226a"></script>
 </body>
 </html>
 """
 
 
 def main():
+    import json as _json, time as _time
+    build_id = str(int(_time.time()))
+
     ASSETS.mkdir(exist_ok=True)
     for old in ASSETS.glob("*.svg"):
         old.unlink()
@@ -448,13 +452,14 @@ def main():
         escaped = html.escape(title)
         page_title = escaped if slug == "index" else f"{escaped} · √2 是无理数"
         (ROOT / f"{slug}.html").write_text(
-            PAGE.format(title=escaped, page_title=page_title, nav=nav, body=body, prev=prev, next=nxt),
+            PAGE.format(title=escaped, page_title=page_title, nav=nav, body=body, prev=prev, next=nxt,
+                        build=build_id),
             encoding="utf-8")
 
     (ROOT / ".nojekyll").write_text("", encoding="utf-8")
     import json as _json, time as _time
     (ROOT / "version.json").write_text(
-        _json.dumps({"v": str(int(_time.time()))}), encoding="utf-8")
+        _json.dumps({"v": build_id}), encoding="utf-8")
     print(f"pages={total} block={len(conv.blocks)} inline={len(conv.inlines)} figs={figs} d2={d2s}")
 
 
