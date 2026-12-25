@@ -369,18 +369,18 @@ PAGE = """<!DOCTYPE html>
 <meta name="description" content="用 Lean 4 逐步证明 √2 不是有理数的中文教程。">
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta name="build" content="{build}">
-<link rel="stylesheet" href="assets/site.css?v=20261226b">
+<link rel="stylesheet" href="assets/site.css?v=20261226d">
 </head>
 <body>
 <div id="bar"></div>
 <div class="wrap">
 <nav class="side">
   <a class="brand" href="index.html">√2 是无理数</a>
-  <div class="sub">Lean 4 证明 · 循序渐进的教程</div>
-  <div class="quote">「数学存于万物之中。」<span class="who">毕达哥拉斯</span></div>
   <button class="navbtn" type="button" aria-expanded="false" aria-controls="navbody">目录 ▾</button>
   <div class="navbody" id="navbody">
   <div class="drawer-head"><span>目录</span><button class="drawer-close" type="button" aria-label="关闭目录">×</button></div>
+  <div class="sub">Lean 4 证明 · 循序渐进的教程</div>
+  <div class="quote">「数学存于万物之中。」<span class="who">毕达哥拉斯</span></div>
   {nav}
   <div class="foot">
     <a href="https://github.com/akkaze/sqrt2-irrational">源代码</a><br>
@@ -396,7 +396,7 @@ PAGE = """<!DOCTYPE html>
 </main>
 </div>
 <div id="navmask"></div>
-<script src="assets/site.js?v=20261226b"></script>
+<script src="assets/site.js?v=20261226d"></script>
 </body>
 </html>
 """
