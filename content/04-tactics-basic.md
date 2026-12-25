@@ -200,7 +200,7 @@ obtain ⟨a, ha⟩ := even_of_mul_self_even hsq
 
 **纸面说法**：「设 $n = 2a$」「取出它的商」「存在某个 $k$，取它」。
 
-## induction：归纳## induction：归纳
+## induction：归纳
 
 **一句话**：对自然数按 `0` 与 `n + 1` 两个构造子分情形，归纳步额外得到归纳假设。
 

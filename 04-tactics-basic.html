@@ -160,7 +160,7 @@
 </ul>
 <table><thead><tr><th></th><th><code>cases</code></th><th><code>obtain</code></th></tr></thead><tbody><tr><td>面对</td><td><code>∨</code>、归纳类型的枚举</td><td><code>∃</code>（或 <code>Σ</code>）这种带数据的结构</td></tr><tr><td>产生</td><td>多个分支</td><td>一个分支、多个绑定</td></tr><tr><td>纸面</td><td>「分情形」</td><td>「设 <img class="eqi" src="assets/eqi-93.svg" alt="公式">」</td></tr></tbody></table>
 <p><strong>纸面说法</strong>：「设 <img class="eqi" src="assets/eqi-94.svg" alt="公式">」「取出它的商」「存在某个 <img class="eqi" src="assets/eqi-95.svg" alt="公式">，取它」。</p>
-<h2>induction：归纳## induction：归纳</h2>
+<h2>induction：归纳</h2>
 <p><strong>一句话</strong>：对自然数按 <code>0</code> 与 <code>n + 1</code> 两个构造子分情形，归纳步额外得到归纳假设。</p>
 <p><strong>用法</strong>：<code>induction n with | zero =&gt; … | succ n ih =&gt; …</code>。</p>
 <p><strong>机制</strong>：产生两个子目标——基例把 <code>n</code> 换成 <code>0</code>；归纳步把 <code>n</code> 换成 <code>n + 1</code>，并附上 <code>ih</code>。<code>ih</code> 会自动对目标里其他自由变量做全称化。</p>
