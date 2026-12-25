@@ -12,7 +12,7 @@ html{scroll-behavior:smooth}
 body{
   margin:0;background:var(--bg);color:var(--ink);
   font-family:var(--serif);
-  font-size:16.5px;line-height:1.86;
+  font-size:15.6px;line-height:1.86;
   -webkit-font-smoothing:antialiased;
 }
 a{color:var(--accent);text-decoration:none;border-bottom:1px solid rgba(46,116,181,.25)}
@@ -176,6 +176,7 @@ aside.note p:last-child{margin-bottom:0}
   nav.side li a{padding:3px 8px;border-left:0;border-radius:3px}
   nav.side .grp{flex:0 0 100%;margin:8px 0 2px}
   nav.side .foot{margin-top:12px;border-top:0;padding-top:0}
+  body{font-size:16.5px}
   main{padding:26px 20px 70px}
   h1{font-size:25px}
   h2{font-size:19px;margin:36px 0 12px}
