@@ -192,3 +192,16 @@ h3.subgrp{font-size:13px;color:#5b7186;font-weight:600;letter-spacing:.05em;marg
   pre{background:#f6f6f6;color:#111;border:1px solid #ddd}
   figure img[src$=".svg"]{border:0}
 }
+
+.navsec{margin:0 0 2px}
+.navsec>summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:6px;font-family:var(--sans);font-size:12px;font-weight:600;letter-spacing:.04em;color:#5b7186;padding:8px 0 5px;user-select:none}
+.navsec>summary::-webkit-details-marker{display:none}
+.navsec>summary:before{content:"▸";font-size:9px;color:#9aa7b4;transition:transform .15s}
+.navsec[open]>summary:before{transform:rotate(90deg)}
+.navsec[open]>summary{color:#1f4e79}
+.navsec .cnt{margin-left:auto;font-size:10px;color:#a8b4c2;font-weight:400;background:#eef2f7;border-radius:8px;padding:1px 6px}
+.navbody ol{list-style:none;margin:0 0 6px;padding:0 0 0 9px;border-left:1px solid #e2e9f1}
+.navbody ol li a{display:block;padding:4px 8px;margin-left:-10px;padding-left:10px;font-size:13px;line-height:1.45;color:#3f4c5c;text-decoration:none;border-left:2px solid transparent;border-radius:0 4px 4px 0}
+.navbody ol li a:hover{background:#f2f6fb;color:#1f4e79}
+.navbody ol li a.on{background:#eaf1fa;color:#1f4e79;font-weight:600;border-left-color:#2e74b5}
+@media (max-width:900px){.navbody ol li a{font-size:14px;padding:6px 10px}}

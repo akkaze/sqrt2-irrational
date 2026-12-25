@@ -430,11 +430,15 @@ def main():
                     ("III · 应用", ("11", "12", "13", "14", "15", "16", "17", "18")),
                     ("IV · 复盘", ("19", "20"))]
         nav = ""
+        cur = next((g for g, ns in SECTIONS if slug[:2] in ns), None)
         for grp, nums in SECTIONS:
             items = [p for p in pages if p[0][:2] in nums]
             if not items:
                 continue
-            nav += f'<div class="grp">{grp}</div><ol>' + "".join(_link(p) for p in items) + '</ol>'
+            op = " open" if cur in (None, grp) else ""
+            nav += (f'<details class="navsec"{op}><summary>{grp}'
+                    f'<span class="cnt">{len(items)}</span></summary><ol>'
+                    + "".join(_link(p) for p in items) + '</ol></details>')
         prev = (f'<a href="{pages[idx - 1][0]}.html">← {pages[idx - 1][1]}</a>'
                 if idx > 0 else '<span class="ph">←</span>')
         nxt = (f'<a href="{pages[idx + 1][0]}.html">{pages[idx + 1][1]} →</a>'
