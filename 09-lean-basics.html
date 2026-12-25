@@ -28,8 +28,10 @@
 <p class="lede">在证明之前，先花五分钟看懂一段定理由哪几块拼成。看懂骨架，报错就不再是天书。</p>
 <h2>四个部件</h2>
 <p>一段定理声明看起来很长，其实只有四块：</p>
-<figure><img src="assets/fig-8.svg" alt="一段定理的四个部件：关键字、名字、陈述、证明" loading="lazy"><figcaption>一段定理的四个部件：关键字、名字、陈述、证明</figcaption></figure>
+<figure><img src="assets/fig-8.svg" alt="一段定理从声明到通过检查：五个环节，四条边各标一项语法" loading="lazy"><figcaption>一段定理从声明到通过检查：五个环节，四条边各标一项语法</figcaption></figure>
 <ul>
+<li>前四个环节是<strong>人写的</strong>，最后一环是<strong>机器验的</strong>——两者分工明确。</li>
+<li>边上四个标签正好是四个记号：<code>theorem</code>、<code>:</code>、<code>:=</code>、<code>by</code>；<span class="hi">漏掉任何一个都编不过</span>。</li>
 <li><strong>关键字</strong> <code>theorem</code>：声明这是一个定理。同族的还有 <code>lemma</code>（等价）、<code>example</code>（不取名，用来试手）、<code>def</code>（定义一个对象而不是命题）。</li>
 <li><strong>名字</strong>：之后引用它时用这个名字。名字是给人和机器看的标签，不影响内容。</li>
 <li><strong>参数与陈述</strong>：冒号前面是参数，冒号后面是<span class="hi">要证的命题</span>。这一段决定了这个定理「说了什么」。</li>

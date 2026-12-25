@@ -142,14 +142,18 @@
 
 #pagebreak()
 
-// ---------------------------------------------------------------- 8 一段定理的四个部件
-#align(center, grid(
-  columns: (300pt,),
-  row-gutter: 7pt,
-  card([#text(fill: c-purple, weight: "bold")[`theorem`] #h(0.5em)说明这是一个定理], fill: purple, stroke: c-purple),
-  card([#text(fill: c-blue, weight: "bold")[名字] #h(0.5em)`sqrt_two_irrational`], fill: blue, stroke: c-blue),
-  card([#text(fill: c-amber, weight: "bold")[参数与陈述] #linebreak() `(p q : Nat) (hq : q ≠ 0) : p * p ≠ 2 * (q * q)`], fill: amber, stroke: c-amber),
-  card([#text(fill: c-green, weight: "bold")[`:=`] #h(0.5em)后面跟着证明项], fill: green, stroke: c-green),
+// ---------------------------------------------------------------- 8 带边版本
+#align(center, diagram(
+  spacing: 2.1em,
+  node((0, 0), nb([`theorem` #linebreak() 声明这是一条定理], fill: f-b, line: f-bl)),
+  node((0, 1), nb([名字 `sqrt_two_irrational` #linebreak() 之后可以引用它], fill: f-b, line: f-bl)),
+  node((0, 2), nb([参数与陈述 #linebreak() `:` 之后是「要证什么」], fill: f-g, line: f-gl)),
+  node((0, 3), nb([证明体 `:= by` #linebreak() 一串策略], fill: f-g, line: f-gl)),
+  node((0, 4), nb([内核逐条检查 #linebreak() 通过才算证完], fill: f-p, line: f-pl)),
+  edge((0, 0), (0, 1), [命名]),
+  edge((0, 1), (0, 2), [`:` 定陈述]),
+  edge((0, 2), (0, 3), [`:=` 给出证明]),
+  edge((0, 3), (0, 4), [`by` 进策略模式]),
 ))
 
 #pagebreak()
@@ -221,18 +225,18 @@
 
 #pagebreak()
 
-// ---------------------------------------------------------------- 13 信任链
-#align(center, grid(
-  columns: (330pt,),
-  row-gutter: 7pt,
-  card([#text(fill: c-blue, weight: "bold")[① 定义清楚] #linebreak()
-        定义与纸面一致，命题陈述里没有偷加假设], fill: blue, stroke: c-blue),
-  card([#text(fill: c-blue, weight: "bold")[② 引理逐个编译] #linebreak()
-        每个 `have`、每条引理都单独通过内核检查], fill: blue, stroke: c-blue),
-  card([#text(fill: c-green, weight: "bold")[③ 主定理对上命题] #linebreak()
-        陈述就是「对任意 `p q`，`q ≠ 0` 时 `p² ≠ 2q²`」], fill: green, stroke: c-green),
-  card([#text(fill: c-green, weight: "bold")[④ 公理清单干净] #linebreak()
-        只剩 `propext`、`Classical.choice`、`Quot.sound`], fill: green, stroke: c-green),
+// ---------------------------------------------------------------- 13 带边版本
+#align(center, diagram(
+  spacing: 2.1em,
+  node((0, 0), nb([*① 没有 `sorry`* #linebreak() 每一处都填满], fill: f-b, line: f-bl)),
+  node((0, 1), nb([*② 没有自定义公理* #linebreak() `#print axioms` 只列三条标准公理], fill: f-b, line: f-bl)),
+  node((0, 2), nb([*③ 定义与陈述准确* #linebreak() 与纸面逐字对应], fill: f-g, line: f-gl)),
+  node((0, 3), nb([*④ 内核逐条编译* #linebreak() `lake build` 无警告], fill: f-g, line: f-gl)),
+  node((0, 4), nb([*结论：可信* #linebreak() 信的是内核，不是作者], fill: f-p, line: f-pl)),
+  edge((0, 0), (0, 1), [grep 检查]),
+  edge((0, 1), (0, 2), [对照纸面]),
+  edge((0, 2), (0, 3), [逐项编译]),
+  edge((0, 3), (0, 4), [三项全过]),
 ))
 
 #pagebreak()
@@ -324,25 +328,30 @@
 
 #pagebreak()
 
-// ---------------------------------------------------------------- 19 rw 五步链
-#align(center, grid(
-  columns: (330pt,), row-gutter: 7pt,
-  card([① 起始 `hsq`：$2(q dot q) = p dot p$], fill: blue, stroke: c-blue),
-  card([② `rw [ha]`：$2(q dot q) = (2a)(2a)$], fill: white, stroke: c-gray),
-  card([③ `Nat.mul_assoc`：$2(q dot q) = 2(a dot (2a))$], fill: white, stroke: c-gray),
-  card([④ `Nat.mul_comm 2 a`：$2(q dot q) = 2(a dot (a dot 2))$], fill: white, stroke: c-gray),
-  card([⑤ `← Nat.mul_assoc`：$2(q dot q) = 2(2(a dot a))$], fill: green, stroke: c-green),
+// ---------------------------------------------------------------- 19 带边版本
+#align(center, diagram(
+  spacing: 1.9em,
+  node((0, 0), nb([起始 `hsq` #linebreak() $2(q dot q) = p dot p$], fill: f-b, line: f-bl)),
+  node((0, 1), nb([代入 $p = 2a$ #linebreak() $2(q dot q) = (2a)(2a)$], fill: f-g, line: f-gl)),
+  node((0, 2), nb([打开括号 #linebreak() $2(q dot q) = 2(a dot (2a))$], fill: f-g, line: f-gl)),
+  node((0, 3), nb([内部交换 #linebreak() $2(q dot q) = 2(a dot (a dot 2))$], fill: f-g, line: f-gl)),
+  node((0, 4), nb([收拢 #linebreak() $2(q dot q) = 2(2(a dot a))$], fill: f-p, line: f-pl)),
+  edge((0, 0), (0, 1), [`rw [ha]`]),
+  edge((0, 1), (0, 2), [`rw [Nat.mul_assoc]`]),
+  edge((0, 2), (0, 3), [`rw [Nat.mul_comm 2 a]`]),
+  edge((0, 3), (0, 4), [`rw [← Nat.mul_assoc]`]),
 ))
 
 #pagebreak()
 
-// ---------------------------------------------------------------- 20 rfl 归约
-#align(center, grid(
-  columns: (330pt,), row-gutter: 7pt,
-  card([① 目标：$succ(2 dot k) = 2 dot k + 1$], fill: blue, stroke: c-blue),
-  card([② 左端计算：$succ(2 dot k) -> 2 dot k + 1$ #linebreak()
-        $iota$ 归约，展开定义直接算], fill: white, stroke: c-gray),
-  card([③ 两边是同一项 #linebreak() `rfl` 闭合], fill: green, stroke: c-green),
+// ---------------------------------------------------------------- 20 带边版本
+#align(center, diagram(
+  spacing: 2.3em,
+  node((0, 0), nb([目标 #linebreak() $succ(2 dot k) = 2 dot k + 1$], fill: f-b, line: f-bl)),
+  node((0, 1), nb([左端算一步 #linebreak() $succ(2 dot k) -> 2 dot k + 1$], fill: f-g, line: f-gl)),
+  node((0, 2), nb([两边是同一项 #linebreak() `rfl` 闭合], fill: f-p, line: f-pl)),
+  edge((0, 0), (0, 1), [$iota$ 归约 · 展开定义]),
+  edge((0, 1), (0, 2), [`rfl` 检查定义相等]),
 ))
 
 #pagebreak()
@@ -394,26 +403,34 @@
 
 #pagebreak()
 
-// ---------------------------------------------------------------- 24 类型关系
-#align(center, grid(
-  columns: (330pt,), row-gutter: 7pt,
-  card([*数据类型* `ℕ` #linebreak() 元素 $0, 1, 2, dots$，算术的原料], fill: blue, stroke: c-blue),
-  card([*谓词类型* `ℕ → Prop` #linebreak() 例：`Even`、`Odd`，性质模板], fill: blue, stroke: c-blue),
-  card([*命题宇宙* `Prop` #linebreak() 例：`Even 2`、$2 divides 4$，真假待定的问句], fill: green, stroke: c-green),
-  card([*证明项* 形如 `h` #linebreak() 例：`even_two`、`⟨k, rfl⟩`，问句的答案], fill: green, stroke: c-green),
+// ---------------------------------------------------------------- 24 带边版本
+#align(center, diagram(
+  spacing: 2.0em,
+  node((0, 0), nb([*数据类型* `NN` #linebreak() 元素 $0, 1, 2, dots$，算术的原料], fill: f-b, line: f-bl)),
+  node((0, 1), nb([*谓词类型* `NN -> Prop` #linebreak() 例：`Even`、`Odd`，性质模板], fill: f-b, line: f-bl)),
+  node((0, 2), nb([*命题宇宙* `Prop` #linebreak() 例：$Ev(2)$，真假待定的问句], fill: f-g, line: f-gl)),
+  node((0, 3), nb([*证明项* 形如 `h` #linebreak() 例：`even_two`，问句的答案], fill: f-p, line: f-pl)),
+  edge((0, 0), (0, 1), [抽象成谓词]),
+  edge((0, 1), (0, 2), [应用到 $2$]),
+  edge((0, 2), (0, 3), [给出证据]),
 ))
 
 #pagebreak()
 
-// ---------------------------------------------------------------- 25 intro 解构
-#align(center, grid(
-  columns: (330pt,), row-gutter: 7pt,
-  card([① *目标* $not exists p q, q != 0 and p dot p = 2(q dot q)$], fill: rgb("#fbe0db"), stroke: rgb("#b5533f")),
-  card([② `intro p` → 分子], fill: white, stroke: c-gray),
-  card([③ `intro q` → 分母], fill: white, stroke: c-gray),
-  card([④ `hq` : $q != 0$ → 分母非零], fill: white, stroke: c-gray),
-  card([⑤ `hcop` : $Gd(p, q) = 1$ → 既约], fill: white, stroke: c-gray),
-  card([⑥ `hsq` : $2 q^2 = p^2$ → 平方假设], fill: green, stroke: c-green),
+// ---------------------------------------------------------------- 25 带边版本
+#align(center, diagram(
+  spacing: 1.9em,
+  node((0, 0), nb([*目标* #linebreak() $not exists p q, q != 0 and p dot p = 2(q dot q)$], fill: f-p, line: f-pl)),
+  node((0, 1), nb([`p` · 分子], fill: f-b, line: f-bl)),
+  node((0, 2), nb([`q` · 分母], fill: f-b, line: f-bl)),
+  node((0, 3), nb([`hq` · $q != 0$], fill: f-g, line: f-gl)),
+  node((0, 4), nb([`hcop` · $Gd(p, q) = 1$], fill: f-g, line: f-gl)),
+  node((0, 5), nb([`hsq` · $2 q^2 = p^2$], fill: f-g, line: f-gl)),
+  edge((0, 0), (0, 1), [`intro p`]),
+  edge((0, 1), (0, 2), [`intro q`]),
+  edge((0, 2), (0, 3), [`intro hq`]),
+  edge((0, 3), (0, 4), [`intro hcop`]),
+  edge((0, 4), (0, 5), [`intro hsq`]),
 ))
 
 #pagebreak()

@@ -28,8 +28,12 @@
 <p class="lede">编译通过不等于可信。这一章讲清楚：什么样的情况下，你可以把这份证明当作真的。</p>
 <h2>信任是怎么建立起来的</h2>
 <p>一个形式化证明要经得起追问，得同时满足四件事：</p>
-<figure><img src="assets/fig-13.svg" alt="信任链的四环：定义清楚、引理逐个通过、陈述对上命题、公理清单干净" loading="lazy"><figcaption>信任链的四环：定义清楚、引理逐个通过、陈述对上命题、公理清单干净</figcaption></figure>
+<figure><img src="assets/fig-13.svg" alt="信任链：三项检查各有一把尺子，全过才谈得上可信" loading="lazy"><figcaption>信任链：三项检查各有一把尺子，全过才谈得上可信</figcaption></figure>
 <ul>
+<li>① 与 ② 是<strong>否定式检查</strong>：找不出 <code>sorry</code>、找不出自定义公理，才算过。</li>
+<li>③ 是<strong>对照检查</strong>：把 <code>#check</code> 打印的类型与纸面命题逐字比。</li>
+<li>④ 是<strong>机械检查</strong>：<code>lake build</code> 让内核把每条证明重算一遍。</li>
+<li>4 条边上的标签就是每步具体动作：<code>grep</code>、<code>#print axioms</code>、对照纸面、逐项编译。</li>
 <li><strong>定义清楚</strong>：<code>Even</code> 就是「存在 <img class="eqi" src="assets/eqi-212.svg" alt="公式"> 使 <img class="eqi" src="assets/eqi-213.svg" alt="公式">」，不是别的东西。</li>
 <li><strong>引理逐个通过</strong>：没有一段代码被跳过，每条 <code>have</code> 都真的被内核检查过。</li>
 <li><strong>陈述对上命题</strong>：主定理的类型就是「对任意 <img class="eqi" src="assets/eqi-214.svg" alt="公式">，<img class="eqi" src="assets/eqi-215.svg" alt="公式"> 时 <img class="eqi" src="assets/eqi-216.svg" alt="公式">」，不是它的弱化版。</li>
