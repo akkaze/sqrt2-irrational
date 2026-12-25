@@ -146,8 +146,11 @@
 </ul>
 <h2>类型关系图</h2>
 <p>把上面的层级画出来，谁属于谁、谁作用于谁就一目了然：</p>
-<figure><img src="assets/08-type-map.svg" alt="类型关系：Type 之下分数据与命题两层，证明住在命题之下" loading="lazy"><figcaption>类型关系：Type 之下分数据与命题两层，证明住在命题之下</figcaption></figure>
+<figure><img src="assets/fig-24.svg" alt="类型关系：数据 → 谓词 → 命题 → 证明，四层逐级归属" loading="lazy"><figcaption>类型关系：数据 → 谓词 → 命题 → 证明，四层逐级归属</figcaption></figure>
 <ul>
+<li>第二层到第三层是<strong>应用</strong>：把 <code>Even</code> 应用到 <code>2</code> 得到 <code>Even 2</code>。</li>
+<li>第三层到第四层是<strong>证明</strong>：<code>Even 2</code> 这个问句被 <code>even_two</code> 回答。</li>
+<li><span class="hi">每一层都只和相邻层打交道</span>，这是类型检查的全部规则。</li>
 <li>最上层 <code>Type</code> 是<span class="hi">所有类型的类型</span>：<code>Nat</code> 和 <code>Prop</code> 都在它下面。</li>
 <li>中间分成两支：左边是数据（<code>Nat</code> 与它的值 <code>2</code>），右边是命题（<code>Prop</code> 与具体命题 <code>Even 2</code>）。</li>
 <li>最下面一层是证明：<code>h : Even 2</code> 住在命题之下，<span class="hi">它是命题的元素，不是类型的元素</span>。</li>

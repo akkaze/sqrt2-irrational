@@ -5,6 +5,7 @@
 
 #let Ev = math.op("Even")
 #let Op = math.op("Odd")
+#let Gd = math.op("gcd")
 
 #set page(width: auto, height: auto, margin: 10pt)
 #set text(size: 10.5pt, font: ("Noto Serif CJK SC", "Libertinus Serif"))
@@ -363,4 +364,42 @@
   card([*平方假设* $p^2 = 2q^2$（记作 `hsq`）], fill: white, stroke: c-gray),
   card([*第 1 步* $p = 2a$ #linebreak() $Ev(p^2) -> Ev(p)$], fill: white, stroke: c-gray),
   card([*第 2 步* $q^2 = 2a^2$ #linebreak() 代入后两边除以 2], fill: green, stroke: c-green),
+))
+
+#pagebreak()
+
+// ---------------------------------------------------------------- 23 奇偶交替链
+#align(center, diagram(
+  spacing: 1.9em,
+  node((0, 0), nb([$Ev(0)$ #linebreak() $0 = 2 dot 0$，偶], fill: f-b, line: f-bl)),
+  node((0, 1), nb([$Op(1)$ #linebreak() $2 dot 0 + 1$，奇], fill: f-g, line: f-gl)),
+  node((0, 2), nb([$Ev(2)$ #linebreak() $2(0+1)$，偶], fill: f-b, line: f-bl)),
+  node((0, 3), nb([$Op(3)$ #linebreak() $2 dot 1 + 1$，奇], fill: f-g, line: f-gl)),
+  edge((0, 0), (0, 1), [$+1$ · `rw` 代入]),
+  edge((0, 1), (0, 2), [$+1$ · `rw` 代入]),
+  edge((0, 2), (0, 3), [$+1$ · `rw` 代入]),
+))
+
+#pagebreak()
+
+// ---------------------------------------------------------------- 24 类型关系
+#align(center, grid(
+  columns: (330pt,), row-gutter: 7pt,
+  card([*数据类型* `ℕ` #linebreak() 元素 $0, 1, 2, dots$，算术的原料], fill: blue, stroke: c-blue),
+  card([*谓词类型* `ℕ → Prop` #linebreak() 例：`Even`、`Odd`，性质模板], fill: blue, stroke: c-blue),
+  card([*命题宇宙* `Prop` #linebreak() 例：`Even 2`、$2 divides 4$，真假待定的问句], fill: green, stroke: c-green),
+  card([*证明项* 形如 `h` #linebreak() 例：`even_two`、`⟨k, rfl⟩`，问句的答案], fill: green, stroke: c-green),
+))
+
+#pagebreak()
+
+// ---------------------------------------------------------------- 25 intro 解构
+#align(center, grid(
+  columns: (330pt,), row-gutter: 7pt,
+  card([① *目标* $not exists p q, q != 0 and p dot p = 2(q dot q)$], fill: rgb("#fbe0db"), stroke: rgb("#b5533f")),
+  card([② `intro p` → 分子], fill: white, stroke: c-gray),
+  card([③ `intro q` → 分母], fill: white, stroke: c-gray),
+  card([④ `hq` : $q != 0$ → 分母非零], fill: white, stroke: c-gray),
+  card([⑤ `hcop` : $Gd(p, q) = 1$ → 既约], fill: white, stroke: c-gray),
+  card([⑥ `hsq` : $2 q^2 = p^2$ → 平方假设], fill: green, stroke: c-green),
 ))

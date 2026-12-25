@@ -47,7 +47,7 @@
 <li>再用 <code>← ha</code>（即 <code>2 * a = p</code>）代进去，目标就成了 <code>p * p = 2 * (q * q)</code>，正好是 <code>hp</code>。</li>
 <li>注意箭头方向：<code>←</code> 表示<strong>反向</strong>使用引理，从右往左改写。</li>
 </ul>
-<figure><img src="assets/05-parity-chain.svg" alt="奇偶交替链：每加一次 1，奇偶互换，等式见证同步更新" loading="lazy"><figcaption>奇偶交替链：每加一次 1，奇偶互换，等式见证同步更新</figcaption></figure>
+<figure><img src="assets/fig-23.svg" alt="奇偶交替链：每加一次 1，奇偶互换，等式见证同步更新" loading="lazy"><figcaption>奇偶交替链：每加一次 1，奇偶互换，等式见证同步更新</figcaption></figure>
 <ul>
 <li>竖着读这条链：<strong>每加一次 1，奇偶就换一次</strong>，而每一步的等式见证都重新算过。</li>
 <li>链上的变形全部由 <code>rw</code> 完成：先 <code>rw</code> 把 <img class="eqi" src="assets/eqi-88.svg" alt="公式"> 里的 <img class="eqi" src="assets/eqi-89.svg" alt="公式"> 换成 <img class="eqi" src="assets/eqi-90.svg" alt="公式">，再整理成 <img class="eqi" src="assets/eqi-91.svg" alt="公式">。</li>
@@ -118,8 +118,11 @@
 <li><code>intro p hp</code> 一次搬进两个前提：任意数 <code>p</code>，以及等式假设 <code>hp</code>。</li>
 <li>搬完之后，目标只剩 <code>q = 0</code>——所有「若…」「对任意…」都被消化掉了。</li>
 </ul>
-<figure><img src="assets/06-intro-split.svg" alt="intro 一次搬进两个前提：目标从「不等于」变成「False」，假设区多了 p 与 hp" loading="lazy"><figcaption>intro 一次搬进两个前提：目标从「不等于」变成「False」，假设区多了 p 与 hp</figcaption></figure>
+<figure><img src="assets/fig-25.svg" alt="intro 逐层拆开五个绑定：两个数据、三个证据" loading="lazy"><figcaption>intro 逐层拆开五个绑定：两个数据、三个证据</figcaption></figure>
 <ul>
+<li>①②③ 是<strong>数据</strong>：分子、分母；④⑤⑥ 是<strong>证据</strong>：非零、互质、平方等式。</li>
+<li><span class="hi">一个模式 <code>⟨p, q, hq, hcop, hsq⟩</code> 就能一次拿下全部六行</span>，不必写六次 <code>intro</code>。</li>
+<li>顺序必须与 <code>∃ p, ∃ q, A₀ ∧ A₁ ∧ A₂</code> 的分量顺序严格一致。</li>
 <li>目标看着是「不等于」，其实是一条蕴含：<span class="hi"><img class="eqi" src="assets/eqi-92.svg" alt="公式"> 就是 <img class="eqi" src="assets/eqi-93.svg" alt="公式"></span>。</li>
 <li><code>intro p hp</code> 一口气搬进两个前提：一个数 <code>p</code>、一条等式 <code>hp</code>；搬完后目标只剩 <code>False</code>。</li>
 <li>剩下的事只有一件：用这些前提把矛盾找出来。</li>
