@@ -1,6 +1,8 @@
 // 教程插图：每页一张，导出为 assets/fig-N.svg
 // 统一用 grid 排卡片，保证宽高比在 0.9–1.8 之间，PC 与手机都能读。
 
+#import "@preview/fletcher:0.5.8": diagram, node, edge
+
 #set page(width: auto, height: auto, margin: 10pt)
 #set text(size: 10.5pt, font: ("Noto Serif CJK SC", "Libertinus Serif"))
 #show raw: set text(font: ("DejaVu Sans Mono", "Noto Sans Mono CJK SC"), size: 9.5pt)
@@ -235,3 +237,42 @@
   card([拆值 应用 `f a`], fill: white, stroke: c-gray, width: 100%),
   card([拆值 `cases` · `obtain`], fill: white, stroke: c-gray, width: 100%),
 ))
+
+#pagebreak()
+
+// ---------------------------------------------------------------- 15 引理依赖全景
+#let nb(body, fill: rgb("#e8ebef"), line: rgb("#9aa7b4")) = box(
+  fill: fill, stroke: 0.7pt + line, radius: 4pt, inset: 5pt, body,
+)
+#let f-g = rgb("#e8ebef")
+#let f-gl = rgb("#96a3b0")
+#let f-b = rgb("#dde4fb")
+#let f-bl = rgb("#2b4bab")
+#let f-p = rgb("#fbe0db")
+#let f-pl = rgb("#b5533f")
+
+#{
+  set text(size: 9.2pt)
+  align(center, diagram(
+    spacing: 2.1em,
+    node((1, 0), nb([`notation ℕ => Nat` #linebreak() 声明 ℕ 记号], fill: f-g, line: f-gl)),
+    node((0, 1), nb([`def Even` #linebreak() $n = 2k$：可被 2 整除], fill: f-b, line: f-bl)),
+    node((2, 1), nb([`def Odd` #linebreak() $n = 2k+1$：除 2 余 1], fill: f-b, line: f-bl)),
+    node((0, 2), nb([`even_or_odd` #linebreak() 非奇即偶], fill: f-g, line: f-gl)),
+    node((1, 2), nb([`even_ne_odd` #linebreak() 奇偶互斥], fill: f-g, line: f-gl)),
+    node((2, 2), nb([`odd_mul_self` #linebreak() 奇² 仍奇], fill: f-g, line: f-gl)),
+    node((2, 3), nb([`mul_two_mul_self` #linebreak() 辅助恒等式 $k(2k) = 2k^2$], fill: f-g, line: f-gl)),
+    node((3, 3), nb([`even_mul_self` #linebreak() 偶² 仍偶], fill: f-g, line: f-gl)),
+    node((1, 4), nb([`even_of_mul_self_even` #linebreak() 平方偶 ⇒ 根偶], fill: f-b, line: f-bl)),
+    node((1, 5), nb([`no_square_is_twice_square` #linebreak() 既约分数平方 $!= 2$], fill: f-g, line: f-gl)),
+    node((1, 6), nb([`sqrt_two_irrational` #linebreak() 主定理：√2 不是分数], fill: f-p, line: f-pl)),
+    edge((1, 0), (0, 1), "-|>"), edge((1, 0), (2, 1), "-|>"),
+    edge((0, 1), (0, 2), "-|>"), edge((2, 1), (0, 2), "-|>"),
+    edge((0, 1), (1, 2), "-|>"), edge((2, 1), (1, 2), "-|>"),
+    edge((2, 1), (2, 2), "-|>"),
+    edge((0, 2), (1, 4), "-|>"), edge((1, 2), (1, 4), "-|>"),
+    edge((2, 2), (1, 4), "-|>"),
+    edge((2, 3), (3, 3), "-|>"), edge((0, 1), (3, 3), "-|>"),
+    edge((1, 4), (1, 5), "-|>"), edge((1, 5), (1, 6), "-|>"),
+  ))
+}

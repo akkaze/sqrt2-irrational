@@ -545,6 +545,12 @@ $ 2 $
 #pagebreak()
 $ sqrt(2) $
 #pagebreak()
+$ A -> B $
+#pagebreak()
+$ B $
+#pagebreak()
+$ A $
+#pagebreak()
 $ q = 0 $
 #pagebreak()
 $ q != 0 $
