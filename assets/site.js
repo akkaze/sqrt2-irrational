@@ -36,20 +36,20 @@ if (side && navbtn) {
   });
 }
 
-// 版本自检：CDN 可能缓存旧 HTML，发现版本落后就带参数重载一次
+// 版本自检：CDN 会缓存旧 HTML。页面自己的 build 号与 version.json 不一致，
+// 说明拿到的是旧页面，带参数重载一次（只重载一次，避免循环）。
 (function () {
-  var KEY = 'sqrt2-site-ver';
+  var meta = document.querySelector('meta[name="build"]');
+  if (!meta || !meta.content) return;
+  var mine = meta.content;
   fetch('version.json?t=' + Date.now(), { cache: 'no-store' })
     .then(function (r) { return r.json(); })
     .then(function (d) {
-      var cur = localStorage.getItem(KEY);
-      if (!cur) { localStorage.setItem(KEY, d.v); return; }
-      if (cur !== d.v && location.search.indexOf('bust=') < 0) {
-        localStorage.setItem(KEY, d.v);
-        var u = new URL(location.href);
-        u.searchParams.set('bust', d.v);
-        location.replace(u.toString());
-      }
+      if (!d.v || d.v === mine) return;
+      var u = new URL(location.href);
+      if (u.searchParams.get('bust') === d.v) return;
+      u.searchParams.set('bust', d.v);
+      location.replace(u.toString());
     })
     .catch(function () {});
 })();
