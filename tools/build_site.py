@@ -424,22 +424,21 @@ def main():
         body = fix_eq(body)
         def _link(item):
             _s, _t, _ = item
-            return f'<li><a class="{"on" if _s == slug else ""}" href="{_s}.html">{_t}</a></li>'
+            short = _t.split("：")[0].split(":")[0]
+            return f'<li><a class="{"on" if _s == slug else ""}" href="{_s}.html">{short}</a></li>'
         SECTIONS = [("I · 语言", ("01", "02", "03", "04")),
                     ("II · 证明", ("05", "06", "07", "08", "09")),
                     ("III · 工程", ("10", "11")),
                     ("IV · 应用", ("12", "13", "14", "15", "16", "17", "18", "19", "20")),
                     ("V · 复盘", ("21", "22"))]
         nav = ""
-        cur = next((g for g, ns in SECTIONS if slug[:2] in ns), None)
         for grp, nums in SECTIONS:
             items = [p for p in pages if p[0][:2] in nums]
             if not items:
                 continue
-            op = " open" if cur in (None, grp) else ""
-            nav += (f'<details class="navsec"{op}><summary>{grp}'
-                    f'<span class="cnt">{len(items)}</span></summary><ol>'
-                    + "".join(_link(p) for p in items) + '</ol></details>')
+            nav += (f'<div class="navsec"><div class="grp">{grp}'
+                    f'<span class="cnt">{len(items)}</span></div><ol>'
+                    + "".join(_link(p) for p in items) + '</ol></div>')
         prev = (f'<a href="{pages[idx - 1][0]}.html">← {pages[idx - 1][1]}</a>'
                 if idx > 0 else '<span class="ph">←</span>')
         nxt = (f'<a href="{pages[idx + 1][0]}.html">{pages[idx + 1][1]} →</a>'
