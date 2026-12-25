@@ -43,6 +43,8 @@ cases even_or_odd n with
 - 第一行同时完成了「按 `∨` 分两支」和「两支都取名为 `hn`」，比 `cases` 紧凑。
 - 拆存在时更明显：`rcases h with ⟨k, hk⟩` 等价于 `obtain ⟨k, hk⟩ := h`。
 - 嵌套结构也能一步到底：`rcases h with ⟨a, ⟨b, hb⟩⟩` 一次剥两层。
+- 纸面上说「分两种情形」；Lean 里就是 `rcases h with` 后面按分支各写一个名字，core 里是 `cases h with` 加 `inl` 与 `inr` 两支——`rcases` 是 `obtain` 与 `cases` 的合体，不是新能力。
+- 纸面上说「先把这个存在拆开」；Lean 里就是 `rcases h with ⟨k, hk⟩`，等于 `obtain ⟨k, hk⟩ := h`——尖括号模式逐层剥开依赖对。
 
 ## rintro：引入即解构
 
@@ -67,6 +69,8 @@ obtain ⟨p, hp⟩ := h
 
 - 当结论是「存在某个 $p$，使得……」的否定形式时，两者结构一样，只是名字不同。
 - 本项目用 `obtain`，因为它属于 core，且在 `have` 内部同样能用。
+- 纸面上说「任取 $p$，再设它满足……」；Lean 里就是 `rintro p hp`，等于两步 `intro`——引入与解构做成了一条命令。
+- 纸面上说「设 $p = a$，直接代进去」；Lean 里就是 `rintro rfl`，core 里要一次 `subst`——等式模式顺便完成代入。
 
 ## 常用 Mathlib 策略与 core 对照
 
@@ -85,6 +89,7 @@ obtain ⟨p, hp⟩ := h
 - `simp` 是最常见的：它一次尝试大量重写规则，==方便但不可控==——同一个 `simp` 在不同 Mathlib 版本下可能给出不同结果。
 - 本项目的等量替换全部手写 `rw`，好处是每一步都能指出来「用的是哪条引理」。
 - `omega` 是少数既在 core、又能自动化的策略，所以本项目可以放心用它。
+- 纸面上说「这个式子化简一下」；Lean 里就是 `simp`，约等于一串 `rw` 加 `rfl`——自动重写，方便但不可控。
 
 ## 如果要用 Mathlib
 
@@ -108,19 +113,5 @@ import Mathlib
 - **审计成本**：依赖越多，`#print axioms` 的追溯链越长。
 
 正因如此，这份教程的主证明坚持零依赖：==一条 `rw` 能说清楚的事，不必交给 `simp` 去猜==。
-
-## 纸面说法 ↔ Lean 对照
-
-把这一章的话在两种表述之间对一遍：
-
-| 纸面上怎么说 | Lean 里怎么写 | 背后的机制 |
-|---|---|---|
-| 「分两种情形」 | `rcases h with hn \| hn`，core 里是 `cases h with \| inl hn => …` | `rcases` 是 `obtain` 与 `cases` 的合体，不是新能力 |
-| 「先把这个存在拆开」 | `rcases h with ⟨k, hk⟩`，等于 `obtain ⟨k, hk⟩ := h` | 尖括号模式逐层剥开依赖对 |
-| 「任取 $p$，再设它满足……」 | `rintro p hp`，等于两步 `intro` | 引入与解构做成了一条命令 |
-| 「设 $p = a$，直接代进去」 | `rintro rfl`，core 里要一次 `subst` | 等式模式顺便完成代入 |
-| 「这个式子化简一下」 | `simp`，约等于一串 `rw` 加 `rfl` | 自动重写，方便但不可控 |
-
-- 读别人的代码先做一次翻译：`rcases` 换成 `obtain` / `cases`，`rintro` 换成 `intro`，剩下的才是真正的新东西。
 
 生态写法看完了。<a href="09-lean-basics.html">下一章</a>回到具体代码：一段定理由哪几个部件组成，报错该怎么读。
