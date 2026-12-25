@@ -1,0 +1,47 @@
+# 无限递降：每一步都更小
+direction: down
+
+s1: {
+  label: "一对解 (p, q)\np² = 2q²"
+  style.fill: "#EFF6FF"
+  style.stroke: "#2563EB"
+}
+
+s2: {
+  label: "p 是偶数，写 p = 2a"
+  style.fill: "#F8FAFC"
+  style.stroke: "#64748B"
+}
+
+s3: {
+  label: "代入并约去 2\n2a² = q²"
+  style.fill: "#F8FAFC"
+  style.stroke: "#64748B"
+}
+
+s4: {
+  label: "q 是偶数，写 q = 2b"
+  style.fill: "#F8FAFC"
+  style.stroke: "#64748B"
+}
+
+s5: {
+  label: "得到更小的一对\na² = 2b²，且 b < q"
+  style.fill: "#F0FDF4"
+  style.stroke: "#16A34A"
+}
+
+s6: {
+  label: "回到第一步，再来一次\n但自然数不能无限变小 ✗"
+  style.fill: "#FEF2F2"
+  style.stroke: "#DC2626"
+}
+
+s1 -> s2 -> s3 -> s4 -> s5 -> s6
+
+s1.style.font-size: 20
+s2.style.font-size: 20
+s3.style.font-size: 20
+s4.style.font-size: 20
+s5.style.font-size: 20
+s6.style.font-size: 20

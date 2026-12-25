@@ -1,0 +1,6 @@
+name = "irrational_two"
+version = "0.1.0"
+defaultTargets = ["IrrationalTwo"]
+
+[[lean_lib]]
+name = "IrrationalTwo"

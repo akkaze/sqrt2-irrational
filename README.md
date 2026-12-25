@@ -1,51 +1,50 @@
-# √2 是无理数 · Lean 4 证明与逐符号解读
+# √2 是无理数 · Lean 4 教程
 
-用 **Lean 4.7 core**（不依赖 Mathlib）证明 *√2 不是有理数*，并把证明过程拆成
-**Lean 代码 / 公式变形 / 自然语言步骤** 三栏对照，逐符号讲解每个 tactic 的用法、机制与常见错误。
+一个面向初学者的中文教程：从 **类型即命题** 讲到 **无限递降**，完整走一遍 $\sqrt{2}$ 无理性的形式化证明。
 
-在线页面（GitHub Pages，逐页 SVG）：
+在线阅读：**https://akkaze.github.io/sqrt2-irrational/**
 
-**https://akkaze.github.io/sqrt2-irrational/**
+## 讲什么
 
-## 内容结构
+1. **语言直觉**：Curry–Howard 同构、形式化证明、策略如何拆解目标。
+2. **数学地基**：奇偶性的定义、非奇即偶、奇偶互斥、平方守恒。
+3. **核心论证**：平方偶⇒底数偶、强归纳下的无限递降、主定理。
 
-- **引言**：奇偶性反证法的整体思路，以及引理依赖全景图
-- **策略用法详解**：`rw`、`rfl`、`intro`、`exact`、`cases`、`induction`、`refine`、`have`、`calc`、`decide`、`absurd`、`omega` 各一节
-- **概念与记号**：构造子、记号速查、奇偶性引理库
-- **主定理**：`sqrt_two_irrational` 的完整证明
-- **附录**：Nat 引理清单、纸面词汇对照、如何复核
+## 证明本身
 
-证明只依赖公理 `propext`、`Classical.choice`、`Quot.sound`。
-
-## 仓库结构
-
-```text
-.
-├── src/proof.typ      # Typst 源文件（全文）
-├── build.sh           # 编译 + 生成页面
-└── public/            # GitHub Pages 根目录（构建产物）
-    ├── index.html     # 逐页嵌入 SVG 的阅读页
-    ├── pages/p*.svg   # 每页一张矢量图
-    ├── proof.pdf      # 整本 PDF，供下载与打印
-    └── .nojekyll      # 关闭 Jekyll 处理
+```lean
+theorem sqrt_two_irrational (p q : Nat) (hq : q ≠ 0) : p * p ≠ 2 * (q * q)
 ```
 
-## 构建
+只依赖 Lean 4 核心库，不需要 Mathlib。所有引理都在 `IrrationalTwo/` 下，按依赖顺序分三个文件：
 
-需要 [Typst](https://typst.app) 0.13+ 与本机 CJK 字体（`Noto Serif CJK SC` 等）。
+| 文件 | 内容 |
+|---|---|
+| `IrrationalTwo/Basic.lean` | `Even` / `Odd` 的定义 |
+| `IrrationalTwo/Parity.lean` | 非奇即偶、奇偶互斥、平方保持奇偶 |
+| `IrrationalTwo/SqrtTwo.lean` | 关键引理、无限递降、主定理 |
+| `IrrationalTwo/Tutorial.lean` | 教程正文引用的示例，保证可编译 |
+
+## 运行
+
+需要 Lean 4（`elan` 管理）与 Typst、D2。
 
 ```bash
-./build.sh
+lake build        # 编译证明
+./build.sh        # 编译证明 + 生成站点
 ```
 
-脚本会：
+`build.sh` 会依次完成：Lean 工程编译、Typst 渲染公式与插图、D2 渲染流程图、Markdown 转 HTML。
 
-1. `typst compile --format svg src/proof.typ "public/pages/p{p}.svg"` 逐页导出矢量图；
-2. `typst compile src/proof.typ public/proof.pdf` 生成整本 PDF；
-3. 重新生成 `public/index.html`，按页码顺序把 SVG 逐页嵌入。
+## 站点是怎么来的
 
-首次构建时 Typst 会自动下载依赖包 `@preview/fletcher:0.5.8`。
+- 正文写在 `content/*.md`，用一套轻量语法；
+- 行内公式 `$...$` 与行间公式 `$$...$$` 由 Typst 渲染成 SVG，使用 Typst 数学语法；
+- 插图 `src/figures.typ` 用 fletcher 排版，`diagrams/*.d2` 用 D2 绘制；
+- 生成脚本 `tools/build_site.py` 负责解析、替换与套模板。
 
-## 为什么用逐页 SVG
+产物直接放在仓库根目录，由 GitHub Pages 提供。
 
-Typst 导出的 SVG 会把字形转成路径，**页面不依赖访问者本地字体**，中文与数学符号在任何设备上都能正确显示；同时全文保持矢量，缩放与打印都不失真。整站约 11 MB，图片均为 `loading="lazy"` 按需加载。
+## 许可
+
+代码与文字均可自由使用。

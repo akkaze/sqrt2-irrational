@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>形式化证明与策略：把大目标拆成小目标 · √2 是无理数</title>
+<meta name="description" content="用 Lean 4 逐步证明 √2 不是有理数的中文教程。">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+<div id="bar"></div>
+<div class="wrap">
+<nav class="side">
+  <a class="brand" href="index.html">√2 是无理数</a>
+  <div class="sub">Lean 4 证明 · 循序渐进的教程</div>
+  <ol><li><a class="" href="index.html">√2 是无理数</a></li><li><a class="" href="01-curry-howard.html">类型即命题：先弄懂这门语言的底层约定</a></li><li><a class="on" href="02-tactics.html">形式化证明与策略：把大目标拆成小目标</a></li><li><a class="" href="03-lean-basics.html">先认清一段 Lean 代码的骨架</a></li><li><a class="" href="04-goal.html">把「无理」翻译成一个方程</a></li><li><a class="" href="05-def.html">用「存在」工作：构造与解构</a></li><li><a class="" href="06-parity.html">非奇即偶：第一个归纳证明</a></li><li><a class="" href="07-exclusive.html">奇偶互斥：一条不等式就够</a></li><li><a class="" href="08-square.html">平方不改变奇偶</a></li><li><a class="" href="09-key.html">关键的一步：平方是偶数，底数就是偶数</a></li><li><a class="" href="10-descent.html">无限递降：为什么「更小的解」不可能存在</a></li><li><a class="" href="11-theorem.html">主定理：把引理接起来</a></li><li><a class="" href="12-map.html">回头看：整条链路与用到的招式</a></li><li><a class="" href="13-verify.html">自己验证：跑一遍，然后把它改坏</a></li></ol>
+  <div class="foot">
+    <a href="https://github.com/akkaze/sqrt2-irrational">源代码</a><br>
+    <a href="https://github.com/akkaze/sqrt2-irrational#readme">如何运行</a>
+  </div>
+</nav>
+<main>
+<article>
+<h1>形式化证明与策略：把大目标拆成小目标</h1>
+<p class="lede">证明不是一口气写出来的。你每次只面对一小块，用一条命令把它变小，直到无处可拆。</p>
+<h2>证明状态：一张随时在变的清单</h2>
+<p>写证明时，Lean 的编辑器里始终显示着同一个东西，叫<span class="hi">证明状态</span>。它只有两部分：</p>
+<ul>
+<li><strong>假设区</strong>：你手上已经有的东西，比如「<img class="eqi" src="assets/eqi-54.svg" alt="公式"> 是偶数」「<img class="eqi" src="assets/eqi-55.svg" alt="公式">」，以及它们的证明。</li>
+<li><strong>目标</strong>：你要成立的那句话，写作 <code>⊢ ...</code>。</li>
+<p>证明的整个过程，就是<span class="hi">不断改写这张清单</span>：把前提搬进假设区，把目标拆成更小的目标，直到目标被假设直接命中。命中那一刻，清单清空，证明结束。</p>
+</ul>
+<figure><img src="assets/fig-7.svg" alt="证明状态的两栏结构：假设一直在长，目标一直在缩" loading="lazy"><figcaption>证明状态的两栏结构：假设一直在长，目标一直在缩</figcaption></figure>
+<ul>
+<li>每一行都是一次状态快照：左栏是「手上有什么」，右栏是「还要证什么」。</li>
+<li>三行连起来看，<span class="hi">假设区从空到有，目标从大变小，最后闭合</span>。</li>
+<li>这张图是理解后面所有策略的钥匙：每写一条命令，先问它动了哪一栏。</li>
+</ul>
+<figure><img src="assets/02-proof-states.svg" alt="证明状态在两条命令之间的变化：假设变多，目标变小" loading="lazy"><figcaption>证明状态在两条命令之间的变化：假设变多，目标变小</figcaption></figure>
+<ul>
+<li>一开始目标是一整个蕴含 <img class="eqi" src="assets/eqi-56.svg" alt="公式">，假设区是空的。</li>
+<li>执行 <code>intro a</code> 之后，前提 <img class="eqi" src="assets/eqi-57.svg" alt="公式"> 被搬进假设区，变成 <code>a : A</code>，目标缩成 <img class="eqi" src="assets/eqi-58.svg" alt="公式">。</li>
+<li>再执行 <code>exact a</code>，用假设直接命中目标，清单清空。</li>
+<li>整条流程里<span class="hi">没有任何一步需要「灵感」</span>，只有「把前提搬进来」和「把假设交出去」这两种动作。</li>
+</ul>
+<h2>策略是什么</h2>
+<p><strong>策略</strong>（tactic）就是一条改写证明状态的命令。你不需要手工构造那个「巨大的项」，只要一步步告诉 Lean 怎么拆，它会在后台把每一步拼成完整的证明项。</p>
+<p>进入策略模式的写法是一个 <code>by</code>：</p>
+<pre data-lang="lean"><code><span class="k">theorem</span> identity (<span class="t">A</span> : <span class="t">Prop</span>) : <span class="t">A</span> → <span class="t">A</span> := <span class="k">by</span>
+  <span class="k">intro</span> a
+  <span class="k">exact</span> a</code></pre>
+<ul>
+<li><code>:= by</code> 的意思是：<span class="hi">接下来不直接给证明项，而是给一串指令</span>。</li>
+<li><code>intro a</code> 把蕴含的前提搬进假设区，<code>a</code> 是你给这个假设起的名字。</li>
+<li><code>exact a</code> 用 <code>a</code> 闭合目标。</li>
+<li>这段代码和上一章的 <code>fun a =&gt; a</code> <span class="hi">完全等价</span>：策略模式只是构造项的另一种语法。</li>
+</ul>
+<aside class="note"><b>两种写法，同一份证明</b><p><code>fun a =&gt; a</code> 是「项风格」，<code>by intro a; exact a</code> 是「策略风格」。前者更像函数式编程，后者更像写推导。初学阶段用策略风格，因为每一步都能立刻看到状态变化。</p></aside>
+<h2>三类动作，覆盖大部分证明</h2>
+<p>所有策略说到底在做三件事之一：</p>
+<ol>
+<li><strong>搬前提</strong>：<code>intro</code>、<code>obtain</code>、<code>rcases</code>。把「若…」「存在…」「且…」里的部件拆出来，放进假设区。</li>
+<li><strong>改目标</strong>：<code>apply</code>、<code>refine</code>、<code>rw</code>、<code>simp</code>、<code>unfold</code>。把一个目标换成更容易的目标，或者换一个等价说法。</li>
+<li><strong>收尾</strong>：<code>exact</code>、<code>rfl</code>、<code>decide</code>、<code>omega</code>。目标已经足够具体，直接判定它成立。</li>
+<p>后面每一章，我们都会标出用到的策略属于哪一类。你会发现主定理的证明里，<span class="hi">几乎全部是第 1 类和第 2 类动作</span>，真正「算」的部分很少。</p>
+</ol>
+<h2>一个反直觉的点：策略是倒着走的</h2>
+<p>很多人第一次写形式化证明会不习惯：数学课上我们从条件往结论推，而策略常常是<span class="hi">从结论往条件退</span>。</p>
+<p>比如要证 <img class="eqi" src="assets/eqi-59.svg" alt="公式">，<code>constructor</code> 会把目标拆成两个子目标：先证 <img class="eqi" src="assets/eqi-60.svg" alt="公式">，再证 <img class="eqi" src="assets/eqi-61.svg" alt="公式">。你不是先有 <img class="eqi" src="assets/eqi-62.svg" alt="公式"> 再有 <img class="eqi" src="assets/eqi-63.svg" alt="公式">，而是先要求自己分别拿到两块，然后拼起来。</p>
+<p>这个方向差异不影响正确性，但影响写作顺序。<strong>推论时往前推，写证明时往后拆</strong>——习惯这一点，速度会快很多。</p>
+<h2>一条命令一个子目标</h2>
+<p>策略的粒度就是你思考的粒度。目标太大时，先 <code>intro</code> 把前提摆出来；目标太抽象时，先 <code>apply</code> 一个已知引理；剩下纯粹算术的部分，交给 <code>omega</code>。</p>
+<aside class="note warn"><b>一个常见卡点</b><p>如果 <code>exact</code> 报错说「类型不匹配」，八成不是你想错，而是某处定义还没展开，或者参数顺序反了。读错误信息里冒号左右两边的类型，比反复猜有效得多。</p></aside>
+<p>下一章先看清 Lean 里一段定理的骨架，再开始动真格的证明。</p>
+</article>
+<nav class="pager"><a href="01-curry-howard.html">← 类型即命题：先弄懂这门语言的底层约定</a><a href="03-lean-basics.html">先认清一段 Lean 代码的骨架 →</a></nav>
+</main>
+</div>
+<script src="assets/site.js"></script>
+</body>
+</html>

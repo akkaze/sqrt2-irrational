@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>类型即命题：先弄懂这门语言的底层约定 · √2 是无理数</title>
+<meta name="description" content="用 Lean 4 逐步证明 √2 不是有理数的中文教程。">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+<div id="bar"></div>
+<div class="wrap">
+<nav class="side">
+  <a class="brand" href="index.html">√2 是无理数</a>
+  <div class="sub">Lean 4 证明 · 循序渐进的教程</div>
+  <ol><li><a class="" href="index.html">√2 是无理数</a></li><li><a class="on" href="01-curry-howard.html">类型即命题：先弄懂这门语言的底层约定</a></li><li><a class="" href="02-tactics.html">形式化证明与策略：把大目标拆成小目标</a></li><li><a class="" href="03-lean-basics.html">先认清一段 Lean 代码的骨架</a></li><li><a class="" href="04-goal.html">把「无理」翻译成一个方程</a></li><li><a class="" href="05-def.html">用「存在」工作：构造与解构</a></li><li><a class="" href="06-parity.html">非奇即偶：第一个归纳证明</a></li><li><a class="" href="07-exclusive.html">奇偶互斥：一条不等式就够</a></li><li><a class="" href="08-square.html">平方不改变奇偶</a></li><li><a class="" href="09-key.html">关键的一步：平方是偶数，底数就是偶数</a></li><li><a class="" href="10-descent.html">无限递降：为什么「更小的解」不可能存在</a></li><li><a class="" href="11-theorem.html">主定理：把引理接起来</a></li><li><a class="" href="12-map.html">回头看：整条链路与用到的招式</a></li><li><a class="" href="13-verify.html">自己验证：跑一遍，然后把它改坏</a></li></ol>
+  <div class="foot">
+    <a href="https://github.com/akkaze/sqrt2-irrational">源代码</a><br>
+    <a href="https://github.com/akkaze/sqrt2-irrational#readme">如何运行</a>
+  </div>
+</nav>
+<main>
+<article>
+<h1>类型即命题：先弄懂这门语言的底层约定</h1>
+<p class="lede">在写第一行证明之前，先花十分钟理解一件事：为什么在一个证明助手里，「命题」和「类型」是同一个东西。</p>
+<p>这不是哲学装饰。它决定了你之后看到的每一个符号为什么长那样，也决定了为什么「检查一份证明」可以被压缩成「检查一个类型是否匹配」。</p>
+<h2>三条线其实是一条</h2>
+<p>数学里我们分三层说话。第一层是<span class="hi">命题</span>：「<img class="eqi" src="assets/eqi-10.svg" alt="公式"> 不是有理数」。第二层是<span class="hi">证明</span>：一段推理，把这个命题归结为已知事实。第三层是<span class="hi">检查</span>：别人读一遍，确认推理没有漏洞。</p>
+<p>在 Lean 里，这三层被折叠成一套机制：</p>
+<ul>
+<li>命题写成<strong>类型</strong>（type）；</li>
+<li>证明写成<strong>项</strong>（term），它的类型就是这个命题；</li>
+<li>检查证明就是<strong>类型检查</strong>：编译器判断「这个项的类型是不是那个命题」。</li>
+<p>于是「证明对不对」变成一个纯机械的问题，不需要信任、不需要同行评议，只需要类型检查器点头。这套对应关系叫 <strong>Curry–Howard 同构</strong>（也叫「命题即类型」）。</p>
+</ul>
+<figure><img src="assets/fig-6.svg" alt="三位一体：一句话、一个类型、一个项" loading="lazy"><figcaption>三位一体：一句话、一个类型、一个项</figcaption></figure>
+<ul>
+<li>上面三块是同一件事的三次陈述：数学上它是一个命题，类型论上它是一个类型，工程上它是「某个项具备这个类型」。</li>
+<li><span class="hi">这三者不是类比，而是字面相同</span>：在 Lean 里，<code>sqrt(2) 不是有理数</code> 就是一个类型，证明它就是造一个该类型的项。</li>
+<li>注意第三行没有写具体代码——那个项会很长，长到没人愿意手写。所以我们才需要下一章的「策略」。</li>
+</ul>
+<figure><img src="assets/01-curry-howard.svg" alt="Curry–Howard 对应：命题、类型、证明、项是同一件事的四种说法" loading="lazy"><figcaption>Curry–Howard 对应：命题、类型、证明、项是同一件事的四种说法</figcaption></figure>
+<ul>
+<li>每一行都是同一件事的两种说法，箭头表示它们互相翻译。</li>
+<li><strong>左边是数学家的词汇</strong>：命题、证明、蕴含、合取、析取、存在。</li>
+<li><strong>右边是程序员的词汇</strong>：类型、值、函数、序对、和类型、依赖对。</li>
+<li>最下面一行最关键：<span class="hi">「证明完成」=「类型检查通过」</span>。这是整个形式化验证的地基。</li>
+</ul>
+<h2>逐条对上号</h2>
+<p>先看最基础的几条。下面每一条你都可以在 Lean 里直接写出来。</p>
+<aside class="note"><b>命题 = 类型</b><p><code>Prop</code> 是「命题」的类型。写 <code>A : Prop</code> 就是在说「<img class="eqi" src="assets/eqi-11.svg" alt="公式"> 是一个命题」。注意 <code>Prop</code> 本身也是一个类型——「命题的类型」。</p></aside>
+<p><strong>蕴含就是函数</strong>。命题 <img class="eqi" src="assets/eqi-12.svg" alt="公式">（若 <img class="eqi" src="assets/eqi-13.svg" alt="公式"> 则 <img class="eqi" src="assets/eqi-14.svg" alt="公式">）对应的类型是「从 <img class="eqi" src="assets/eqi-15.svg" alt="公式"> 到 <img class="eqi" src="assets/eqi-16.svg" alt="公式"> 的函数类型」。证明一个蕴含，就是造一个函数：给它一个 <img class="eqi" src="assets/eqi-17.svg" alt="公式"> 的证明，它吐出 <img class="eqi" src="assets/eqi-18.svg" alt="公式"> 的证明。</p>
+<pre data-lang="lean"><code><span class="k">theorem</span> identity (<span class="t">A</span> : <span class="t">Prop</span>) : <span class="t">A</span> → <span class="t">A</span> :=
+  <span class="k">fun</span> a =&gt; a</code></pre>
+<ul>
+<li>这是最短的证明：不管命题 <img class="eqi" src="assets/eqi-19.svg" alt="公式"> 是什么，「若 <img class="eqi" src="assets/eqi-20.svg" alt="公式"> 则 <img class="eqi" src="assets/eqi-21.svg" alt="公式">」都成立。</li>
+<li><code>fun a =&gt; a</code> 是函数，输入一个 <img class="eqi" src="assets/eqi-22.svg" alt="公式"> 的证明 <code>a</code>，原样返回。</li>
+<li>换个读法：<span class="b">「假设 <img class="eqi" src="assets/eqi-23.svg" alt="公式"> 成立，那么 <img class="eqi" src="assets/eqi-24.svg" alt="公式"> 成立」的证明，就是「把假设交出去」这个动作本身</span>。</li>
+<p><strong>合取就是序对</strong>。<img class="eqi" src="assets/eqi-25.svg" alt="公式"> 的证明由两部分组成：<img class="eqi" src="assets/eqi-26.svg" alt="公式"> 的证明和 <img class="eqi" src="assets/eqi-27.svg" alt="公式"> 的证明。Lean 里写成 <code>⟨hA, hB⟩</code>，读作「构造一个序对」。</p>
+</ul>
+<pre data-lang="lean"><code><span class="k">theorem</span> and_swap (<span class="t">A</span> <span class="t">B</span> : <span class="t">Prop</span>) : <span class="t">A</span> ∧ <span class="t">B</span> → <span class="t">B</span> ∧ <span class="t">A</span> :=
+  <span class="k">fun</span> h =&gt; ⟨h.<span class="n">2</span>, h.<span class="n">1</span>⟩</code></pre>
+<ul>
+<li><code>h : A ∧ B</code> 是一个序对，<code>h.1</code> 是 <img class="eqi" src="assets/eqi-28.svg" alt="公式"> 的证明，<code>h.2</code> 是 <img class="eqi" src="assets/eqi-29.svg" alt="公式"> 的证明。</li>
+<li>要证明 <code>B ∧ A</code>，就把两个分量<span class="hi">换个位置</span>装进新的序对。</li>
+<li>行为上这就是「交换律」，只是交换的是证明的顺序，不是数字。</li>
+<p><strong>析取就是分支</strong>。<img class="eqi" src="assets/eqi-30.svg" alt="公式"> 的证明告诉你「哪一边成立」，并且给出那一边的证明。用的时候必须两条分支都处理——因为你不知道来的是哪一个。</p>
+<p><strong>存在就是依赖对</strong>。<img class="eqi" src="assets/eqi-31.svg" alt="公式"> 的证明是一个「打包」：一个具体的 <img class="eqi" src="assets/eqi-32.svg" alt="公式">，加上「<img class="eqi" src="assets/eqi-33.svg" alt="公式"> 确实等于 <img class="eqi" src="assets/eqi-34.svg" alt="公式">」这个证据。这个 <img class="eqi" src="assets/eqi-35.svg" alt="公式"> 不是随便说的，它和证据绑在一起。</p>
+<p><strong>假就是空类型</strong>。<code>False</code> 是一个没有任何元素的类型。所以「<img class="eqi" src="assets/eqi-36.svg" alt="公式"> 不成立」（记作 <img class="eqi" src="assets/eqi-37.svg" alt="公式">）被定义为「<img class="eqi" src="assets/eqi-38.svg" alt="公式">」：<span class="hi">只要你给我 <img class="eqi" src="assets/eqi-39.svg" alt="公式"> 的证明，我就能造出一个不存在的东西</span>。这就是反证法的形式化版本。</p>
+</ul>
+<h2>一张表看清全部</h2>
+<table><thead><tr><th>数学说法</th><th>类型论说法</th><th>Lean 写法</th></tr></thead><tbody><tr><td>命题 <img class="eqi" src="assets/eqi-40.svg" alt="公式"></td><td>类型 <code>A : Prop</code></td><td><code>A : Prop</code></td></tr><tr><td><img class="eqi" src="assets/eqi-41.svg" alt="公式"> 的证明</td><td>类型 <code>A</code> 的元素</td><td><code>h : A</code></td></tr><tr><td>若 <img class="eqi" src="assets/eqi-42.svg" alt="公式"> 则 <img class="eqi" src="assets/eqi-43.svg" alt="公式"></td><td>函数类型</td><td><code>A → B</code></td></tr><tr><td><img class="eqi" src="assets/eqi-44.svg" alt="公式"> 且 <img class="eqi" src="assets/eqi-45.svg" alt="公式"></td><td>序对类型</td><td><code>A ∧ B</code></td></tr><tr><td><img class="eqi" src="assets/eqi-46.svg" alt="公式"> 或 <img class="eqi" src="assets/eqi-47.svg" alt="公式"></td><td>和类型</td><td><code>A ∨ B</code></td></tr><tr><td>对所有 <img class="eqi" src="assets/eqi-48.svg" alt="公式"> 成立</td><td>依赖函数类型</td><td><code>∀ n, P n</code></td></tr><tr><td>存在 <img class="eqi" src="assets/eqi-49.svg" alt="公式"> 使 <img class="eqi" src="assets/eqi-50.svg" alt="公式"></td><td>依赖对类型</td><td><code>∃ n, P n</code></td></tr><tr><td>不成立</td><td>到空类型的函数</td><td><code>¬ A</code>，即 <code>A → False</code></td></tr></tbody></table>
+<ul>
+<li>中间一列是「编译器眼里的样子」，右边一列是你实际敲的符号。</li>
+<li>记住<span class="hi">这张表就够了</span>：之后每写一个证明，你都在做同一件事——造一个符合类型的项。</li>
+</ul>
+<h2>为什么要绕这一圈</h2>
+<p>你可能会想：既然结论一样，为什么不直接写自然语言证明？</p>
+<p>因为自然语言证明有一个隐藏假设：<span class="hi">读者会替你补上「显然」的那一步</span>。而机器不会。一旦把证明写成项，每一步都变成显式的构造，漏洞无处可藏——这正是「形式化」的全部意义。</p>
+<aside class="note"><b>一个直觉检验</b><p><code>A → A</code> 的证明是 <code>fun a =&gt; a</code>。那么 <code>A → B → A</code> 的证明是什么？答案是 <code>fun a _ =&gt; a</code>：拿到 <img class="eqi" src="assets/eqi-51.svg" alt="公式"> 的证明，忽略 <img class="eqi" src="assets/eqi-52.svg" alt="公式"> 的证明，把 <img class="eqi" src="assets/eqi-53.svg" alt="公式"> 交出去。你可以先在纸上想一想，后面我们会不断重复这种「构造项」的动作。</p></aside>
+<p>下一章看这套约定怎么落到实际操作上：证明不是一口气写出来的，而是一步一步把目标拆小的。</p>
+</article>
+<nav class="pager"><a href="index.html">← √2 是无理数</a><a href="02-tactics.html">形式化证明与策略：把大目标拆成小目标 →</a></nav>
+</main>
+</div>
+<script src="assets/site.js"></script>
+</body>
+</html>

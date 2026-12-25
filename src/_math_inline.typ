@@ -1,0 +1,456 @@
+#set page(width: auto, height: auto, margin: 1.5pt)
+#set text(size: 11.0pt)
+#set text(font: ("Libertinus Serif", "Noto Serif CJK SC"))
+$ sqrt(2) $
+#pagebreak()
+$ p^2 = 2q^2 $
+#pagebreak()
+$ p, q $
+#pagebreak()
+$ q $
+#pagebreak()
+$ p^2 $
+#pagebreak()
+$ 2q^2 $
+#pagebreak()
+$ sqrt(2) $
+#pagebreak()
+$ p/q $
+#pagebreak()
+$ p^2 = 2q^2 $
+#pagebreak()
+$ sqrt(2) $
+#pagebreak()
+$ A $
+#pagebreak()
+$ A -> B $
+#pagebreak()
+$ A $
+#pagebreak()
+$ B $
+#pagebreak()
+$ A $
+#pagebreak()
+$ B $
+#pagebreak()
+$ A $
+#pagebreak()
+$ B $
+#pagebreak()
+$ A $
+#pagebreak()
+$ A $
+#pagebreak()
+$ A $
+#pagebreak()
+$ A $
+#pagebreak()
+$ A $
+#pagebreak()
+$ A $
+#pagebreak()
+$ A and B $
+#pagebreak()
+$ A $
+#pagebreak()
+$ B $
+#pagebreak()
+$ A $
+#pagebreak()
+$ B $
+#pagebreak()
+$ A or B $
+#pagebreak()
+$ exists k, n = 2k $
+#pagebreak()
+$ k $
+#pagebreak()
+$ n $
+#pagebreak()
+$ 2k $
+#pagebreak()
+$ k $
+#pagebreak()
+$ A $
+#pagebreak()
+$ not A $
+#pagebreak()
+$ A -> "False" $
+#pagebreak()
+$ A $
+#pagebreak()
+$ A $
+#pagebreak()
+$ A $
+#pagebreak()
+$ A $
+#pagebreak()
+$ B $
+#pagebreak()
+$ A $
+#pagebreak()
+$ B $
+#pagebreak()
+$ A $
+#pagebreak()
+$ B $
+#pagebreak()
+$ n $
+#pagebreak()
+$ n $
+#pagebreak()
+$ P n $
+#pagebreak()
+$ A $
+#pagebreak()
+$ B $
+#pagebreak()
+$ A $
+#pagebreak()
+$ n $
+#pagebreak()
+$ a : "Nat" $
+#pagebreak()
+$ A -> A $
+#pagebreak()
+$ A $
+#pagebreak()
+$ A $
+#pagebreak()
+$ A and B $
+#pagebreak()
+$ A $
+#pagebreak()
+$ B $
+#pagebreak()
+$ A $
+#pagebreak()
+$ A and B $
+#pagebreak()
+$ k $
+#pagebreak()
+$ n = 2k $
+#pagebreak()
+$ k $
+#pagebreak()
+$ k $
+#pagebreak()
+$ sqrt(2) $
+#pagebreak()
+$ p, q $
+#pagebreak()
+$ sqrt(2) > 0 $
+#pagebreak()
+$ q^2 $
+#pagebreak()
+$ q != 0 $
+#pagebreak()
+$ p^2 $
+#pagebreak()
+$ p $
+#pagebreak()
+$ p, q $
+#pagebreak()
+$ q != 0 $
+#pagebreak()
+$ p^2 != 2q^2 $
+#pagebreak()
+$ p, q $
+#pagebreak()
+$ q != 0 $
+#pagebreak()
+$ p^2 = 2q^2 $
+#pagebreak()
+$ p/q $
+#pagebreak()
+$ p, q $
+#pagebreak()
+$ k $
+#pagebreak()
+$ k $
+#pagebreak()
+$ n = 2k $
+#pagebreak()
+$ m = 2a $
+#pagebreak()
+$ n = 2b $
+#pagebreak()
+$ m + n = 2a + 2b = 2(a+b) $
+#pagebreak()
+$ m, n $
+#pagebreak()
+$ 2a, 2b $
+#pagebreak()
+$ 2k $
+#pagebreak()
+$ k $
+#pagebreak()
+$ 2k $
+#pagebreak()
+$ 2k+1 $
+#pagebreak()
+$ n $
+#pagebreak()
+$ n $
+#pagebreak()
+$ n+1 $
+#pagebreak()
+$ n $
+#pagebreak()
+$ n+1 $
+#pagebreak()
+$ n $
+#pagebreak()
+$ n+1 $
+#pagebreak()
+$ n+1 $
+#pagebreak()
+$ n = 2k $
+#pagebreak()
+$ n+1 = 2k+1 $
+#pagebreak()
+$ n = 2k+1 $
+#pagebreak()
+$ n+1 = 2k+2 = 2(k+1) $
+#pagebreak()
+$ n $
+#pagebreak()
+$ 2k $
+#pagebreak()
+$ 2k+1 $
+#pagebreak()
+$ 2k+2 $
+#pagebreak()
+$ p^2 $
+#pagebreak()
+$ p $
+#pagebreak()
+$ p $
+#pagebreak()
+$ 2k $
+#pagebreak()
+$ 2j+1 $
+#pagebreak()
+$ not (exists k, n = 2k and exists j, n = 2j + 1) $
+#pagebreak()
+$ n = 2k $
+#pagebreak()
+$ n = 2j+1 $
+#pagebreak()
+$ n = 2a $
+#pagebreak()
+$ n = 2b+1 $
+#pagebreak()
+$ a * b $
+#pagebreak()
+$ 2a = 2b + 1 $
+#pagebreak()
+$ n $
+#pagebreak()
+$ 2k $
+#pagebreak()
+$ 2k+1 $
+#pagebreak()
+$ n = 2k $
+#pagebreak()
+$ 4k^2 $
+#pagebreak()
+$ 2 $
+#pagebreak()
+$ n = 2k+1 $
+#pagebreak()
+$ 4k^2 + 4k + 1 $
+#pagebreak()
+$ 2 $
+#pagebreak()
+$ n = 2k $
+#pagebreak()
+$ n $
+#pagebreak()
+$ 2k $
+#pagebreak()
+$ (2k+1)^2 = 4k^2 + 4k + 1 = 2(2k^2 + 2k) + 1 $
+#pagebreak()
+$ (2k+1)(2k+1) $
+#pagebreak()
+$ (a+b)(a+b) = a^2 + 2 a b + b^2 $
+#pagebreak()
+$ 4k^2 + 4k + 1 $
+#pagebreak()
+$ 2("something") + 1 $
+#pagebreak()
+$ 2k^2 + 2k $
+#pagebreak()
+$ p $
+#pagebreak()
+$ p^2 $
+#pagebreak()
+$ p^2 $
+#pagebreak()
+$ p $
+#pagebreak()
+$ q $
+#pagebreak()
+$ n^2 $
+#pagebreak()
+$ n $
+#pagebreak()
+$ n $
+#pagebreak()
+$ n $
+#pagebreak()
+$ n $
+#pagebreak()
+$ n^2 $
+#pagebreak()
+$ n^2 $
+#pagebreak()
+$ n $
+#pagebreak()
+$ n $
+#pagebreak()
+$ n^2 $
+#pagebreak()
+$ n^2 $
+#pagebreak()
+$ p^2 $
+#pagebreak()
+$ p $
+#pagebreak()
+$ p, q $
+#pagebreak()
+$ q != 0 $
+#pagebreak()
+$ n $
+#pagebreak()
+$ n+1 $
+#pagebreak()
+$ q $
+#pagebreak()
+$ q $
+#pagebreak()
+$ q $
+#pagebreak()
+$ m < q $
+#pagebreak()
+$ q - 1 $
+#pagebreak()
+$ (p,q) $
+#pagebreak()
+$ p = 2a $
+#pagebreak()
+$ q $
+#pagebreak()
+$ q = 2b $
+#pagebreak()
+$ a^2 = 2b^2 $
+#pagebreak()
+$ (a, b) $
+#pagebreak()
+$ b < q $
+#pagebreak()
+$ p $
+#pagebreak()
+$ q = 0 $
+#pagebreak()
+$ q != 0 $
+#pagebreak()
+$ q = 0 $
+#pagebreak()
+$ p = 2a $
+#pagebreak()
+$ 2 $
+#pagebreak()
+$ a(2a) $
+#pagebreak()
+$ 2(a^2) $
+#pagebreak()
+$ q $
+#pagebreak()
+$ b != 0 $
+#pagebreak()
+$ b = 0 $
+#pagebreak()
+$ q = 2b = 0 $
+#pagebreak()
+$ b < q $
+#pagebreak()
+$ q = 2b $
+#pagebreak()
+$ b != 0 $
+#pagebreak()
+$ b = 0 $
+#pagebreak()
+$ 2 != 0 $
+#pagebreak()
+$ a(2a) = 2a^2 $
+#pagebreak()
+$ 2 $
+#pagebreak()
+$ 2 $
+#pagebreak()
+$ sqrt(2) $
+#pagebreak()
+$ q = 0 $
+#pagebreak()
+$ q != 0 $
+#pagebreak()
+$ sqrt(2) $
+#pagebreak()
+$ sqrt(2) $
+#pagebreak()
+$ p, q $
+#pagebreak()
+$ q != 0 $
+#pagebreak()
+$ (p/q)^2 = 2 $
+#pagebreak()
+$ p^2 = 2q^2 $
+#pagebreak()
+$ sqrt(2) $
+#pagebreak()
+$ (p/q)^2 = 2 $
+#pagebreak()
+$ p^2 = 2q^2 $
+#pagebreak()
+$ q^2 $
+#pagebreak()
+$ p^2 = 2q^2 $
+#pagebreak()
+$ "Even" n $
+#pagebreak()
+$ "Odd" n $
+#pagebreak()
+$ p^2 = 2q^2 $
+#pagebreak()
+$ sqrt(2) $
+#pagebreak()
+$ a(2a) = 2a^2 $
+#pagebreak()
+$ 2 $
+#pagebreak()
+$ 2 != 0 $
+#pagebreak()
+$ q $
+#pagebreak()
+$ q = 0 $
+#pagebreak()
+$ p = 0 $
+#pagebreak()
+$ b < q $
+#pagebreak()
+$ q-1 $
+#pagebreak()
+$ r $
+#pagebreak()
+$ r^2 = 2 $
+#pagebreak()
+$ sqrt(p) $
+#pagebreak()
+$ p $
+#pagebreak()
+$ p $
+#pagebreak()
+$ sqrt(2) $
+#pagebreak()
+$ 2 $

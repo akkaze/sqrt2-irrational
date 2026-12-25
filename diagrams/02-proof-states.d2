@@ -1,0 +1,40 @@
+# 证明状态怎么被策略改写
+direction: down
+
+start: {
+  label: "初始目标\n⊢ A → A"
+  style.fill: "#EFF6FF"
+  style.stroke: "#2563EB"
+}
+
+intro: {
+  label: "intro a\n把前提搬进假设"
+  style.fill: "#FEF3C7"
+  style.stroke: "#D97706"
+}
+
+mid: {
+  label: "假设 a : A\n⊢ A"
+  style.fill: "#EFF6FF"
+  style.stroke: "#2563EB"
+}
+
+exact: {
+  label: "exact a\n用假设直接命中目标"
+  style.fill: "#FEF3C7"
+  style.stroke: "#D97706"
+}
+
+done: {
+  label: "没有子目标 ✓"
+  style.fill: "#F0FDF4"
+  style.stroke: "#16A34A"
+}
+
+start -> intro -> mid -> exact -> done
+
+start.style.font-size: 20
+intro.style.font-size: 20
+mid.style.font-size: 20
+exact.style.font-size: 20
+done.style.font-size: 20
