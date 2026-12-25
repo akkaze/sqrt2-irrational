@@ -111,6 +111,16 @@ $ n^2 $
 #pagebreak()
 $ n $
 #pagebreak()
+$ forall $
+#pagebreak()
+$ arrow $
+#pagebreak()
+$ exists $
+#pagebreak()
+$ forall $
+#pagebreak()
+$ exists $
+#pagebreak()
 $ n = 2k $
 #pagebreak()
 $ k $

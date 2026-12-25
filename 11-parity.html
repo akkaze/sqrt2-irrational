@@ -15,7 +15,7 @@
   <div class="sub">Lean 4 证明 · 循序渐进的教程</div>
   <div class="quote">「数学存于万物之中。」<span class="who">毕达哥拉斯</span></div>
   <button class="navbtn" type="button" aria-expanded="false">目录 ▾</button>
-  <div class="navbody"><div class="grp">上篇 · 基础</div><ol><li><a class="" href="index.html">√2 是无理数</a></li><li><a class="" href="01-curry-howard.html">类型即命题：先弄懂这门语言的底层约定</a></li><li><a class="" href="02-types.html">Pi 类型与 Prop 宇宙：Lean 里所有东西的归属</a></li><li><a class="" href="03-tactics.html">形式化证明与策略：把大目标拆成小目标</a></li><li><a class="" href="04-tactics-basic.html">拆与收：七个基本招式</a></li><li><a class="" href="05-tactics-structure.html">构造与判定：另外六个</a></li><li><a class="" href="06-mathlib.html">Mathlib 生态写法：rcases 与 rintro</a></li><li><a class="" href="07-notation.html">构造子与记号：把「设」和「取」翻译成机制</a></li><li><a class="" href="08-lean-basics.html">先认清一段 Lean 代码的骨架</a></li></ol><div class="grp">下篇 · 应用</div><ol><li><a class="" href="09-goal.html">把「无理」翻译成一个方程</a></li><li><a class="" href="10-def.html">用「存在」工作：构造与解构</a></li><li><a class="on" href="11-parity.html">非奇即偶：第一个归纳证明</a></li><li><a class="" href="12-exclusive.html">奇偶互斥：一条不等式就够</a></li><li><a class="" href="13-square.html">平方不改变奇偶</a></li><li><a class="" href="14-key.html">关键的一步：平方是偶数，底数就是偶数</a></li><li><a class="" href="15-descent.html">无限递降：为什么「更小的解」不可能存在</a></li><li><a class="" href="16-theorem.html">主定理：把引理接起来</a></li><li><a class="" href="17-trust.html">证明为什么可信：三条标准与三条公理</a></li><li><a class="" href="18-map.html">回头看：整条链路与用到的招式</a></li><li><a class="" href="19-verify.html">自己验证：跑一遍，然后把它改坏</a></li></ol>
+  <div class="navbody"><div class="grp">上篇 · 基础</div><ol><li><a class="" href="index.html">√2 是无理数</a></li><li><a class="" href="01-curry-howard.html">类型即命题：先弄懂这门语言的底层约定</a></li><li><a class="" href="02-types.html">Pi 与 Sigma：依赖类型的两大构造</a></li><li><a class="" href="03-tactics.html">形式化证明与策略：把大目标拆成小目标</a></li><li><a class="" href="04-tactics-basic.html">拆与收：七个基本招式</a></li><li><a class="" href="05-tactics-structure.html">构造与判定：另外六个</a></li><li><a class="" href="06-mathlib.html">Mathlib 生态写法：rcases 与 rintro</a></li><li><a class="" href="07-notation.html">构造子与记号：把「设」和「取」翻译成机制</a></li><li><a class="" href="08-lean-basics.html">先认清一段 Lean 代码的骨架</a></li></ol><div class="grp">下篇 · 应用</div><ol><li><a class="" href="09-goal.html">把「无理」翻译成一个方程</a></li><li><a class="" href="10-def.html">用「存在」工作：构造与解构</a></li><li><a class="on" href="11-parity.html">非奇即偶：第一个归纳证明</a></li><li><a class="" href="12-exclusive.html">奇偶互斥：一条不等式就够</a></li><li><a class="" href="13-square.html">平方不改变奇偶</a></li><li><a class="" href="14-key.html">关键的一步：平方是偶数，底数就是偶数</a></li><li><a class="" href="15-descent.html">无限递降：为什么「更小的解」不可能存在</a></li><li><a class="" href="16-theorem.html">主定理：把引理接起来</a></li><li><a class="" href="17-trust.html">证明为什么可信：三条标准与三条公理</a></li><li><a class="" href="18-map.html">回头看：整条链路与用到的招式</a></li><li><a class="" href="19-verify.html">自己验证：跑一遍，然后把它改坏</a></li></ol>
   <div class="foot">
     <a href="https://github.com/akkaze/sqrt2-irrational">源代码</a><br>
     <a href="https://github.com/akkaze/sqrt2-irrational#readme">如何运行</a>
@@ -29,17 +29,17 @@
 <h2>命题</h2>
 <p><div class="eqb"><img src="assets/eqb-4.svg" alt="公式"></div></p>
 <ul>
-<li>读法：随便给一个自然数，它要么能写成 <img class="eqi" src="assets/eqi-170.svg" alt="公式">，要么能写成 <img class="eqi" src="assets/eqi-171.svg" alt="公式">。</li>
+<li>读法：随便给一个自然数，它要么能写成 <img class="eqi" src="assets/eqi-175.svg" alt="公式">，要么能写成 <img class="eqi" src="assets/eqi-176.svg" alt="公式">。</li>
 <li><span class="hi">没有第三种可能</span>。这条排中律不是白来的，它由自然数的构造方式决定。</li>
-<li>在纸笔证明里这句话通常被跳过；但后面「平方是偶数 ⇒ 底数是偶数」要<span class="hi">对 <img class="eqi" src="assets/eqi-172.svg" alt="公式"> 分类讨论</span>，没有它就无法开分支。</li>
+<li>在纸笔证明里这句话通常被跳过；但后面「平方是偶数 ⇒ 底数是偶数」要<span class="hi">对 <img class="eqi" src="assets/eqi-177.svg" alt="公式"> 分类讨论</span>，没有它就无法开分支。</li>
 </ul>
 <h2>归纳从哪里下手</h2>
 <p>自然数只有两种来源：<code>0</code>，或者「某个数的后继」。所以证明也跟着分两种：</p>
 <figure><img src="assets/fig-2.svg" alt="非奇即偶的归纳步：加一之后形状必然翻转" loading="lazy"><figcaption>非奇即偶的归纳步：加一之后形状必然翻转</figcaption></figure>
 <ul>
 <li><strong>基例</strong>：<code>0 = 2 * 0</code>，是偶数。</li>
-<li><strong>归纳步</strong>：假设 <img class="eqi" src="assets/eqi-173.svg" alt="公式"> 非偶即奇，看 <img class="eqi" src="assets/eqi-174.svg" alt="公式">。若 <img class="eqi" src="assets/eqi-175.svg" alt="公式"> 偶，则 <img class="eqi" src="assets/eqi-176.svg" alt="公式"> 是奇；若 <img class="eqi" src="assets/eqi-177.svg" alt="公式"> 奇，则 <img class="eqi" src="assets/eqi-178.svg" alt="公式"> 是偶。</li>
-<li><span class="hi">两种情形都恰好翻转一次</span>，所以结论对 <img class="eqi" src="assets/eqi-179.svg" alt="公式"> 依然成立。</li>
+<li><strong>归纳步</strong>：假设 <img class="eqi" src="assets/eqi-178.svg" alt="公式"> 非偶即奇，看 <img class="eqi" src="assets/eqi-179.svg" alt="公式">。若 <img class="eqi" src="assets/eqi-180.svg" alt="公式"> 偶，则 <img class="eqi" src="assets/eqi-181.svg" alt="公式"> 是奇；若 <img class="eqi" src="assets/eqi-182.svg" alt="公式"> 奇，则 <img class="eqi" src="assets/eqi-183.svg" alt="公式"> 是偶。</li>
+<li><span class="hi">两种情形都恰好翻转一次</span>，所以结论对 <img class="eqi" src="assets/eqi-184.svg" alt="公式"> 依然成立。</li>
 </ul>
 <h2>写成 Lean</h2>
 <pre data-lang="lean"><code><span class="k">theorem</span> even_or_odd : ∀ n : <span class="t">Nat</span>, <span class="t">Even</span> n ∨ <span class="t">Odd</span> n
@@ -53,14 +53,14 @@
 <li><code>| 0 =&gt; Or.inl even_zero</code>：基例。<code>Or.inl</code> 表示「取左边这支」，也就是选「偶数」。</li>
 <li><code>| n + 1 =&gt;</code>：归纳步。自然数的后继写成 <code>n + 1</code>，Lean 会认出这是递归位置。</li>
 <li><code>(even_or_odd n).elim ...</code>：对归纳假设做分类讨论。<code>elim</code> 的意思是「两支都给我处理」。</li>
-<li>第一支 <code>fun ⟨k, hk⟩ =&gt; Or.inr ⟨k, by rw [hk]⟩</code>：假设 <img class="eqi" src="assets/eqi-180.svg" alt="公式">，那么 <img class="eqi" src="assets/eqi-181.svg" alt="公式">，取「奇数」这一支，见证还是 <code>k</code>。</li>
-<li>第二支 <code>fun ⟨k, hk⟩ =&gt; Or.inl ⟨k + 1, by rw [hk, Nat.mul_succ]⟩</code>：假设 <img class="eqi" src="assets/eqi-182.svg" alt="公式">，那么 <img class="eqi" src="assets/eqi-183.svg" alt="公式">，取「偶数」这一支，见证是 <code>k + 1</code>。</li>
+<li>第一支 <code>fun ⟨k, hk⟩ =&gt; Or.inr ⟨k, by rw [hk]⟩</code>：假设 <img class="eqi" src="assets/eqi-185.svg" alt="公式">，那么 <img class="eqi" src="assets/eqi-186.svg" alt="公式">，取「奇数」这一支，见证还是 <code>k</code>。</li>
+<li>第二支 <code>fun ⟨k, hk⟩ =&gt; Or.inl ⟨k + 1, by rw [hk, Nat.mul_succ]⟩</code>：假设 <img class="eqi" src="assets/eqi-187.svg" alt="公式">，那么 <img class="eqi" src="assets/eqi-188.svg" alt="公式">，取「偶数」这一支，见证是 <code>k + 1</code>。</li>
 </ul>
 <h2>那两处 by 在干什么</h2>
 <p>两处内联证明都只有一条重写，但方向不同：</p>
 <ul>
-<li>第一支：目标是 <code>n + 1 = 2 * k + 1</code>。用 <code>rw [hk]</code> 把 <img class="eqi" src="assets/eqi-184.svg" alt="公式"> 换成 <img class="eqi" src="assets/eqi-185.svg" alt="公式">，得到 <code>2 * k + 1 = 2 * k + 1</code>，<span class="hi">两边一模一样，重写自动收尾</span>。</li>
-<li>第二支：目标是 <code>n + 1 = 2 * (k + 1)</code>。用 <code>rw [hk]</code> 换成 <img class="eqi" src="assets/eqi-186.svg" alt="公式">，再用 <code>Nat.mul_succ</code> 把右边展开成 <img class="eqi" src="assets/eqi-187.svg" alt="公式">，同样两边一致。</li>
+<li>第一支：目标是 <code>n + 1 = 2 * k + 1</code>。用 <code>rw [hk]</code> 把 <img class="eqi" src="assets/eqi-189.svg" alt="公式"> 换成 <img class="eqi" src="assets/eqi-190.svg" alt="公式">，得到 <code>2 * k + 1 = 2 * k + 1</code>，<span class="hi">两边一模一样，重写自动收尾</span>。</li>
+<li>第二支：目标是 <code>n + 1 = 2 * (k + 1)</code>。用 <code>rw [hk]</code> 换成 <img class="eqi" src="assets/eqi-191.svg" alt="公式">，再用 <code>Nat.mul_succ</code> 把右边展开成 <img class="eqi" src="assets/eqi-192.svg" alt="公式">，同样两边一致。</li>
 </ul>
 <aside class="note"><b>Nat.mul_succ 是什么</b><p><code>Nat.mul_succ : a * (b + 1) = a * b + a</code>。它是乘法的定义方程之一：乘一个后继，等于乘完再加一次。这类「定义方程」在 Lean 里可以直接拿来重写，不需要额外证明。</p></aside>
 <aside class="note warn"><b>为什么不用 simp 一把梭</b><p><code>simp</code> 确实可能自动闭合这里的目标，但它会顺手改动别的东西，而且<span class="hi">失败时你完全不知道卡在哪</span>。初学阶段宁可写两步明确的重写，把每一处变形都摆在明面上。</p></aside>
@@ -68,7 +68,7 @@
 <p>它给了我们一个<strong>分类许可证</strong>：任何时候手上有一个自然数，都可以宣布「它要么偶要么奇」，然后分成两条路走。</p>
 <p>后面最关键的一条引理正是这么用的：</p>
 <ul>
-<li>要证「<img class="eqi" src="assets/eqi-188.svg" alt="公式"> 偶 ⇒ <img class="eqi" src="assets/eqi-189.svg" alt="公式"> 偶」，就对 <img class="eqi" src="assets/eqi-190.svg" alt="公式"> 分类。</li>
+<li>要证「<img class="eqi" src="assets/eqi-193.svg" alt="公式"> 偶 ⇒ <img class="eqi" src="assets/eqi-194.svg" alt="公式"> 偶」，就对 <img class="eqi" src="assets/eqi-195.svg" alt="公式"> 分类。</li>
 <li>偶的那支直接是结论；奇的那支推出矛盾。</li>
 <p><span class="hi">没有这条引理，整个证明就走不下去</span>。这也解释了为什么它排在最前面。</p>
 <p>不过在分两支之前，还得先确认一件事：两支不可能同时成立。否则「分类」会漏掉重叠的情形。下一章补上这一块。</p>

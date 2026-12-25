@@ -15,7 +15,7 @@
   <div class="sub">Lean 4 证明 · 循序渐进的教程</div>
   <div class="quote">「数学存于万物之中。」<span class="who">毕达哥拉斯</span></div>
   <button class="navbtn" type="button" aria-expanded="false">目录 ▾</button>
-  <div class="navbody"><div class="grp">上篇 · 基础</div><ol><li><a class="" href="index.html">√2 是无理数</a></li><li><a class="" href="01-curry-howard.html">类型即命题：先弄懂这门语言的底层约定</a></li><li><a class="" href="02-types.html">Pi 类型与 Prop 宇宙：Lean 里所有东西的归属</a></li><li><a class="on" href="03-tactics.html">形式化证明与策略：把大目标拆成小目标</a></li><li><a class="" href="04-tactics-basic.html">拆与收：七个基本招式</a></li><li><a class="" href="05-tactics-structure.html">构造与判定：另外六个</a></li><li><a class="" href="06-mathlib.html">Mathlib 生态写法：rcases 与 rintro</a></li><li><a class="" href="07-notation.html">构造子与记号：把「设」和「取」翻译成机制</a></li><li><a class="" href="08-lean-basics.html">先认清一段 Lean 代码的骨架</a></li></ol><div class="grp">下篇 · 应用</div><ol><li><a class="" href="09-goal.html">把「无理」翻译成一个方程</a></li><li><a class="" href="10-def.html">用「存在」工作：构造与解构</a></li><li><a class="" href="11-parity.html">非奇即偶：第一个归纳证明</a></li><li><a class="" href="12-exclusive.html">奇偶互斥：一条不等式就够</a></li><li><a class="" href="13-square.html">平方不改变奇偶</a></li><li><a class="" href="14-key.html">关键的一步：平方是偶数，底数就是偶数</a></li><li><a class="" href="15-descent.html">无限递降：为什么「更小的解」不可能存在</a></li><li><a class="" href="16-theorem.html">主定理：把引理接起来</a></li><li><a class="" href="17-trust.html">证明为什么可信：三条标准与三条公理</a></li><li><a class="" href="18-map.html">回头看：整条链路与用到的招式</a></li><li><a class="" href="19-verify.html">自己验证：跑一遍，然后把它改坏</a></li></ol>
+  <div class="navbody"><div class="grp">上篇 · 基础</div><ol><li><a class="" href="index.html">√2 是无理数</a></li><li><a class="" href="01-curry-howard.html">类型即命题：先弄懂这门语言的底层约定</a></li><li><a class="" href="02-types.html">Pi 与 Sigma：依赖类型的两大构造</a></li><li><a class="on" href="03-tactics.html">形式化证明与策略：把大目标拆成小目标</a></li><li><a class="" href="04-tactics-basic.html">拆与收：七个基本招式</a></li><li><a class="" href="05-tactics-structure.html">构造与判定：另外六个</a></li><li><a class="" href="06-mathlib.html">Mathlib 生态写法：rcases 与 rintro</a></li><li><a class="" href="07-notation.html">构造子与记号：把「设」和「取」翻译成机制</a></li><li><a class="" href="08-lean-basics.html">先认清一段 Lean 代码的骨架</a></li></ol><div class="grp">下篇 · 应用</div><ol><li><a class="" href="09-goal.html">把「无理」翻译成一个方程</a></li><li><a class="" href="10-def.html">用「存在」工作：构造与解构</a></li><li><a class="" href="11-parity.html">非奇即偶：第一个归纳证明</a></li><li><a class="" href="12-exclusive.html">奇偶互斥：一条不等式就够</a></li><li><a class="" href="13-square.html">平方不改变奇偶</a></li><li><a class="" href="14-key.html">关键的一步：平方是偶数，底数就是偶数</a></li><li><a class="" href="15-descent.html">无限递降：为什么「更小的解」不可能存在</a></li><li><a class="" href="16-theorem.html">主定理：把引理接起来</a></li><li><a class="" href="17-trust.html">证明为什么可信：三条标准与三条公理</a></li><li><a class="" href="18-map.html">回头看：整条链路与用到的招式</a></li><li><a class="" href="19-verify.html">自己验证：跑一遍，然后把它改坏</a></li></ol>
   <div class="foot">
     <a href="https://github.com/akkaze/sqrt2-irrational">源代码</a><br>
     <a href="https://github.com/akkaze/sqrt2-irrational#readme">如何运行</a>
@@ -29,7 +29,7 @@
 <h2>证明状态：一张随时在变的清单</h2>
 <p>写证明时，Lean 的编辑器里始终显示着同一个东西，叫<span class="hi">证明状态</span>。它只有两部分：</p>
 <ul>
-<li><strong>假设区</strong>：你手上已经有的东西，比如「<img class="eqi" src="assets/eqi-69.svg" alt="公式"> 是偶数」「<img class="eqi" src="assets/eqi-70.svg" alt="公式">」，以及它们的证明。</li>
+<li><strong>假设区</strong>：你手上已经有的东西，比如「<img class="eqi" src="assets/eqi-74.svg" alt="公式"> 是偶数」「<img class="eqi" src="assets/eqi-75.svg" alt="公式">」，以及它们的证明。</li>
 <li><strong>目标</strong>：你要成立的那句话，写作 <code>⊢ ...</code>。</li>
 <p>证明的整个过程，就是<span class="hi">不断改写这张清单</span>：把前提搬进假设区，把目标拆成更小的目标，直到目标被假设直接命中。命中那一刻，清单清空，证明结束。</p>
 </ul>
@@ -41,8 +41,8 @@
 </ul>
 <figure><img src="assets/02-proof-states.svg" alt="证明状态在两条命令之间的变化：假设变多，目标变小" loading="lazy"><figcaption>证明状态在两条命令之间的变化：假设变多，目标变小</figcaption></figure>
 <ul>
-<li>一开始目标是一整个蕴含 <img class="eqi" src="assets/eqi-71.svg" alt="公式">，假设区是空的。</li>
-<li>执行 <code>intro a</code> 之后，前提 <img class="eqi" src="assets/eqi-72.svg" alt="公式"> 被搬进假设区，变成 <code>a : A</code>，目标缩成 <img class="eqi" src="assets/eqi-73.svg" alt="公式">。</li>
+<li>一开始目标是一整个蕴含 <img class="eqi" src="assets/eqi-76.svg" alt="公式">，假设区是空的。</li>
+<li>执行 <code>intro a</code> 之后，前提 <img class="eqi" src="assets/eqi-77.svg" alt="公式"> 被搬进假设区，变成 <code>a : A</code>，目标缩成 <img class="eqi" src="assets/eqi-78.svg" alt="公式">。</li>
 <li>再执行 <code>exact a</code>，用假设直接命中目标，清单清空。</li>
 <li>整条流程里<span class="hi">没有任何一步需要「灵感」</span>，只有「把前提搬进来」和「把假设交出去」这两种动作。</li>
 </ul>
@@ -77,15 +77,15 @@
 </ul>
 <h2>一个反直觉的点：策略是倒着走的</h2>
 <p>很多人第一次写形式化证明会不习惯：数学课上我们从条件往结论推，而策略常常是<span class="hi">从结论往条件退</span>。</p>
-<p>比如要证 <img class="eqi" src="assets/eqi-74.svg" alt="公式">，<code>constructor</code> 会把目标拆成两个子目标：先证 <img class="eqi" src="assets/eqi-75.svg" alt="公式">，再证 <img class="eqi" src="assets/eqi-76.svg" alt="公式">。你不是先有 <img class="eqi" src="assets/eqi-77.svg" alt="公式"> 再有 <img class="eqi" src="assets/eqi-78.svg" alt="公式">，而是先要求自己分别拿到两块，然后拼起来。</p>
+<p>比如要证 <img class="eqi" src="assets/eqi-79.svg" alt="公式">，<code>constructor</code> 会把目标拆成两个子目标：先证 <img class="eqi" src="assets/eqi-80.svg" alt="公式">，再证 <img class="eqi" src="assets/eqi-81.svg" alt="公式">。你不是先有 <img class="eqi" src="assets/eqi-82.svg" alt="公式"> 再有 <img class="eqi" src="assets/eqi-83.svg" alt="公式">，而是先要求自己分别拿到两块，然后拼起来。</p>
 <p>这个方向差异不影响正确性，但影响写作顺序。<strong>推论时往前推，写证明时往后拆</strong>——习惯这一点，速度会快很多。</p>
 <h2>一条命令一个子目标</h2>
 <p>策略的粒度就是你思考的粒度。目标太大时，先 <code>intro</code> 把前提摆出来；目标太抽象时，先 <code>apply</code> 一个已知引理；剩下纯粹算术的部分，交给 <code>omega</code>。</p>
 <aside class="note warn"><b>一个常见卡点</b><p>如果 <code>exact</code> 报错说「类型不匹配」，八成不是你想错，而是某处定义还没展开，或者参数顺序反了。读错误信息里冒号左右两边的类型，比反复猜有效得多。</p></aside>
-<p>策略这一层通了。下一章换个角度：看构造子怎么把「设 <img class="eqi" src="assets/eqi-79.svg" alt="公式">」变成一条命令，以及三张随时可以回来查的记号表。</p>
+<p>策略这一层通了。下一章换个角度：看构造子怎么把「设 <img class="eqi" src="assets/eqi-84.svg" alt="公式">」变成一条命令，以及三张随时可以回来查的记号表。</p>
 <p>接下来两章，把这十五个招式逐个拆开：<span class="hi">第三章看最常用的七个，第四章看负责组织结构的八个</span>。每个都按同一个套路写——它干什么、怎么用、在本项目哪里出场、写错了会怎样。</p>
 </article>
-<nav class="pager"><a href="02-types.html">← Pi 类型与 Prop 宇宙：Lean 里所有东西的归属</a><a href="04-tactics-basic.html">拆与收：七个基本招式 →</a></nav>
+<nav class="pager"><a href="02-types.html">← Pi 与 Sigma：依赖类型的两大构造</a><a href="04-tactics-basic.html">拆与收：七个基本招式 →</a></nav>
 </main>
 </div>
 <script src="assets/site.js"></script>

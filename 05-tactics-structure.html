@@ -15,7 +15,7 @@
   <div class="sub">Lean 4 证明 · 循序渐进的教程</div>
   <div class="quote">「数学存于万物之中。」<span class="who">毕达哥拉斯</span></div>
   <button class="navbtn" type="button" aria-expanded="false">目录 ▾</button>
-  <div class="navbody"><div class="grp">上篇 · 基础</div><ol><li><a class="" href="index.html">√2 是无理数</a></li><li><a class="" href="01-curry-howard.html">类型即命题：先弄懂这门语言的底层约定</a></li><li><a class="" href="02-types.html">Pi 类型与 Prop 宇宙：Lean 里所有东西的归属</a></li><li><a class="" href="03-tactics.html">形式化证明与策略：把大目标拆成小目标</a></li><li><a class="" href="04-tactics-basic.html">拆与收：七个基本招式</a></li><li><a class="on" href="05-tactics-structure.html">构造与判定：另外六个</a></li><li><a class="" href="06-mathlib.html">Mathlib 生态写法：rcases 与 rintro</a></li><li><a class="" href="07-notation.html">构造子与记号：把「设」和「取」翻译成机制</a></li><li><a class="" href="08-lean-basics.html">先认清一段 Lean 代码的骨架</a></li></ol><div class="grp">下篇 · 应用</div><ol><li><a class="" href="09-goal.html">把「无理」翻译成一个方程</a></li><li><a class="" href="10-def.html">用「存在」工作：构造与解构</a></li><li><a class="" href="11-parity.html">非奇即偶：第一个归纳证明</a></li><li><a class="" href="12-exclusive.html">奇偶互斥：一条不等式就够</a></li><li><a class="" href="13-square.html">平方不改变奇偶</a></li><li><a class="" href="14-key.html">关键的一步：平方是偶数，底数就是偶数</a></li><li><a class="" href="15-descent.html">无限递降：为什么「更小的解」不可能存在</a></li><li><a class="" href="16-theorem.html">主定理：把引理接起来</a></li><li><a class="" href="17-trust.html">证明为什么可信：三条标准与三条公理</a></li><li><a class="" href="18-map.html">回头看：整条链路与用到的招式</a></li><li><a class="" href="19-verify.html">自己验证：跑一遍，然后把它改坏</a></li></ol>
+  <div class="navbody"><div class="grp">上篇 · 基础</div><ol><li><a class="" href="index.html">√2 是无理数</a></li><li><a class="" href="01-curry-howard.html">类型即命题：先弄懂这门语言的底层约定</a></li><li><a class="" href="02-types.html">Pi 与 Sigma：依赖类型的两大构造</a></li><li><a class="" href="03-tactics.html">形式化证明与策略：把大目标拆成小目标</a></li><li><a class="" href="04-tactics-basic.html">拆与收：七个基本招式</a></li><li><a class="on" href="05-tactics-structure.html">构造与判定：另外六个</a></li><li><a class="" href="06-mathlib.html">Mathlib 生态写法：rcases 与 rintro</a></li><li><a class="" href="07-notation.html">构造子与记号：把「设」和「取」翻译成机制</a></li><li><a class="" href="08-lean-basics.html">先认清一段 Lean 代码的骨架</a></li></ol><div class="grp">下篇 · 应用</div><ol><li><a class="" href="09-goal.html">把「无理」翻译成一个方程</a></li><li><a class="" href="10-def.html">用「存在」工作：构造与解构</a></li><li><a class="" href="11-parity.html">非奇即偶：第一个归纳证明</a></li><li><a class="" href="12-exclusive.html">奇偶互斥：一条不等式就够</a></li><li><a class="" href="13-square.html">平方不改变奇偶</a></li><li><a class="" href="14-key.html">关键的一步：平方是偶数，底数就是偶数</a></li><li><a class="" href="15-descent.html">无限递降：为什么「更小的解」不可能存在</a></li><li><a class="" href="16-theorem.html">主定理：把引理接起来</a></li><li><a class="" href="17-trust.html">证明为什么可信：三条标准与三条公理</a></li><li><a class="" href="18-map.html">回头看：整条链路与用到的招式</a></li><li><a class="" href="19-verify.html">自己验证：跑一遍，然后把它改坏</a></li></ol>
   <div class="foot">
     <a href="https://github.com/akkaze/sqrt2-irrational">源代码</a><br>
     <a href="https://github.com/akkaze/sqrt2-irrational#readme">如何运行</a>
@@ -37,12 +37,12 @@
   <span class="k">rw</span> [hk]
   <span class="k">simp</span> [<span class="t">Nat</span>.mul_comm, <span class="t">Nat</span>.mul_left_comm]</code></pre>
 <ul>
-<li><code>refine ⟨2 * k * k, ?_⟩</code> <span class="hi">先把见证交出去</span>：<img class="eqi" src="assets/eqi-97.svg" alt="公式"> 里的那个 <img class="eqi" src="assets/eqi-98.svg" alt="公式"> 是我自己猜出来的。</li>
+<li><code>refine ⟨2 * k * k, ?_⟩</code> <span class="hi">先把见证交出去</span>：<img class="eqi" src="assets/eqi-102.svg" alt="公式"> 里的那个 <img class="eqi" src="assets/eqi-103.svg" alt="公式"> 是我自己猜出来的。</li>
 <li><code>?_</code> 留下的目标就是这条等式本身，后面两行负责算它。</li>
-<li>这里体现了形式化的一个特点：<strong>结论好说，见证难找</strong>。机器不会替你猜 <img class="eqi" src="assets/eqi-99.svg" alt="公式">。</li>
+<li>这里体现了形式化的一个特点：<strong>结论好说，见证难找</strong>。机器不会替你猜 <img class="eqi" src="assets/eqi-104.svg" alt="公式">。</li>
 </ul>
 <aside class="note warn"><b>常见坑</b><p><code>?_</code> 留了洞却忘了填，最后报 <code>unsolved goals</code>；或者洞的顺序和预期不同——多个 <code>?_</code> 是<span class="hi">从左到右</span>编号的。</p></aside>
-<p><strong>纸面说法</strong>：「取 <img class="eqi" src="assets/eqi-100.svg" alt="公式">，余下验证等式」。</p>
+<p><strong>纸面说法</strong>：「取 <img class="eqi" src="assets/eqi-105.svg" alt="公式">，余下验证等式」。</p>
 <h2>have：立一个中间结论</h2>
 <p><strong>一句话</strong>：在证明内部先证一个小结论，起个名字，后面反复用。</p>
 <p><strong>用法</strong>：<code>have h : P := by …</code>。</p>
@@ -79,23 +79,23 @@
 <ul>
 <li>第一行只是代入，恒等成立；</li>
 <li>第二行给的是分配律引理本身；</li>
-<li>第三行把 <img class="eqi" src="assets/eqi-101.svg" alt="公式"> 整形成 <img class="eqi" src="assets/eqi-102.svg" alt="公式">。</li>
-<p>读起来像纸上的「于是 <img class="eqi" src="assets/eqi-103.svg" alt="公式">」，<span class="hi">每一步变形都能被单独检查</span>。</p>
+<li>第三行把 <img class="eqi" src="assets/eqi-106.svg" alt="公式"> 整形成 <img class="eqi" src="assets/eqi-107.svg" alt="公式">。</li>
+<p>读起来像纸上的「于是 <img class="eqi" src="assets/eqi-108.svg" alt="公式">」，<span class="hi">每一步变形都能被单独检查</span>。</p>
 </ul>
 <aside class="note warn"><b>常见坑</b><p>相邻两行的左端必须逐字接上（<code>_</code> 靠类型自动匹配，不匹配就报错）；理由写反方向也常见。</p></aside>
-<p><strong>纸面说法</strong>：「于是 <img class="eqi" src="assets/eqi-104.svg" alt="公式">」。</p>
+<p><strong>纸面说法</strong>：「于是 <img class="eqi" src="assets/eqi-109.svg" alt="公式">」。</p>
 <h2>decide：算一下</h2>
 <p><strong>一句话</strong>：对不含变量的具体命题，直接算出真假。</p>
 <p><strong>用法</strong>：<code>(by decide : 2 ≠ 0)</code>、<code>(by decide : (0 : Nat) &lt; 2)</code>。</p>
 <p><strong>机制</strong>：找该命题的可判定性实例，穷举归约求值。<span class="hi">含自由变量的命题无法 <code>decide</code></span>，因为算不出来。</p>
-<p><strong>本项目的实例</strong>：约去因子时要用「<img class="eqi" src="assets/eqi-105.svg" alt="公式">」这个前提：</p>
+<p><strong>本项目的实例</strong>：约去因子时要用「<img class="eqi" src="assets/eqi-110.svg" alt="公式">」这个前提：</p>
 <pre data-lang="lean"><code><span class="k">have</span> h2 : a * (<span class="n">2</span> * a) = q * q := <span class="t">Nat</span>.mul_left_cancel (<span class="k">by</span> <span class="k">decide</span>) h1</code></pre>
 <ul>
-<li><code>Nat.mul_left_cancel</code> 要求先证明因子不为零，<code>(by decide)</code> 就是在说「这个 <img class="eqi" src="assets/eqi-106.svg" alt="公式"> 是算出来的，别问了」。</li>
+<li><code>Nat.mul_left_cancel</code> 要求先证明因子不为零，<code>(by decide)</code> 就是在说「这个 <img class="eqi" src="assets/eqi-111.svg" alt="公式"> 是算出来的，别问了」。</li>
 <li>这种「显然」的小事实在证明里出现得非常多，<code>decide</code> 让它们不占篇幅。</li>
 </ul>
 <aside class="note warn"><b>常见坑</b><p>对含变量的式子 <code>decide</code> 会直接报错；对大数字面量可能算很久。它只适合小而具体的判断。</p></aside>
-<p><strong>纸面说法</strong>：「显然 <img class="eqi" src="assets/eqi-107.svg" alt="公式">」。</p>
+<p><strong>纸面说法</strong>：「显然 <img class="eqi" src="assets/eqi-112.svg" alt="公式">」。</p>
 <h2>absurd：拿矛盾收尾</h2>
 <p><strong>一句话</strong>：手上有一对相反的结论，直接得出任意目标。</p>
 <p><strong>用法</strong>：<code>absurd h₁ h₂</code>，其中 <code>h₁ : a</code>、<code>h₂ : ¬ a</code>。</p>
@@ -119,13 +119,13 @@
 <figure><img src="assets/fig-11.svg" alt="omega 的工作流程：收集约束、原子化非线性项、线性判定、反射出证明项" loading="lazy"><figcaption>omega 的工作流程：收集约束、原子化非线性项、线性判定、反射出证明项</figcaption></figure>
 <ol>
 <li>从上下文与目标里收集所有线性约束；</li>
-<li>把非线性子项（如 <img class="eqi" src="assets/eqi-108.svg" alt="公式">）当作不透明原子；</li>
+<li>把非线性子项（如 <img class="eqi" src="assets/eqi-113.svg" alt="公式">）当作不透明原子；</li>
 <li>在整数上做线性判定，分支消解；</li>
 <li>把判定结果<strong>反射</strong>成一份可检查的证明项。</li>
 </ol>
 <ul>
 <li>第 4 步很关键：<code>omega</code> 不是「相信我」，而是<span class="hi">产出一个内核能验证的证明</span>。</li>
-<li>它能处理 <img class="eqi" src="assets/eqi-109.svg" alt="公式">、<img class="eqi" src="assets/eqi-110.svg" alt="公式">、<img class="eqi" src="assets/eqi-111.svg" alt="公式"> 这类常数运算；不能处理变量乘变量。</li>
+<li>它能处理 <img class="eqi" src="assets/eqi-114.svg" alt="公式">、<img class="eqi" src="assets/eqi-115.svg" alt="公式">、<img class="eqi" src="assets/eqi-116.svg" alt="公式"> 这类常数运算；不能处理变量乘变量。</li>
 <li>所以本项目的分工很明确：<strong>等式变形归 <code>rw</code>，一句话线性矛盾归 <code>omega</code></strong>。</li>
 <p><strong>本项目的两处出场</strong>：</p>
 </ul>
@@ -134,15 +134,15 @@
   <span class="k">obtain</span> ⟨b, hb⟩ := ho
   <span class="k">omega</span></code></pre>
 <ul>
-<li>拆完得到 <img class="eqi" src="assets/eqi-112.svg" alt="公式"> 与 <img class="eqi" src="assets/eqi-113.svg" alt="公式">，两式相减就是 <img class="eqi" src="assets/eqi-114.svg" alt="公式">——左边偶数、右边奇数，<code>omega</code> 一眼判死。</li>
+<li>拆完得到 <img class="eqi" src="assets/eqi-117.svg" alt="公式"> 与 <img class="eqi" src="assets/eqi-118.svg" alt="公式">，两式相减就是 <img class="eqi" src="assets/eqi-119.svg" alt="公式">——左边偶数、右边奇数，<code>omega</code> 一眼判死。</li>
 </ul>
 <pre data-lang="lean"><code><span class="k">have</span> hlt : b &lt; q := <span class="k">by</span>
   <span class="k">rw</span> [hb]
   <span class="k">omega</span></code></pre>
 <ul>
-<li>已知 <img class="eqi" src="assets/eqi-115.svg" alt="公式"> 且 <img class="eqi" src="assets/eqi-116.svg" alt="公式">，要证 <img class="eqi" src="assets/eqi-117.svg" alt="公式">。这是纯线性不等式，同样一句话。</li>
+<li>已知 <img class="eqi" src="assets/eqi-120.svg" alt="公式"> 且 <img class="eqi" src="assets/eqi-121.svg" alt="公式">，要证 <img class="eqi" src="assets/eqi-122.svg" alt="公式">。这是纯线性不等式，同样一句话。</li>
 </ul>
-<aside class="note warn"><b>常见坑</b><p>用它证含平方的等式（比如 <img class="eqi" src="assets/eqi-118.svg" alt="公式">）会失败——那是非线性的，得先用 <code>rw</code> 把两边整理成「2 乘某物」的形状再约去。</p></aside>
+<aside class="note warn"><b>常见坑</b><p>用它证含平方的等式（比如 <img class="eqi" src="assets/eqi-123.svg" alt="公式">）会失败——那是非线性的，得先用 <code>rw</code> 把两边整理成「2 乘某物」的形状再约去。</p></aside>
 <p><strong>纸面说法</strong>：「显然矛盾」「由奇偶性知不可能」「简单计算可得」。</p>
 <h2>十二个招式合起来是什么</h2>
 <ul>
@@ -150,7 +150,7 @@
 <li>六个组织招式负责<span class="hi">可读</span>：命名、分段、留白、判定；</li>
 <li>真正「算」的只有 <code>rfl</code>、<code>decide</code>、<code>omega</code> 三个，其余都在搬运信息。</li>
 <p>这也解释了为什么形式化证明读起来慢：它不省略任何一步，连「两边显然相等」都要写出来。</p>
-<p>策略这一层通了。下一章换个角度：看构造子怎么把「设 <img class="eqi" src="assets/eqi-119.svg" alt="公式">」变成一条命令，以及三张随时可以回来查的记号表。</p>
+<p>策略这一层通了。下一章换个角度：看构造子怎么把「设 <img class="eqi" src="assets/eqi-124.svg" alt="公式">」变成一条命令，以及三张随时可以回来查的记号表。</p>
 </ul>
 </article>
 <nav class="pager"><a href="04-tactics-basic.html">← 拆与收：七个基本招式</a><a href="06-mathlib.html">Mathlib 生态写法：rcases 与 rintro →</a></nav>
