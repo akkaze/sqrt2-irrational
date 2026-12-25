@@ -73,7 +73,7 @@
 <span class="c">-- 本项目写法</span>
 <span class="k">obtain</span> ⟨p, hp⟩ := h</code></pre>
 <ul>
-<li>当结论是「存在某个 <img class="eqi" src="assets/eqi-128.svg" alt="公式">，使得……」的否定形式时，两者结构一样，只是名字不同。</li>
+<li>当结论是「存在某个 <img class="eqi" src="assets/eqi-181.svg" alt="公式">，使得……」的否定形式时，两者结构一样，只是名字不同。</li>
 <li>本项目用 <code>obtain</code>，因为它属于 core，且在 <code>have</code> 内部同样能用。</li>
 </ul>
 <h2>常用 Mathlib 策略与 core 对照</h2>
@@ -97,7 +97,7 @@ require mathlib from git
 <li><strong>版本绑定</strong>：<code>rcases</code>、<code>simp</code> 的行为会随 Mathlib 版本变化，一年后可能编译不过。</li>
 <li><strong>审计成本</strong>：依赖越多，<code>#print axioms</code> 的追溯链越长。</li>
 <p>正因如此，这份教程的主证明坚持零依赖：<span class="hi">一条 <code>rw</code> 能说清楚的事，不必交给 <code>simp</code> 去猜</span>。</p>
-<p>策略讲到这里告一段落。下一章换个角度：看构造子怎么把「设 <img class="eqi" src="assets/eqi-129.svg" alt="公式">」变成一条命令。</p>
+<p>策略讲到这里告一段落。下一章换个角度：看构造子怎么把「设 <img class="eqi" src="assets/eqi-182.svg" alt="公式">」变成一条命令。</p>
 </ul>
 </article>
 <nav class="pager"><a href="05-tactics-structure.html">← 构造与判定：另外六个</a><a href="07-notation.html">构造子与记号：把「设」和「取」翻译成机制 →</a></nav>

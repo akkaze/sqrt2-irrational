@@ -29,27 +29,27 @@
 <h2>命题</h2>
 <p><div class="eqb"><img src="assets/eqb-9.svg" alt="公式"></div></p>
 <ul>
-<li>强弱刚好合适：<span class="hi">它不假设 <img class="eqi" src="assets/eqi-256.svg" alt="公式"> 既约，也不需要任何额外条件</span>，只断言「除非分母是零，否则等式不成立」。</li>
-<li>分母为零的情形被单独放出来，是因为后面主定理会直接说「<img class="eqi" src="assets/eqi-257.svg" alt="公式"> 时不行」。</li>
+<li>强弱刚好合适：<span class="hi">它不假设 <img class="eqi" src="assets/eqi-309.svg" alt="公式"> 既约，也不需要任何额外条件</span>，只断言「除非分母是零，否则等式不成立」。</li>
+<li>分母为零的情形被单独放出来，是因为后面主定理会直接说「<img class="eqi" src="assets/eqi-310.svg" alt="公式"> 时不行」。</li>
 <li>这是一条关于所有自然数的命题，所以要用归纳。但它不是普通归纳。</li>
 </ul>
 <h2>普通归纳不够用</h2>
-<p>普通归纳只能「从 <img class="eqi" src="assets/eqi-258.svg" alt="公式"> 推到 <img class="eqi" src="assets/eqi-259.svg" alt="公式">」。而我们的推理是：</p>
+<p>普通归纳只能「从 <img class="eqi" src="assets/eqi-311.svg" alt="公式"> 推到 <img class="eqi" src="assets/eqi-312.svg" alt="公式">」。而我们的推理是：</p>
 <p><div class="eqb"><img src="assets/eqb-10.svg" alt="公式"></div></p>
 <ul>
-<li>新的 <img class="eqi" src="assets/eqi-260.svg" alt="公式"> 直接跳到原来的一半，<span class="hi">中间并不经过每一个数</span>。</li>
-<li>所以需要<strong>强归纳</strong>：假设「所有小于 <img class="eqi" src="assets/eqi-261.svg" alt="公式"> 的数都已经成立」，再来证 <img class="eqi" src="assets/eqi-262.svg" alt="公式">。</li>
+<li>新的 <img class="eqi" src="assets/eqi-313.svg" alt="公式"> 直接跳到原来的一半，<span class="hi">中间并不经过每一个数</span>。</li>
+<li>所以需要<strong>强归纳</strong>：假设「所有小于 <img class="eqi" src="assets/eqi-314.svg" alt="公式"> 的数都已经成立」，再来证 <img class="eqi" src="assets/eqi-315.svg" alt="公式">。</li>
 <p>形式上就是：</p>
 <p><div class="eqb"><img src="assets/eqb-11.svg" alt="公式"></div></p>
-<li>这条规则强在「<img class="eqi" src="assets/eqi-263.svg" alt="公式"> 全部可用」，而不是只有 <img class="eqi" src="assets/eqi-264.svg" alt="公式">。</li>
+<li>这条规则强在「<img class="eqi" src="assets/eqi-316.svg" alt="公式"> 全部可用」，而不是只有 <img class="eqi" src="assets/eqi-317.svg" alt="公式">。</li>
 <li>它正好匹配「解一定会变小」这种推理。</li>
 </ul>
 <h2>证明骨架</h2>
 <figure><img src="assets/04-descent.svg" alt="无限递降：每一步都造出更小的一对，永远停不下来" loading="lazy"><figcaption>无限递降：每一步都造出更小的一对，永远停不下来</figcaption></figure>
 <ul>
-<li>①–③：从解 <img class="eqi" src="assets/eqi-265.svg" alt="公式"> 出发，用「平方偶 ⇒ 底数偶」拿到 <img class="eqi" src="assets/eqi-266.svg" alt="公式">，代入并约去一个 2。</li>
-<li>④–⑤：对 <img class="eqi" src="assets/eqi-267.svg" alt="公式"> 重复同样的动作，得到 <img class="eqi" src="assets/eqi-268.svg" alt="公式">，再约一次，得到 <img class="eqi" src="assets/eqi-269.svg" alt="公式">。</li>
-<li>⑥：新的一对 <img class="eqi" src="assets/eqi-270.svg" alt="公式"> 比原来小（<img class="eqi" src="assets/eqi-271.svg" alt="公式">），于是可以对它递归；而自然数不能无限变小，矛盾。</li>
+<li>①–③：从解 <img class="eqi" src="assets/eqi-318.svg" alt="公式"> 出发，用「平方偶 ⇒ 底数偶」拿到 <img class="eqi" src="assets/eqi-319.svg" alt="公式">，代入并约去一个 2。</li>
+<li>④–⑤：对 <img class="eqi" src="assets/eqi-320.svg" alt="公式"> 重复同样的动作，得到 <img class="eqi" src="assets/eqi-321.svg" alt="公式">，再约一次，得到 <img class="eqi" src="assets/eqi-322.svg" alt="公式">。</li>
+<li>⑥：新的一对 <img class="eqi" src="assets/eqi-323.svg" alt="公式"> 比原来小（<img class="eqi" src="assets/eqi-324.svg" alt="公式">），于是可以对它递归；而自然数不能无限变小，矛盾。</li>
 </ul>
 <h2>写成 Lean</h2>
 <pre data-lang="lean"><code><span class="k">theorem</span> no_square_is_twice_square (q : <span class="t">Nat</span>) : ∀ p : <span class="t">Nat</span>, p * p = <span class="n">2</span> * (q * q) → q = <span class="n">0</span> := <span class="k">by</span>
@@ -83,36 +83,36 @@
 <p>整个过程四步，一步一个新事实：</p>
 <figure><img src="assets/fig-22.svg" alt="从假设到两个新等式，每步只用一个引理" loading="lazy"><figcaption>从假设到两个新等式，每步只用一个引理</figcaption></figure>
 <ul>
-<li><strong>假设</strong>：分数形式 <img class="eqi" src="assets/eqi-272.svg" alt="公式">，既约且 $q</li>
+<li><strong>假设</strong>：分数形式 <img class="eqi" src="assets/eqi-325.svg" alt="公式">，既约且 $q</li>
 <p>eq 0$。</p>
 <li><strong>平方假设</strong>：两边平方得 <code>hsq : p * p = 2 * (q * q)</code>。</li>
-<li><strong>第 1 步</strong>：<img class="eqi" src="assets/eqi-273.svg" alt="公式"> 是偶数，所以 <img class="eqi" src="assets/eqi-274.svg" alt="公式"> 是偶数，写出 <img class="eqi" src="assets/eqi-275.svg" alt="公式">。</li>
-<li><strong>第 2 步</strong>：代入后两边除以 2，得到 <img class="eqi" src="assets/eqi-276.svg" alt="公式">——<span class="hi">与假设同形，但数字变小了</span>。</li>
+<li><strong>第 1 步</strong>：<img class="eqi" src="assets/eqi-326.svg" alt="公式"> 是偶数，所以 <img class="eqi" src="assets/eqi-327.svg" alt="公式"> 是偶数，写出 <img class="eqi" src="assets/eqi-328.svg" alt="公式">。</li>
+<li><strong>第 2 步</strong>：代入后两边除以 2，得到 <img class="eqi" src="assets/eqi-329.svg" alt="公式">——<span class="hi">与假设同形，但数字变小了</span>。</li>
 <li>第 4 步是递降的燃料：它让「再走一轮」成为可能。</li>
 </ul>
 <h2>逐段读</h2>
 <ul>
 <li><code>induction q using Nat.strongRecOn</code> 明确要求<span class="hi">强归纳</span>。<code>ih</code> 就是那条「所有更小的数都成立」的假设。</li>
-<li><code>intro p hp</code> 把 <img class="eqi" src="assets/eqi-277.svg" alt="公式"> 和等式假设搬进来；后面所有内容都在证 <img class="eqi" src="assets/eqi-278.svg" alt="公式">。</li>
-<li><code>by_cases hq : q = 0</code> 把平凡情形立刻解决，剩下的是 <img class="eqi" src="assets/eqi-279.svg" alt="公式"> 的硬骨头。</li>
-<li><code>exfalso</code> 表示<span class="hi">目标从「<img class="eqi" src="assets/eqi-280.svg" alt="公式">」切换成 <code>False</code></span>：既然这一支不可能，就干脆证矛盾。</li>
+<li><code>intro p hp</code> 把 <img class="eqi" src="assets/eqi-330.svg" alt="公式"> 和等式假设搬进来；后面所有内容都在证 <img class="eqi" src="assets/eqi-331.svg" alt="公式">。</li>
+<li><code>by_cases hq : q = 0</code> 把平凡情形立刻解决，剩下的是 <img class="eqi" src="assets/eqi-332.svg" alt="公式"> 的硬骨头。</li>
+<li><code>exfalso</code> 表示<span class="hi">目标从「<img class="eqi" src="assets/eqi-333.svg" alt="公式">」切换成 <code>False</code></span>：既然这一支不可能，就干脆证矛盾。</li>
 <li><code>hsq</code> 把等式包装成 <code>Even (p*p)</code>，好喂给上一章的引理。</li>
-<li><code>h1</code> 把 <img class="eqi" src="assets/eqi-281.svg" alt="公式"> 代进去，并把右边整理成「<img class="eqi" src="assets/eqi-282.svg" alt="公式"> 乘某个东西」的形状，为下一步约去做准备。</li>
+<li><code>h1</code> 把 <img class="eqi" src="assets/eqi-334.svg" alt="公式"> 代进去，并把右边整理成「<img class="eqi" src="assets/eqi-335.svg" alt="公式"> 乘某个东西」的形状，为下一步约去做准备。</li>
 <li><code>h2</code> 用 <code>Nat.mul_left_cancel</code> <span class="hi">两边同时约去因子 2</span>。这一步在纸上是一句话，在 Lean 里要显式调用引理。</li>
-<li><code>h3</code> 把 <img class="eqi" src="assets/eqi-283.svg" alt="公式"> 重排成 <img class="eqi" src="assets/eqi-284.svg" alt="公式">，用的是乘法交换的引理 <code>Nat.mul_left_comm</code>。</li>
-<li>接下来对 <img class="eqi" src="assets/eqi-285.svg" alt="公式"> 重复同样的三步：取偶、代入、约去，得到 <code>h5 : a*a = 2*(b*b)</code>。</li>
-<li><code>hb0</code> 说明 <img class="eqi" src="assets/eqi-286.svg" alt="公式">：如果 <img class="eqi" src="assets/eqi-287.svg" alt="公式">，那么 <img class="eqi" src="assets/eqi-288.svg" alt="公式">，与 <code>hq</code> 冲突。</li>
-<li><code>hlt</code> 给出关键不等式 <img class="eqi" src="assets/eqi-289.svg" alt="公式">，因为 <img class="eqi" src="assets/eqi-290.svg" alt="公式"> 且 <img class="eqi" src="assets/eqi-291.svg" alt="公式">。</li>
-<li>最后一行 <code>ih b hlt a h5</code> <span class="hi">调用归纳假设</span>：把「更小的一对数」喂回去，得到 <img class="eqi" src="assets/eqi-292.svg" alt="公式">，与 <code>hb0</code> 矛盾。</li>
+<li><code>h3</code> 把 <img class="eqi" src="assets/eqi-336.svg" alt="公式"> 重排成 <img class="eqi" src="assets/eqi-337.svg" alt="公式">，用的是乘法交换的引理 <code>Nat.mul_left_comm</code>。</li>
+<li>接下来对 <img class="eqi" src="assets/eqi-338.svg" alt="公式"> 重复同样的三步：取偶、代入、约去，得到 <code>h5 : a*a = 2*(b*b)</code>。</li>
+<li><code>hb0</code> 说明 <img class="eqi" src="assets/eqi-339.svg" alt="公式">：如果 <img class="eqi" src="assets/eqi-340.svg" alt="公式">，那么 <img class="eqi" src="assets/eqi-341.svg" alt="公式">，与 <code>hq</code> 冲突。</li>
+<li><code>hlt</code> 给出关键不等式 <img class="eqi" src="assets/eqi-342.svg" alt="公式">，因为 <img class="eqi" src="assets/eqi-343.svg" alt="公式"> 且 <img class="eqi" src="assets/eqi-344.svg" alt="公式">。</li>
+<li>最后一行 <code>ih b hlt a h5</code> <span class="hi">调用归纳假设</span>：把「更小的一对数」喂回去，得到 <img class="eqi" src="assets/eqi-345.svg" alt="公式">，与 <code>hb0</code> 矛盾。</li>
 </ul>
 <h2>三个值得注意的细节</h2>
 <ol>
-<li><strong>约去因子需要显式引理</strong>。<code>Nat.mul_left_cancel</code> 要求先给出「因子不为零」的证据，所以有 <code>(by decide)</code> 这个小尾巴，它在自动判定 <img class="eqi" src="assets/eqi-293.svg" alt="公式">。</li>
-<li><strong>重排乘法不是自动的</strong>。<img class="eqi" src="assets/eqi-294.svg" alt="公式"> 这种「显然」的变形，在 Lean 里要么用重写引理，要么交给 <code>simp</code> 的交换律集合。</li>
+<li><strong>约去因子需要显式引理</strong>。<code>Nat.mul_left_cancel</code> 要求先给出「因子不为零」的证据，所以有 <code>(by decide)</code> 这个小尾巴，它在自动判定 <img class="eqi" src="assets/eqi-346.svg" alt="公式">。</li>
+<li><strong>重排乘法不是自动的</strong>。<img class="eqi" src="assets/eqi-347.svg" alt="公式"> 这种「显然」的变形，在 Lean 里要么用重写引理，要么交给 <code>simp</code> 的交换律集合。</li>
 <li><strong>强归纳的调用形态</strong>。<code>ih b hlt</code> 先给「更小的数」和「它确实更小」的证据，再给其余参数，顺序不能乱。</li>
 </ol>
-<aside class="note warn"><b>这一章最容易被卡住的地方</b><p>不是逻辑，而是<strong>代数整理</strong>。<code>2 * (a * (2 * a))</code> 里的括号位置决定了能不能约去 2。写的时候先想清楚「我要把等式整理成 <img class="eqi" src="assets/eqi-295.svg" alt="公式"> 乘某物 = <img class="eqi" src="assets/eqi-296.svg" alt="公式"> 乘某物」，再决定重写顺序。</p></aside>
-<p>核心事实到手，剩下的只是把它翻译成一句关于 <img class="eqi" src="assets/eqi-297.svg" alt="公式"> 的话。</p>
+<aside class="note warn"><b>这一章最容易被卡住的地方</b><p>不是逻辑，而是<strong>代数整理</strong>。<code>2 * (a * (2 * a))</code> 里的括号位置决定了能不能约去 2。写的时候先想清楚「我要把等式整理成 <img class="eqi" src="assets/eqi-348.svg" alt="公式"> 乘某物 = <img class="eqi" src="assets/eqi-349.svg" alt="公式"> 乘某物」，再决定重写顺序。</p></aside>
+<p>核心事实到手，剩下的只是把它翻译成一句关于 <img class="eqi" src="assets/eqi-350.svg" alt="公式"> 的话。</p>
 </article>
 <nav class="pager"><a href="15-key.html">← 关键的一步：平方是偶数，底数就是偶数</a><a href="17-theorem.html">主定理：把引理接起来 →</a></nav>
 </main>

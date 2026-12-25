@@ -45,7 +45,7 @@
 <span class="c">-- ∀ {n : Nat}, Even (n * n) → Even n</span></code></pre>
 <ul>
 <li>花括号 <code>{n : Nat}</code> 表示<strong>隐式参数</strong>：Lean 会根据后面的类型自动推断，不必手写。</li>
-<li>这条定理作为一个「函数」的身份很直白：喂给它一个 <code>n</code> 和一份「<img class="eqi" src="assets/eqi-54.svg" alt="公式"> 是偶数」的证明，它吐出「<img class="eqi" src="assets/eqi-55.svg" alt="公式"> 是偶数」的证明。</li>
+<li>这条定理作为一个「函数」的身份很直白：喂给它一个 <code>n</code> 和一份「<img class="eqi" src="assets/eqi-68.svg" alt="公式"> 是偶数」的证明，它吐出「<img class="eqi" src="assets/eqi-69.svg" alt="公式"> 是偶数」的证明。</li>
 <li>这就是为什么 <code>exact even_of_mul_self_even h</code> 能工作：<span class="hi">应用定理 = 调用函数</span>。</li>
 </ul>
 <h3>两种函数类型长什么样</h3>
@@ -61,9 +61,16 @@
 <ul>
 <li>① <code>fun n =&gt; Even n ∨ Odd n</code> 是一个 Pi 值：它还没「决定」任何具体命题。</li>
 <li>② 应用 <code>f 2</code> 之后，类型变成 <code>Even 2 ∨ Odd 2</code>——<span class="hi">这才是一个具体的命题</span>。</li>
-<li>③ 这一步叫 <img class="eqi" src="assets/eqi-56.svg" alt="公式"> 归约：把参数代入函数体，是 Lean 内核最基础的计算。</li>
+<li>③ 这一步叫 <img class="eqi" src="assets/eqi-70.svg" alt="公式"> 归约：把参数代入函数体，是 Lean 内核最基础的计算。</li>
 </ul>
-<table><thead><tr><th>层面</th><th>构造 Pi（造值）</th><th>消去 Pi（应用）</th></tr></thead><tbody><tr><td>写法</td><td><code>fun n =&gt; body</code></td><td><code>f 2</code></td></tr><tr><td>类型变化</td><td>得到 <code>∀ n, β n</code></td><td>得到 <code>β 2</code></td></tr><tr><td>纸面说法</td><td>「对每个 <img class="eqi" src="assets/eqi-57.svg" alt="公式">，定义……」</td><td>「取 <img class="eqi" src="assets/eqi-58.svg" alt="公式"> 的情形」</td></tr></tbody></table>
+<table><thead><tr><th>层面</th><th>构造 Pi（造值）</th><th>消去 Pi（应用）</th></tr></thead><tbody><tr><td>写法</td><td><code>fun n =&gt; body</code></td><td><code>f 2</code></td></tr><tr><td>类型变化</td><td>得到 <code>∀ n, β n</code></td><td>得到 <code>β 2</code></td></tr><tr><td>纸面说法</td><td>「对每个 <img class="eqi" src="assets/eqi-71.svg" alt="公式">，定义……」</td><td>「取 <img class="eqi" src="assets/eqi-72.svg" alt="公式"> 的情形」</td></tr></tbody></table>
+<h3>纸面上怎么念这些类型</h3>
+<p>类型论的说法和数学课本的说法几乎一一对应，只是课本不说「类型」这个词：</p>
+<table><thead><tr><th>类型论</th><th>纸面说法</th><th>例子</th></tr></thead><tbody><tr><td><img class="eqi" src="assets/eqi-73.svg" alt="公式"></td><td>「已知 <img class="eqi" src="assets/eqi-74.svg" alt="公式">」</td><td>「已知 <img class="eqi" src="assets/eqi-75.svg" alt="公式"> 是偶数」</td></tr><tr><td><img class="eqi" src="assets/eqi-76.svg" alt="公式"></td><td>「若 <img class="eqi" src="assets/eqi-77.svg" alt="公式">，则 <img class="eqi" src="assets/eqi-78.svg" alt="公式">」</td><td>「若 <img class="eqi" src="assets/eqi-79.svg" alt="公式">，则 <img class="eqi" src="assets/eqi-80.svg" alt="公式"> 或 <img class="eqi" src="assets/eqi-81.svg" alt="公式">」</td></tr><tr><td><img class="eqi" src="assets/eqi-82.svg" alt="公式"></td><td>「对任意 <img class="eqi" src="assets/eqi-83.svg" alt="公式">，<img class="eqi" src="assets/eqi-84.svg" alt="公式">」</td><td>「对任意 <img class="eqi" src="assets/eqi-85.svg" alt="公式">，<img class="eqi" src="assets/eqi-86.svg" alt="公式"> 非奇即偶」</td></tr><tr><td><img class="eqi" src="assets/eqi-87.svg" alt="公式"></td><td>「存在 <img class="eqi" src="assets/eqi-88.svg" alt="公式"> 使 <img class="eqi" src="assets/eqi-89.svg" alt="公式">」</td><td>「存在 <img class="eqi" src="assets/eqi-90.svg" alt="公式">，<img class="eqi" src="assets/eqi-91.svg" alt="公式">」</td></tr><tr><td><img class="eqi" src="assets/eqi-92.svg" alt="公式"></td><td>「<img class="eqi" src="assets/eqi-93.svg" alt="公式"> 且 <img class="eqi" src="assets/eqi-94.svg" alt="公式">」</td><td>「既约且平方相等」</td></tr><tr><td><img class="eqi" src="assets/eqi-95.svg" alt="公式"></td><td>「<img class="eqi" src="assets/eqi-96.svg" alt="公式"> 或 <img class="eqi" src="assets/eqi-97.svg" alt="公式">」（分情形）</td><td>「<img class="eqi" src="assets/eqi-98.svg" alt="公式"> 偶或 <img class="eqi" src="assets/eqi-99.svg" alt="公式"> 奇」</td></tr><tr><td><img class="eqi" src="assets/eqi-100.svg" alt="公式"></td><td>「<img class="eqi" src="assets/eqi-101.svg" alt="公式"> 不成立」</td><td>「分数平方不等于 2」</td></tr><tr><td><code>False</code></td><td>「矛盾」</td><td>「<img class="eqi" src="assets/eqi-102.svg" alt="公式">」</td></tr></tbody></table>
+<ul>
+<li>读的时候注意：<span class="hi">纸面从不写「类型」二字</span>，它把 <code>h : P</code> 直接说成「设有 <img class="eqi" src="assets/eqi-103.svg" alt="公式">」。</li>
+<li>写 Lean 时反过来：把每一句「设」「取」「任取」「存在」翻译成一个绑定或一次解构。</li>
+</ul>
 <h2>Sigma：依赖对，对应存在</h2>
 <p>Pi 说的是「给一个输入，返回一个值」；它的对偶叫 <strong>Sigma 类型</strong>（Σ-type，依赖对 / dependent pair），说的是「一个值，外加一个依赖它的东西」。两者一起撑起依赖类型论的两大绑定构造。</p>
 <p>Lean 里 Sigma 的官方定义只有一行：</p>
@@ -74,7 +81,7 @@
 <li>对比之下，普通箭头 <code>α → β</code> 只是 Pi 的退化情形：返回值不依赖参数。</li>
 </ul>
 <h3>六个维度的对偶</h3>
-<table><thead><tr><th>维度</th><th>Π 类型（Pi）</th><th>Σ 类型（Sigma）</th></tr></thead><tbody><tr><td>写法</td><td><code>(a : α) → β a</code> 或 <code>∀ a : α, β a</code></td><td><code>Σ a : α, β a</code> 或 <code>(a : α) × β a</code></td></tr><tr><td>逻辑对应</td><td>全称量词 <img class="eqi" src="assets/eqi-59.svg" alt="公式"> / 蕴涵 <img class="eqi" src="assets/eqi-60.svg" alt="公式"></td><td>存在量词 <img class="eqi" src="assets/eqi-61.svg" alt="公式"></td></tr><tr><td>集合论类比</td><td>依赖乘积（indexed product）</td><td>依赖总和（indexed sum）</td></tr><tr><td>构造方式</td><td><code>fun a =&gt; body</code>（λ 抽象）</td><td><code>⟨a, b⟩</code>（把值与依赖它的东西打包）</td></tr><tr><td>消除方式</td><td>函数应用 <code>f a</code></td><td>模式匹配、投影 <code>.1</code> / <code>.2</code></td></tr><tr><td>典型用途</td><td>返回类型依赖参数的函数</td><td>把「某个值 + 关于它的证据」封成一个类型</td></tr></tbody></table>
+<table><thead><tr><th>维度</th><th>Π 类型（Pi）</th><th>Σ 类型（Sigma）</th></tr></thead><tbody><tr><td>写法</td><td><code>(a : α) → β a</code> 或 <code>∀ a : α, β a</code></td><td><code>Σ a : α, β a</code> 或 <code>(a : α) × β a</code></td></tr><tr><td>逻辑对应</td><td>全称量词 <img class="eqi" src="assets/eqi-104.svg" alt="公式"> / 蕴涵 <img class="eqi" src="assets/eqi-105.svg" alt="公式"></td><td>存在量词 <img class="eqi" src="assets/eqi-106.svg" alt="公式"></td></tr><tr><td>集合论类比</td><td>依赖乘积（indexed product）</td><td>依赖总和（indexed sum）</td></tr><tr><td>构造方式</td><td><code>fun a =&gt; body</code>（λ 抽象）</td><td><code>⟨a, b⟩</code>（把值与依赖它的东西打包）</td></tr><tr><td>消除方式</td><td>函数应用 <code>f a</code></td><td>模式匹配、投影 <code>.1</code> / <code>.2</code></td></tr><tr><td>典型用途</td><td>返回类型依赖参数的函数</td><td>把「某个值 + 关于它的证据」封成一个类型</td></tr></tbody></table>
 <h3>两个最小例子</h3>
 <pre data-lang="lean"><code><span class="c">-- Pi：返回值类型依赖输入值</span>
 <span class="k">def</span> two : (b : <span class="t">Bool</span>) → <span class="k">if</span> b <span class="k">then</span> <span class="t">Unit</span> × <span class="t">Unit</span> <span class="k">else</span> <span class="t">String</span>
@@ -88,7 +95,12 @@
 <li><code>depPair</code> 的第二个分量类型是 <code>Fin n</code>：<code>n</code> 等于 3，所以第二个分量必须是「小于 3 的数」，<code>⟨0, by decide⟩</code> 正合适。</li>
 <li>若把 <code>n</code> 换成 5，第二个分量的合法取值范围也随之变化——<span class="hi">类型的第二部分依赖第一部分的值</span>。</li>
 </ul>
-<aside class="note"><b>一句话记住</b><p>Π 造函数，Σ 造数据对；<img class="eqi" src="assets/eqi-62.svg" alt="公式"> 对 <img class="eqi" src="assets/eqi-63.svg" alt="公式">，两者是依赖类型论里天生的一对。</p></aside>
+<aside class="note"><b>一句话记住</b><p>Π 造函数，Σ 造数据对；<img class="eqi" src="assets/eqi-107.svg" alt="公式"> 对 <img class="eqi" src="assets/eqi-108.svg" alt="公式">，两者是依赖类型论里天生的一对。</p></aside>
+<aside class="note"><b>纸面上怎么念</b><ul>
+<li><img class="eqi" src="assets/eqi-109.svg" alt="公式"> 念作「<span class="hi">对任意 <img class="eqi" src="assets/eqi-110.svg" alt="公式">，都有 <img class="eqi" src="assets/eqi-111.svg" alt="公式"></span>」——注意返回值可以依赖 <img class="eqi" src="assets/eqi-112.svg" alt="公式">。</li>
+<li><img class="eqi" src="assets/eqi-113.svg" alt="公式"> 念作「<span class="hi">存在某个 <img class="eqi" src="assets/eqi-114.svg" alt="公式">，连同 <img class="eqi" src="assets/eqi-115.svg" alt="公式"> 一起</span>」——念的时候要带上那个 <img class="eqi" src="assets/eqi-116.svg" alt="公式">。</li>
+<li>前者是「每一本」的语气，后者是「总有一本」的语气；<span class="hi">差别只在量词，构造方式恰好对偶</span>。</li>
+</ul></aside>
 <h2>三个近亲：Sigma、Subtype、Exists</h2>
 <p>这三种写法长得很像，都是「值 + 关于它的东西」，但住在不同的宇宙，行为完全不同：</p>
 <table><thead><tr><th>写法</th><th>住在</th><th>第二个分量</th><th>运行时</th><th>用途</th></tr></thead><tbody><tr><td><code>Σ x, P x</code></td><td><code>Type</code></td><td>数据</td><td>保留</td><td>打包真实数据</td></tr><tr><td><code>{x // P x}</code>（Subtype）</td><td><code>Type</code></td><td>命题的证明</td><td>擦除</td><td>给已有类型加约束，等价于原类型</td></tr><tr><td><code>∃ x, P x</code></td><td><code>Prop</code></td><td>命题的证明</td><td>擦除</td><td>逻辑上的「存在」</td></tr></tbody></table>
@@ -102,10 +114,10 @@
   | ⟨k, _⟩ =&gt; k</code></pre>
 <ul>
 <li><code>Even n</code> 的定义是 <code>∃ k, n = 2 * k</code>，<code>⟨k, _⟩</code> 拆出来的 <code>k</code> 就是<strong>见证</strong>（witness）。</li>
-<li>第二个分量 <code>_</code> 是「<img class="eqi" src="assets/eqi-64.svg" alt="公式">」的证明，这里用不上，写成下划线。</li>
+<li>第二个分量 <code>_</code> 是「<img class="eqi" src="assets/eqi-117.svg" alt="公式">」的证明，这里用不上，写成下划线。</li>
 <li>这个函数把见证当作返回值——<span class="hi">说明 <code>Prop</code> 里的东西也能被拆出来用，只是不能当数据返回</span>。</li>
 </ul>
-<aside class="note"><b>「见证」这个词从哪来</b><p>要证明「存在 <img class="eqi" src="assets/eqi-65.svg" alt="公式">，使 <img class="eqi" src="assets/eqi-66.svg" alt="公式">」，你不能只说「有」，必须<span class="hi">拿出一个具体的 <img class="eqi" src="assets/eqi-67.svg" alt="公式"></span>。这个拿出来的东西就是见证。本项目里每一次 <code>obtain ⟨k, hk⟩</code> 都在做这件事。</p></aside>
+<aside class="note"><b>「见证」这个词从哪来</b><p>要证明「存在 <img class="eqi" src="assets/eqi-118.svg" alt="公式">，使 <img class="eqi" src="assets/eqi-119.svg" alt="公式">」，你不能只说「有」，必须<span class="hi">拿出一个具体的 <img class="eqi" src="assets/eqi-120.svg" alt="公式"></span>。这个拿出来的东西就是见证。本项目里每一次 <code>obtain ⟨k, hk⟩</code> 都在做这件事。</p></aside>
 <h2>Prop：命题住的宇宙</h2>
 <p>每个类型都有一个「住在哪一层」的归属：</p>
 <pre data-lang="lean"><code>#check <span class="t">Nat</span>    <span class="c">-- Nat : Type</span>
@@ -138,7 +150,7 @@
 <li>三个词各管一件事：<code>∀</code>/<code>∃</code> 管逻辑，Π/Σ 管构造，<code>Sort</code> 管层级。</li>
 </ul>
 <h2>项目里用到的类型一览</h2>
-<table><thead><tr><th>数学写法</th><th>Lean 类型</th><th>值长什么样</th></tr></thead><tbody><tr><td>自然数</td><td><code>Nat</code></td><td><code>0</code>、<code>1</code>、<code>n + 1</code></td></tr><tr><td><img class="eqi" src="assets/eqi-68.svg" alt="公式"> 且 <img class="eqi" src="assets/eqi-69.svg" alt="公式"></td><td><code>A ∧ B</code></td><td>序对 <code>⟨ha, hb⟩</code></td></tr><tr><td><img class="eqi" src="assets/eqi-70.svg" alt="公式"> 或 <img class="eqi" src="assets/eqi-71.svg" alt="公式"></td><td><code>A ∨ B</code></td><td><code>Or.inl ha</code> 或 <code>Or.inr hb</code></td></tr><tr><td>若 <img class="eqi" src="assets/eqi-72.svg" alt="公式"> 则 <img class="eqi" src="assets/eqi-73.svg" alt="公式"></td><td><code>A → B</code></td><td>函数 <code>fun ha =&gt; ...</code></td></tr><tr><td>对所有 <img class="eqi" src="assets/eqi-74.svg" alt="公式"></td><td><code>∀ x, P x</code></td><td>函数 <code>fun x =&gt; ...</code></td></tr><tr><td>存在 <img class="eqi" src="assets/eqi-75.svg" alt="公式">（命题）</td><td><code>∃ x, P x</code></td><td>序对 <code>⟨x, hx⟩</code>，<code>x</code> 是见证</td></tr><tr><td>依赖对（数据）</td><td><code>Σ x, P x</code></td><td>序对 <code>⟨x, hx⟩</code>，可取 <code>.1</code> 计算</td></tr><tr><td><img class="eqi" src="assets/eqi-76.svg" alt="公式"> 不成立</td><td><code>¬ A</code>，即 <code>A → False</code></td><td>函数 <code>fun ha =&gt; ...</code></td></tr><tr><td>两者等价</td><td><code>A ↔ B</code></td><td>一对函数 <code>⟨前, 后⟩</code></td></tr><tr><td>相等</td><td><code>a = b</code></td><td><code>rfl</code> 或一条等式证明</td></tr><tr><td>矛盾</td><td><code>False</code></td><td><span class="hi">没有任何值</span></td></tr></tbody></table>
+<table><thead><tr><th>数学写法</th><th>Lean 类型</th><th>值长什么样</th></tr></thead><tbody><tr><td>自然数</td><td><code>Nat</code></td><td><code>0</code>、<code>1</code>、<code>n + 1</code></td></tr><tr><td><img class="eqi" src="assets/eqi-121.svg" alt="公式"> 且 <img class="eqi" src="assets/eqi-122.svg" alt="公式"></td><td><code>A ∧ B</code></td><td>序对 <code>⟨ha, hb⟩</code></td></tr><tr><td><img class="eqi" src="assets/eqi-123.svg" alt="公式"> 或 <img class="eqi" src="assets/eqi-124.svg" alt="公式"></td><td><code>A ∨ B</code></td><td><code>Or.inl ha</code> 或 <code>Or.inr hb</code></td></tr><tr><td>若 <img class="eqi" src="assets/eqi-125.svg" alt="公式"> 则 <img class="eqi" src="assets/eqi-126.svg" alt="公式"></td><td><code>A → B</code></td><td>函数 <code>fun ha =&gt; ...</code></td></tr><tr><td>对所有 <img class="eqi" src="assets/eqi-127.svg" alt="公式"></td><td><code>∀ x, P x</code></td><td>函数 <code>fun x =&gt; ...</code></td></tr><tr><td>存在 <img class="eqi" src="assets/eqi-128.svg" alt="公式">（命题）</td><td><code>∃ x, P x</code></td><td>序对 <code>⟨x, hx⟩</code>，<code>x</code> 是见证</td></tr><tr><td>依赖对（数据）</td><td><code>Σ x, P x</code></td><td>序对 <code>⟨x, hx⟩</code>，可取 <code>.1</code> 计算</td></tr><tr><td><img class="eqi" src="assets/eqi-129.svg" alt="公式"> 不成立</td><td><code>¬ A</code>，即 <code>A → False</code></td><td>函数 <code>fun ha =&gt; ...</code></td></tr><tr><td>两者等价</td><td><code>A ↔ B</code></td><td>一对函数 <code>⟨前, 后⟩</code></td></tr><tr><td>相等</td><td><code>a = b</code></td><td><code>rfl</code> 或一条等式证明</td></tr><tr><td>矛盾</td><td><code>False</code></td><td><span class="hi">没有任何值</span></td></tr></tbody></table>
 <ul>
 <li>最右一列是这章的重点：每个类型都对应一种「值长什么样」，而<span class="hi">值就是证明</span>。</li>
 <li><code>False</code> 那一行是唯一空着的：它没有构造子，所以谁也不可能凭空造出一个。</li>

@@ -79,6 +79,34 @@ $ A -> "False" $
 #pagebreak()
 $ A $
 #pagebreak()
+$ P $
+#pagebreak()
+$ h : P $
+#pagebreak()
+$ x $
+#pagebreak()
+$ forall x, P(x) $
+#pagebreak()
+$ x $
+#pagebreak()
+$ exists x, P(x) $
+#pagebreak()
+$ P $
+#pagebreak()
+$ Q $
+#pagebreak()
+$ P -> Q $
+#pagebreak()
+$ x = a $
+#pagebreak()
+$ f(a) $
+#pagebreak()
+$ a $
+#pagebreak()
+$ P or Q $
+#pagebreak()
+$ t = t $
+#pagebreak()
 $ A $
 #pagebreak()
 $ A $
@@ -117,6 +145,68 @@ $ n $
 #pagebreak()
 $ n = 2 $
 #pagebreak()
+$ h : P $
+#pagebreak()
+$ P $
+#pagebreak()
+$ n $
+#pagebreak()
+$ P -> Q $
+#pagebreak()
+$ P $
+#pagebreak()
+$ Q $
+#pagebreak()
+$ a b = 0 $
+#pagebreak()
+$ a = 0 $
+#pagebreak()
+$ b = 0 $
+#pagebreak()
+$ forall x, P x $
+#pagebreak()
+$ x $
+#pagebreak()
+$ P(x) $
+#pagebreak()
+$ n $
+#pagebreak()
+$ n $
+#pagebreak()
+$ exists x, P x $
+#pagebreak()
+$ x $
+#pagebreak()
+$ P(x) $
+#pagebreak()
+$ k $
+#pagebreak()
+$ n = 2k $
+#pagebreak()
+$ P and Q $
+#pagebreak()
+$ P $
+#pagebreak()
+$ Q $
+#pagebreak()
+$ P or Q $
+#pagebreak()
+$ P $
+#pagebreak()
+$ Q $
+#pagebreak()
+$ n $
+#pagebreak()
+$ n $
+#pagebreak()
+$ not P $
+#pagebreak()
+$ P $
+#pagebreak()
+$ 1 = 0 $
+#pagebreak()
+$ P $
+#pagebreak()
 $ forall $
 #pagebreak()
 $ arrow $
@@ -126,6 +216,22 @@ $ exists $
 $ forall $
 #pagebreak()
 $ exists $
+#pagebreak()
+$ forall a : alpha, beta a $
+#pagebreak()
+$ a $
+#pagebreak()
+$ beta(a) $
+#pagebreak()
+$ a $
+#pagebreak()
+$ Sigma a : alpha, beta a $
+#pagebreak()
+$ a $
+#pagebreak()
+$ beta(a) $
+#pagebreak()
+$ a $
 #pagebreak()
 $ n = 2k $
 #pagebreak()
