@@ -350,7 +350,7 @@ PAGE = """<!DOCTYPE html>
 <nav class="side">
   <a class="brand" href="index.html">√2 是无理数</a>
   <div class="sub">Lean 4 证明 · 循序渐进的教程</div>
-  <ol>{nav}</ol>
+  {nav}
   <div class="foot">
     <a href="https://github.com/akkaze/sqrt2-irrational">源代码</a><br>
     <a href="https://github.com/akkaze/sqrt2-irrational#readme">如何运行</a>
@@ -419,10 +419,13 @@ def main():
     total = len(pages)
     for idx, (slug, title, body) in enumerate(pages):
         body = fix_eq(body)
-        nav = "".join(
-            f'<li><a class="{"on" if s == slug else ""}" href="{s}.html">{t}</a></li>'
-            for s, t, _ in pages
-        )
+        def _link(item):
+            _s, _t, _ = item
+            return f'<li><a class="{"on" if _s == slug else ""}" href="{_s}.html">{_t}</a></li>'
+        nav = ('<div class="grp">上篇 · 基础</div><ol>'
+               + "".join(_link(p) for p in pages[:7]) + '</ol>'
+               + '<div class="grp">下篇 · 应用</div><ol>'
+               + "".join(_link(p) for p in pages[7:]) + '</ol>')
         prev = (f'<a href="{pages[idx - 1][0]}.html">← {pages[idx - 1][1]}</a>'
                 if idx > 0 else '<span class="ph">←</span>')
         nxt = (f'<a href="{pages[idx + 1][0]}.html">{pages[idx + 1][1]} →</a>'
