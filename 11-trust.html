@@ -5,7 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>证明为什么可信：三条标准与三条公理 · √2 是无理数</title>
 <meta name="description" content="用 Lean 4 逐步证明 √2 不是有理数的中文教程。">
-<link rel="stylesheet" href="assets/site.css?v=20261225b">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<link rel="stylesheet" href="assets/site.css?v=20261225c">
 </head>
 <body>
 <div id="bar"></div>
@@ -34,9 +35,9 @@
 <li>③ 是<strong>对照检查</strong>：把 <code>#check</code> 打印的类型与纸面命题逐字比。</li>
 <li>④ 是<strong>机械检查</strong>：<code>lake build</code> 让内核把每条证明重算一遍。</li>
 <li>4 条边上的标签就是每步具体动作：<code>grep</code>、<code>#print axioms</code>、对照纸面、逐项编译。</li>
-<li><strong>定义清楚</strong>：<code>Even</code> 就是「存在 <img class="eqi" src="assets/eqi-223.svg" alt="公式"> 使 <img class="eqi" src="assets/eqi-224.svg" alt="公式">」，不是别的东西。</li>
+<li><strong>定义清楚</strong>：<code>Even</code> 就是「存在 <img class="eqi" src="assets/eqi-220.svg" alt="公式"> 使 <img class="eqi" src="assets/eqi-221.svg" alt="公式">」，不是别的东西。</li>
 <li><strong>引理逐个通过</strong>：没有一段代码被跳过，每条 <code>have</code> 都真的被内核检查过。</li>
-<li><strong>陈述对上命题</strong>：主定理的类型就是「对任意 <img class="eqi" src="assets/eqi-225.svg" alt="公式">，<img class="eqi" src="assets/eqi-226.svg" alt="公式"> 时 <img class="eqi" src="assets/eqi-227.svg" alt="公式">」，不是它的弱化版。</li>
+<li><strong>陈述对上命题</strong>：主定理的类型就是「对任意 <img class="eqi" src="assets/eqi-222.svg" alt="公式">，<img class="eqi" src="assets/eqi-223.svg" alt="公式"> 时 <img class="eqi" src="assets/eqi-224.svg" alt="公式">」，不是它的弱化版。</li>
 <li><strong>公理清单干净</strong>：最后只剩三条标准公理，没有 <code>sorry</code>，没有自己 <code>axiom</code> 出来的东西。</li>
 <p>四环里任何一环断了，整条链就不可信：<span class="hi">一条 <code>sorry</code> 就能让主定理变成一句空话</span>。</p>
 </ul>
@@ -45,11 +46,11 @@
 <ul>
 <li><code>sorry</code> 是最危险的一种：<span class="hi">它让任何命题都能「证明」</span>，编译器只会给一条警告，不会阻止你。</li>
 <li>自定义 <code>axiom</code> 同样危险，而且更隐蔽——它看起来像一条定理，实际是凭空假设。</li>
-<li>第三条最容易被忽略：如果 <code>Even</code> 被定义成「<img class="eqi" src="assets/eqi-228.svg" alt="公式"> 是偶数或 <img class="eqi" src="assets/eqi-229.svg" alt="公式">」，那后面所有证明都白做了。</li>
+<li>第三条最容易被忽略：如果 <code>Even</code> 被定义成「<img class="eqi" src="assets/eqi-225.svg" alt="公式"> 是偶数或 <img class="eqi" src="assets/eqi-226.svg" alt="公式">」，那后面所有证明都白做了。</li>
 </ul>
 <h2>三条标准公理</h2>
 <p>Lean 的内核自带三条公理。它们不是这个项目引入的，而是整个生态公认的底座：</p>
-<table><thead><tr><th>公理</th><th>说的是什么</th><th>为什么需要它</th></tr></thead><tbody><tr><td><code>propext</code></td><td>两个等价命题可以互相替换</td><td>让「<img class="eqi" src="assets/eqi-230.svg" alt="公式">」能当作「<img class="eqi" src="assets/eqi-231.svg" alt="公式"> 就是 <img class="eqi" src="assets/eqi-232.svg" alt="公式">」使用</td></tr><tr><td><code>Classical.choice</code></td><td>从「存在」可以取出一个具体的值</td><td>排中律与经典推理的基础</td></tr><tr><td><code>Quot.sound</code></td><td>商类型里等价的元素相等</td><td>定义整数、有理数这类商结构时需要</td></tr></tbody></table>
+<table><thead><tr><th>公理</th><th>说的是什么</th><th>为什么需要它</th></tr></thead><tbody><tr><td><code>propext</code></td><td>两个等价命题可以互相替换</td><td>让「<img class="eqi" src="assets/eqi-227.svg" alt="公式">」能当作「<img class="eqi" src="assets/eqi-228.svg" alt="公式"> 就是 <img class="eqi" src="assets/eqi-229.svg" alt="公式">」使用</td></tr><tr><td><code>Classical.choice</code></td><td>从「存在」可以取出一个具体的值</td><td>排中律与经典推理的基础</td></tr><tr><td><code>Quot.sound</code></td><td>商类型里等价的元素相等</td><td>定义整数、有理数这类商结构时需要</td></tr></tbody></table>
 <ul>
 <li>这三条在 Lean 社区里被视为<span class="hi">标准配置</span>：几乎所有项目都依赖它们，不用特意声明。</li>
 <li>它们不破坏一致性：Lean 的元理论保证了加入这三条之后仍然不会推出矛盾。</li>
@@ -77,8 +78,8 @@
 <h2>什么叫「定义清楚」</h2>
 <p>定义清楚不是一句口号，它有三个可操作的要求：</p>
 <ol>
-<li><strong>与纸面定义逐字对应</strong>。<code>Even n := ∃ k, n = 2 * k</code> 就是「<img class="eqi" src="assets/eqi-233.svg" alt="公式"> 是偶数」的标准定义，不多不少。</li>
-<li><strong>陈述里没有隐藏前提</strong>。主定理写的是 <code>(hq : q ≠ 0)</code>，这就是分母非零的唯一要求；没有额外的「<img class="eqi" src="assets/eqi-234.svg" alt="公式"> 互质」之类被偷偷塞进去。</li>
+<li><strong>与纸面定义逐字对应</strong>。<code>Even n := ∃ k, n = 2 * k</code> 就是「<img class="eqi" src="assets/eqi-230.svg" alt="公式"> 是偶数」的标准定义，不多不少。</li>
+<li><strong>陈述里没有隐藏前提</strong>。主定理写的是 <code>(hq : q ≠ 0)</code>，这就是分母非零的唯一要求；没有额外的「<img class="eqi" src="assets/eqi-231.svg" alt="公式"> 互质」之类被偷偷塞进去。</li>
 <li><strong>每个名字都能追溯</strong>。<code>Even</code>、<code>Odd</code>、<code>no_square_is_twice_square</code> 全都能在文件里找到定义或证明，没有来历不明的黑盒。</li>
 </ol>
 <ul>
@@ -86,7 +87,7 @@
 <li>形式化最大的价值就在这里：它逼你把「显然」「同理」「不妨设」全部摊开写清楚。</li>
 </ul>
 <aside class="note"><b>一句话总结</b><p>可信 = 定义没走样 + 没有跳过任何一步 + 只依赖三条标准公理。前两条靠读代码，第三条靠 <code>#print axioms</code> 一行命令。</p></aside>
-<p>到这里应用篇就结束了。下一章回头看整条链路，最后一章动手把它改坏一次——那才是真正理解这些标准的方式。</p>
+<p>工程与可信这一部分到这里结束。第 12 章给出应用篇的路线图，之后才正式动手证明 √2；最后两章再回头看整条链路，并亲手把工程改坏一次。</p>
 </article>
 <nav class="pager"><a href="10-engineering.html">← 工程结构：lake、文件与命名</a><a href="12-roadmap.html">路线图：先看整条链 →</a></nav>
 </main>

@@ -5,7 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>类型即命题：先弄懂这门语言的底层约定 · √2 是无理数</title>
 <meta name="description" content="用 Lean 4 逐步证明 √2 不是有理数的中文教程。">
-<link rel="stylesheet" href="assets/site.css?v=20261225b">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<link rel="stylesheet" href="assets/site.css?v=20261225c">
 </head>
 <body>
 <div id="bar"></div>
@@ -40,7 +41,7 @@
 <ul>
 <li>上面三块是同一件事的三次陈述：数学上它是一个命题，类型论上它是一个类型，工程上它是「某个项具备这个类型」。</li>
 <li><span class="hi">这三者不是类比，而是字面相同</span>：在 Lean 里，<code>sqrt(2) 不是有理数</code> 就是一个类型，证明它就是造一个该类型的项。</li>
-<li>注意第三行没有写具体代码——那个项会很长，长到没人愿意手写。所以我们才需要下一章的「策略」。</li>
+<li>注意第三行没有写具体代码——那个项会很长，长到没人愿意手写。所以我们才需要后面讲的「策略」。</li>
 </ul>
 <figure><img src="assets/01-curry-howard.svg" alt="Curry–Howard 对应：命题、类型、证明、项是同一件事的四种说法" loading="lazy"><figcaption>Curry–Howard 对应：命题、类型、证明、项是同一件事的四种说法</figcaption></figure>
 <ul>
@@ -88,7 +89,7 @@
 <p>你可能会想：既然结论一样，为什么不直接写自然语言证明？</p>
 <p>因为自然语言证明有一个隐藏假设：<span class="hi">读者会替你补上「显然」的那一步</span>。而机器不会。一旦把证明写成项，每一步都变成显式的构造，漏洞无处可藏——这正是「形式化」的全部意义。</p>
 <aside class="note"><b>一个直觉检验</b><p><code>A → A</code> 的证明是 <code>fun a =&gt; a</code>。那么 <code>A → B → A</code> 的证明是什么？答案是 <code>fun a _ =&gt; a</code>：拿到 <img class="eqi" src="assets/eqi-65.svg" alt="公式"> 的证明，忽略 <img class="eqi" src="assets/eqi-66.svg" alt="公式"> 的证明，把 <img class="eqi" src="assets/eqi-67.svg" alt="公式"> 交出去。你可以先在纸上想一想，后面我们会不断重复这种「构造项」的动作。</p></aside>
-<p>下一章看这套约定怎么落到实际操作上：证明不是一口气写出来的，而是一步一步把目标拆小的。</p>
+<p>接下来几章看这套约定怎么落到实际操作上：证明不是一口气写出来的，而是一步一步把目标拆小的。</p>
 </article>
 <nav class="pager"><a href="index.html">← √2 是无理数</a><a href="02-types.html">Pi 与 Sigma：依赖类型的两大构造 →</a></nav>
 </main>

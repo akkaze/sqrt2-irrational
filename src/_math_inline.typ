@@ -347,8 +347,6 @@ $ A $
 #pagebreak()
 $ A and B $
 #pagebreak()
-$ n = 2k $
-#pagebreak()
 $ n+1 $
 #pagebreak()
 $ n $
@@ -431,11 +429,7 @@ $ b < 2b $
 #pagebreak()
 $ 4a^2 = 2q^2 $
 #pagebreak()
-$ n = 2k $
-#pagebreak()
 $ p $
-#pagebreak()
-$ n = 2k $
 #pagebreak()
 $ k $
 #pagebreak()

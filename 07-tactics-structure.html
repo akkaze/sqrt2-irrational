@@ -5,7 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>构造与判定：另外六个 · √2 是无理数</title>
 <meta name="description" content="用 Lean 4 逐步证明 √2 不是有理数的中文教程。">
-<link rel="stylesheet" href="assets/site.css?v=20261225b">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<link rel="stylesheet" href="assets/site.css?v=20261225c">
 </head>
 <body>
 <div id="bar"></div>
@@ -37,12 +38,12 @@
   <span class="k">rw</span> [hk]
   <span class="k">simp</span> [<span class="t">Nat</span>.mul_comm, <span class="t">Nat</span>.mul_left_comm]</code></pre>
 <ul>
-<li><code>refine ⟨2 * k * k, ?_⟩</code> <span class="hi">先把见证交出去</span>：<img class="eqi" src="assets/eqi-192.svg" alt="公式"> 里的那个 <img class="eqi" src="assets/eqi-193.svg" alt="公式"> 是我自己猜出来的。</li>
+<li><code>refine ⟨2 * k * k, ?_⟩</code> <span class="hi">先把见证交出去</span>：<img class="eqi" src="assets/eqi-191.svg" alt="公式"> 里的那个 <img class="eqi" src="assets/eqi-192.svg" alt="公式"> 是我自己猜出来的。</li>
 <li><code>?_</code> 留下的目标就是这条等式本身，后面两行负责算它。</li>
-<li>这里体现了形式化的一个特点：<strong>结论好说，见证难找</strong>。机器不会替你猜 <img class="eqi" src="assets/eqi-194.svg" alt="公式">。</li>
+<li>这里体现了形式化的一个特点：<strong>结论好说，见证难找</strong>。机器不会替你猜 <img class="eqi" src="assets/eqi-193.svg" alt="公式">。</li>
 </ul>
 <aside class="note warn"><b>常见坑</b><p><code>?_</code> 留了洞却忘了填，最后报 <code>unsolved goals</code>；或者洞的顺序和预期不同——多个 <code>?_</code> 是<span class="hi">从左到右</span>编号的。</p></aside>
-<p><strong>纸面说法</strong>：「取 <img class="eqi" src="assets/eqi-195.svg" alt="公式">，余下验证等式」。</p>
+<p><strong>纸面说法</strong>：「取 <img class="eqi" src="assets/eqi-194.svg" alt="公式">，余下验证等式」。</p>
 <h2>have：立一个中间结论</h2>
 <p><strong>一句话</strong>：在证明内部先证一个小结论，起个名字，后面反复用。</p>
 <p><strong>用法</strong>：<code>have h : P := by …</code>。</p>
@@ -79,11 +80,11 @@
 <ul>
 <li>第一行只是代入，恒等成立；</li>
 <li>第二行给的是分配律引理本身；</li>
-<li>第三行把 <img class="eqi" src="assets/eqi-196.svg" alt="公式"> 整形成 <img class="eqi" src="assets/eqi-197.svg" alt="公式">。</li>
-<p>读起来像纸上的「于是 <img class="eqi" src="assets/eqi-198.svg" alt="公式">」，<span class="hi">每一步变形都能被单独检查</span>。</p>
+<li>第三行把 <img class="eqi" src="assets/eqi-195.svg" alt="公式"> 整形成 <img class="eqi" src="assets/eqi-196.svg" alt="公式">。</li>
+<p>读起来像纸上的「于是 <img class="eqi" src="assets/eqi-197.svg" alt="公式">」，<span class="hi">每一步变形都能被单独检查</span>。</p>
 </ul>
 <aside class="note warn"><b>常见坑</b><p>相邻两行的左端必须逐字接上（<code>_</code> 靠类型自动匹配，不匹配就报错）；理由写反方向也常见。</p></aside>
-<p><strong>纸面说法</strong>：「于是 <img class="eqi" src="assets/eqi-199.svg" alt="公式">」。</p>
+<p><strong>纸面说法</strong>：「于是 <img class="eqi" src="assets/eqi-198.svg" alt="公式">」。</p>
 <p>一条等式链摊开就是这张图：</p>
 <figure><img src="assets/fig-21.svg" alt="每一行只做一件事，行与行的关系由等号串联" loading="lazy"><figcaption>每一行只做一件事，行与行的关系由等号串联</figcaption></figure>
 <ul>
@@ -97,14 +98,14 @@
 <p><strong>一句话</strong>：对不含变量的具体命题，直接算出真假。</p>
 <p><strong>用法</strong>：<code>(by decide : 2 ≠ 0)</code>、<code>(by decide : (0 : Nat) &lt; 2)</code>。</p>
 <p><strong>机制</strong>：找该命题的可判定性实例，穷举归约求值。<span class="hi">含自由变量的命题无法 <code>decide</code></span>，因为算不出来。</p>
-<p><strong>本项目的实例</strong>：约去因子时要用「<img class="eqi" src="assets/eqi-200.svg" alt="公式">」这个前提：</p>
+<p><strong>本项目的实例</strong>：约去因子时要用「<img class="eqi" src="assets/eqi-199.svg" alt="公式">」这个前提：</p>
 <pre data-lang="lean"><code><span class="k">have</span> h2 : a * (<span class="n">2</span> * a) = q * q := <span class="t">Nat</span>.mul_left_cancel (<span class="k">by</span> <span class="k">decide</span>) h1</code></pre>
 <ul>
-<li><code>Nat.mul_left_cancel</code> 要求先证明因子不为零，<code>(by decide)</code> 就是在说「这个 <img class="eqi" src="assets/eqi-201.svg" alt="公式"> 是算出来的，别问了」。</li>
+<li><code>Nat.mul_left_cancel</code> 要求先证明因子不为零，<code>(by decide)</code> 就是在说「这个 <img class="eqi" src="assets/eqi-200.svg" alt="公式"> 是算出来的，别问了」。</li>
 <li>这种「显然」的小事实在证明里出现得非常多，<code>decide</code> 让它们不占篇幅。</li>
 </ul>
 <aside class="note warn"><b>常见坑</b><p>对含变量的式子 <code>decide</code> 会直接报错；对大数字面量可能算很久。它只适合小而具体的判断。</p></aside>
-<p><strong>纸面说法</strong>：「显然 <img class="eqi" src="assets/eqi-202.svg" alt="公式">」。</p>
+<p><strong>纸面说法</strong>：「显然 <img class="eqi" src="assets/eqi-201.svg" alt="公式">」。</p>
 <h2>absurd：拿矛盾收尾</h2>
 <p><strong>一句话</strong>：手上有一对相反的结论，直接得出任意目标。</p>
 <p><strong>用法</strong>：<code>absurd h₁ h₂</code>，其中 <code>h₁ : a</code>、<code>h₂ : ¬ a</code>。</p>
@@ -128,14 +129,14 @@
 <figure><img src="assets/fig-11.svg" alt="omega 的五步流水线：从上下文与目标出发，一步步走到可检查的证明项" loading="lazy"><figcaption>omega 的五步流水线：从上下文与目标出发，一步步走到可检查的证明项</figcaption></figure>
 <ol>
 <li><strong>上下文 + 目标</strong>：所有已知事实与待证命题，是这条流水线的入口；</li>
-<li><strong>收集线性约束</strong>：把 <img class="eqi" src="assets/eqi-203.svg" alt="公式">、<img class="eqi" src="assets/eqi-204.svg" alt="公式"> 这类关系全部抽出来；</li>
-<li><strong>非线性子项原子化</strong>：<img class="eqi" src="assets/eqi-205.svg" alt="公式"> 不参与判定，先当不透明原子处理；</li>
+<li><strong>收集线性约束</strong>：把 <img class="eqi" src="assets/eqi-202.svg" alt="公式">、<img class="eqi" src="assets/eqi-203.svg" alt="公式"> 这类关系全部抽出来；</li>
+<li><strong>非线性子项原子化</strong>：<img class="eqi" src="assets/eqi-204.svg" alt="公式"> 不参与判定，先当不透明原子处理；</li>
 <li><strong>整数线性判定</strong>：分支消解，找出矛盾或给出赋值；</li>
 <li><strong>反射构造证明项</strong>：把判定结果转成内核能复核的项，交回去检查。</li>
 </ol>
 <ul>
 <li>第 5 步很关键：<code>omega</code> 不是「相信我」，而是<span class="hi">产出一个内核能验证的证明</span>。</li>
-<li>它能处理 <img class="eqi" src="assets/eqi-206.svg" alt="公式">、<img class="eqi" src="assets/eqi-207.svg" alt="公式">、<img class="eqi" src="assets/eqi-208.svg" alt="公式"> 这类常数运算；不能处理变量乘变量。</li>
+<li>它能处理 <img class="eqi" src="assets/eqi-205.svg" alt="公式">、<img class="eqi" src="assets/eqi-206.svg" alt="公式">、<img class="eqi" src="assets/eqi-207.svg" alt="公式"> 这类常数运算；不能处理变量乘变量。</li>
 <li>所以本项目的分工很明确：<strong>等式变形归 <code>rw</code>，一句话线性矛盾归 <code>omega</code></strong>。</li>
 <p><strong>本项目的两处出场</strong>：</p>
 </ul>
@@ -144,15 +145,15 @@
   <span class="k">obtain</span> ⟨b, hb⟩ := ho
   <span class="k">omega</span></code></pre>
 <ul>
-<li>拆完得到 <img class="eqi" src="assets/eqi-209.svg" alt="公式"> 与 <img class="eqi" src="assets/eqi-210.svg" alt="公式">，两式相减就是 <img class="eqi" src="assets/eqi-211.svg" alt="公式">——左边偶数、右边奇数，<code>omega</code> 一眼判死。</li>
+<li>拆完得到 <img class="eqi" src="assets/eqi-208.svg" alt="公式"> 与 <img class="eqi" src="assets/eqi-209.svg" alt="公式">，两式相减就是 <img class="eqi" src="assets/eqi-210.svg" alt="公式">——左边偶数、右边奇数，<code>omega</code> 一眼判死。</li>
 </ul>
 <pre data-lang="lean"><code><span class="k">have</span> hlt : b &lt; q := <span class="k">by</span>
   <span class="k">rw</span> [hb]
   <span class="k">omega</span></code></pre>
 <ul>
-<li>已知 <img class="eqi" src="assets/eqi-212.svg" alt="公式"> 且 <img class="eqi" src="assets/eqi-213.svg" alt="公式">，要证 <img class="eqi" src="assets/eqi-214.svg" alt="公式">。这是纯线性不等式，同样一句话。</li>
+<li>已知 <img class="eqi" src="assets/eqi-211.svg" alt="公式"> 且 <img class="eqi" src="assets/eqi-212.svg" alt="公式">，要证 <img class="eqi" src="assets/eqi-213.svg" alt="公式">。这是纯线性不等式，同样一句话。</li>
 </ul>
-<aside class="note warn"><b>常见坑</b><p>用它证含平方的等式（比如 <img class="eqi" src="assets/eqi-215.svg" alt="公式">）会失败——那是非线性的，得先用 <code>rw</code> 把两边整理成「2 乘某物」的形状再约去。</p></aside>
+<aside class="note warn"><b>常见坑</b><p>用它证含平方的等式（比如 <img class="eqi" src="assets/eqi-214.svg" alt="公式">）会失败——那是非线性的，得先用 <code>rw</code> 把两边整理成「2 乘某物」的形状再约去。</p></aside>
 <p><strong>纸面说法</strong>：「显然矛盾」「由奇偶性知不可能」「简单计算可得」。</p>
 <h2>十二个招式合起来是什么</h2>
 <ul>
@@ -160,7 +161,7 @@
 <li>六个组织招式负责<span class="hi">可读</span>：命名、分段、留白、判定；</li>
 <li>真正「算」的只有 <code>rfl</code>、<code>decide</code>、<code>omega</code> 三个，其余都在搬运信息。</li>
 <p>这也解释了为什么形式化证明读起来慢：它不省略任何一步，连「两边显然相等」都要写出来。</p>
-<p>策略这一层通了。下一章换个角度：看构造子怎么把「设 <img class="eqi" src="assets/eqi-216.svg" alt="公式">」变成一条命令，以及三张随时可以回来查的记号表。</p>
+<p>十五个招式到这里讲完。下一章看 Mathlib 生态里更省字的写法——它们不是新能力，只是同一批动作的缩写。</p>
 </ul>
 </article>
 <nav class="pager"><a href="06-tactics-basic.html">← 拆与收：七个基本招式</a><a href="08-mathlib.html">Mathlib 生态写法：rcases 与 rintro →</a></nav>

@@ -5,7 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>形式化证明与策略：把大目标拆成小目标 · √2 是无理数</title>
 <meta name="description" content="用 Lean 4 逐步证明 √2 不是有理数的中文教程。">
-<link rel="stylesheet" href="assets/site.css?v=20261225b">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<link rel="stylesheet" href="assets/site.css?v=20261225c">
 </head>
 <body>
 <div id="bar"></div>
@@ -82,8 +83,8 @@
 <h2>一条命令一个子目标</h2>
 <p>策略的粒度就是你思考的粒度。目标太大时，先 <code>intro</code> 把前提摆出来；目标太抽象时，先 <code>apply</code> 一个已知引理；剩下纯粹算术的部分，交给 <code>omega</code>。</p>
 <aside class="note warn"><b>一个常见卡点</b><p>如果 <code>exact</code> 报错说「类型不匹配」，八成不是你想错，而是某处定义还没展开，或者参数顺序反了。读错误信息里冒号左右两边的类型，比反复猜有效得多。</p></aside>
-<p>策略这一层通了。下一章换个角度：看构造子怎么把「设 <img class="eqi" src="assets/eqi-174.svg" alt="公式">」变成一条命令，以及三张随时可以回来查的记号表。</p>
-<p>接下来两章，把这十五个招式逐个拆开：<span class="hi">第三章看最常用的七个，第四章看负责组织结构的八个</span>。每个都按同一个套路写——它干什么、怎么用、在本项目哪里出场、写错了会怎样。</p>
+<p>策略这一层通了，还剩最后一件事：把十五个招式逐个拆开。</p>
+<p>接下来两章，把这十五个招式逐个拆开：<span class="hi">第 6 章看最常用的七个，第 7 章看负责组织结构的八个</span>。每个都按同一个套路写——它干什么、怎么用、在本项目哪里出场、写错了会怎样。</p>
 </article>
 <nav class="pager"><a href="04-notation.html">← 联结词、构造子与记号</a><a href="06-tactics-basic.html">拆与收：七个基本招式 →</a></nav>
 </main>
