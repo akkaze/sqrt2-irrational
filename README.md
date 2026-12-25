@@ -34,16 +34,13 @@ lake build        # 编译证明
 ./build.sh        # 编译证明 + 生成站点
 ```
 
-`build.sh` 会依次完成：Lean 工程编译、Typst 渲染公式与插图、D2 渲染流程图、Markdown 转 HTML。
-
 ## 站点是怎么来的
 
-- 正文写在 `content/*.md`，用一套轻量语法；
-- 行内公式 `$...$` 与行间公式 `$$...$$` 由 Typst 渲染成 SVG，使用 Typst 数学语法；
-- 插图 `src/figures.typ` 用 fletcher 排版，`diagrams/*.d2` 用 D2 绘制；
-- 生成脚本 `tools/build_site.py` 负责解析、替换与套模板。
+- 正文在 `content/*.md`，每章一篇；
+- 公式与插图都是**矢量资源**，放在 `assets/`，随页面一起加载，不依赖任何字体；
+- 成品 HTML 直接放在仓库根目录，由 GitHub Pages 提供。
 
-产物直接放在仓库根目录，由 GitHub Pages 提供。
+排版源文件不在本仓库，只在本地维护；仓库里保存的是成品。
 
 ## 许可
 
