@@ -202,3 +202,36 @@
   card([`zero` #linebreak() #text(size: 9pt, fill: c-gray)[$0$]], fill: white, stroke: c-gray, width: 100%),
   card([等式证明 #linebreak() #text(size: 9pt, fill: c-gray)[$3 = 2 dot 1 + 1$]], fill: white, stroke: c-gray, width: 100%),
 ))
+
+#pagebreak()
+
+// ---------------------------------------------------------------- 13 信任链
+#align(center, grid(
+  columns: (330pt,),
+  row-gutter: 7pt,
+  card([#text(fill: c-blue, weight: "bold")[① 定义清楚] #linebreak()
+        定义与纸面一致，命题陈述里没有偷加假设], fill: blue, stroke: c-blue),
+  card([#text(fill: c-blue, weight: "bold")[② 引理逐个编译] #linebreak()
+        每个 `have`、每条引理都单独通过内核检查], fill: blue, stroke: c-blue),
+  card([#text(fill: c-green, weight: "bold")[③ 主定理对上命题] #linebreak()
+        陈述就是「对任意 `p q`，`q ≠ 0` 时 `p² ≠ 2q²`」], fill: green, stroke: c-green),
+  card([#text(fill: c-green, weight: "bold")[④ 公理清单干净] #linebreak()
+        只剩 `propext`、`Classical.choice`、`Quot.sound`], fill: green, stroke: c-green),
+))
+
+#pagebreak()
+
+// ---------------------------------------------------------------- 14 Pi vs 归纳
+#align(center, grid(
+  columns: (156pt, 156pt),
+  column-gutter: 8pt,
+  row-gutter: 7pt,
+  card([#text(fill: c-blue, weight: "bold")[Pi 类型]], fill: blue, stroke: c-blue, width: 100%),
+  card([#text(fill: c-green, weight: "bold")[归纳类型]], fill: green, stroke: c-green, width: 100%),
+  card([函数 `∀ x, P x`], fill: white, stroke: c-gray, width: 100%),
+  card([构造子 `inductive`], fill: white, stroke: c-gray, width: 100%),
+  card([造值 `fun x => ...`], fill: white, stroke: c-gray, width: 100%),
+  card([造值 `Or.inl` · `Exists.intro`], fill: white, stroke: c-gray, width: 100%),
+  card([拆值 应用 `f a`], fill: white, stroke: c-gray, width: 100%),
+  card([拆值 `cases` · `obtain`], fill: white, stroke: c-gray, width: 100%),
+))

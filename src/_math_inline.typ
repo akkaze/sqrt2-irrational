@@ -543,6 +543,30 @@ $ p^2 = 2q^2 $
 #pagebreak()
 $ q^2 $
 #pagebreak()
+$ k $
+#pagebreak()
+$ n = 2k $
+#pagebreak()
+$ p, q $
+#pagebreak()
+$ q != 0 $
+#pagebreak()
+$ p^2 != 2q^2 $
+#pagebreak()
+$ n $
+#pagebreak()
+$ n = 1 $
+#pagebreak()
+$ A <-> B $
+#pagebreak()
+$ A $
+#pagebreak()
+$ B $
+#pagebreak()
+$ n $
+#pagebreak()
+$ p, q $
+#pagebreak()
 $ p^2 = 2q^2 $
 #pagebreak()
 $ "Even" n $

@@ -13,10 +13,12 @@
 <nav class="side">
   <a class="brand" href="index.html">√2 是无理数</a>
   <div class="sub">Lean 4 证明 · 循序渐进的教程</div>
-  <div class="grp">上篇 · 基础</div><ol><li><a class="" href="index.html">√2 是无理数</a></li><li><a class="" href="01-curry-howard.html">类型即命题：先弄懂这门语言的底层约定</a></li><li><a class="on" href="02-types.html">Pi 类型与 Prop 宇宙：Lean 里所有东西的归属</a></li><li><a class="" href="03-tactics.html">形式化证明与策略：把大目标拆成小目标</a></li><li><a class="" href="04-tactics-basic.html">六个基础招式：拆、代、收</a></li><li><a class="" href="05-tactics-structure.html">另外六个招式：把证明写成文章</a></li><li><a class="" href="06-notation.html">构造子与记号：把「设」和「取」翻译成机制</a></li><li><a class="" href="07-lean-basics.html">先认清一段 Lean 代码的骨架</a></li></ol><div class="grp">下篇 · 应用</div><ol><li><a class="" href="08-goal.html">把「无理」翻译成一个方程</a></li><li><a class="" href="09-def.html">用「存在」工作：构造与解构</a></li><li><a class="" href="10-parity.html">非奇即偶：第一个归纳证明</a></li><li><a class="" href="11-exclusive.html">奇偶互斥：一条不等式就够</a></li><li><a class="" href="12-square.html">平方不改变奇偶</a></li><li><a class="" href="13-key.html">关键的一步：平方是偶数，底数就是偶数</a></li><li><a class="" href="14-descent.html">无限递降：为什么「更小的解」不可能存在</a></li><li><a class="" href="15-theorem.html">主定理：把引理接起来</a></li><li><a class="" href="16-map.html">回头看：整条链路与用到的招式</a></li><li><a class="" href="17-verify.html">自己验证：跑一遍，然后把它改坏</a></li></ol>
+  <button class="navbtn" type="button" aria-expanded="false">目录 ▾</button>
+  <div class="navbody"><div class="grp">上篇 · 基础</div><ol><li><a class="" href="index.html">√2 是无理数</a></li><li><a class="" href="01-curry-howard.html">类型即命题：先弄懂这门语言的底层约定</a></li><li><a class="on" href="02-types.html">Pi 类型与 Prop 宇宙：Lean 里所有东西的归属</a></li><li><a class="" href="03-tactics.html">形式化证明与策略：把大目标拆成小目标</a></li><li><a class="" href="04-tactics-basic.html">六个基础招式：拆、代、收</a></li><li><a class="" href="05-tactics-structure.html">另外六个招式：把证明写成文章</a></li><li><a class="" href="06-notation.html">构造子与记号：把「设」和「取」翻译成机制</a></li><li><a class="" href="07-lean-basics.html">先认清一段 Lean 代码的骨架</a></li></ol><div class="grp">下篇 · 应用</div><ol><li><a class="" href="08-goal.html">把「无理」翻译成一个方程</a></li><li><a class="" href="09-def.html">用「存在」工作：构造与解构</a></li><li><a class="" href="10-parity.html">非奇即偶：第一个归纳证明</a></li><li><a class="" href="11-exclusive.html">奇偶互斥：一条不等式就够</a></li><li><a class="" href="12-square.html">平方不改变奇偶</a></li><li><a class="" href="13-key.html">关键的一步：平方是偶数，底数就是偶数</a></li><li><a class="" href="14-descent.html">无限递降：为什么「更小的解」不可能存在</a></li><li><a class="" href="15-theorem.html">主定理：把引理接起来</a></li><li><a class="" href="16-trust.html">证明为什么可信：三条标准与三条公理</a></li><li><a class="" href="17-map.html">回头看：整条链路与用到的招式</a></li><li><a class="" href="18-verify.html">自己验证：跑一遍，然后把它改坏</a></li></ol>
   <div class="foot">
     <a href="https://github.com/akkaze/sqrt2-irrational">源代码</a><br>
     <a href="https://github.com/akkaze/sqrt2-irrational#readme">如何运行</a>
+  </div>
   </div>
 </nav>
 <main>
@@ -78,7 +80,11 @@
 <h2>Pi 类型 vs 归纳类型：两种造值哲学</h2>
 <p>Lean 里造一个值只有两条路：</p>
 <table><thead><tr><th></th><th>Pi 类型（函数）</th><th>归纳类型（数据与命题）</th></tr></thead><tbody><tr><td>写法</td><td><code>∀ x, P x</code>、<code>A → B</code></td><td><code>inductive</code> 声明的类型</td></tr><tr><td>造值</td><td>写一个函数 <code>fun x =&gt; ...</code></td><td>用构造子，如 <code>Or.inl</code>、<code>Exists.intro</code></td></tr><tr><td>拆值</td><td>应用它：<code>f a</code></td><td>模式匹配、<code>cases</code>、<code>obtain</code></td></tr><tr><td>例子</td><td>定理本身、<code>Nat.succ</code></td><td><code>Nat</code>、<code>And</code>、<code>Or</code>、<code>Exists</code>、<code>Eq</code></td></tr></tbody></table>
+<figure><img src="assets/fig-14.svg" alt="两种造值方式：左边靠函数，右边靠构造子" loading="lazy"><figcaption>两种造值方式：左边靠函数，右边靠构造子</figcaption></figure>
 <ul>
+<li>左列是 Pi 类型：造值靠写 <code>fun</code>，拆值靠应用；<span class="hi">定理本身就是这一列的价值</span>。</li>
+<li>右列是归纳类型：造值靠构造子，拆值靠 <code>cases</code> / <code>obtain</code>。</li>
+<li>两列并排看，<code>intro</code> 与 <code>cases</code> 的分工就一目了然了。</li>
 <li>两条路对应两种日常动作：<strong>函数靠应用</strong>，<strong>数据靠拆解</strong>。</li>
 <li>这也解释了策略的分工：<code>intro</code> 面对的是 Pi（把参数搬进来），<code>cases</code>/<code>obtain</code> 面对的是归纳类型（按构造子分情形）。</li>
 <li>一个证明里两种动作交替出现，就是前几章那张「假设区在长、目标在缩」的图。</li>

@@ -24,3 +24,14 @@ document.querySelectorAll('pre').forEach((pre) => {
   });
   pre.appendChild(btn);
 });
+
+// 手机端目录折叠
+const side = document.querySelector('nav.side');
+const navbtn = document.querySelector('.navbtn');
+if (side && navbtn) {
+  navbtn.addEventListener('click', () => {
+    const open = side.classList.toggle('open');
+    navbtn.setAttribute('aria-expanded', String(open));
+    navbtn.textContent = open ? '目录 ▴' : '目录 ▾';
+  });
+}

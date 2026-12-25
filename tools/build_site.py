@@ -113,8 +113,8 @@ def render_typst(typ_path: Path, out_pattern: str):
 def quote_idents(expr: str) -> str:
     """兼容 LaTeX 风格的写法；Typst 数学里多字母标识符要加引号。"""
     expr = re.sub(r"\\([a-zA-Z]+)", r"\1", expr)
-    for a, b in (("cdot", "dot"), ("ne", "!="), ("le", "<="), ("ge", ">="),
-                 ("to", "->"), ("rightarrow", "->"), ("iff", "<==>")):
+    for a, b in (("cdot", "dot"), ("neq", "!="), ("ne", "!="), ("leq", "<="), ("le", "<="), ("geq", ">="), ("ge", ">="),
+                 ("to", "->"), ("rightarrow", "->"), ("leftrightarrow", "<->"), ("iff", "<==>")):
         expr = re.sub(rf"\b{a}\b", b, expr)
     return re.sub(r'(?<![\w."])(Nat|Prop|False|True|Even|Odd)(?![\w."])', r'"\1"', expr)
 
@@ -350,10 +350,12 @@ PAGE = """<!DOCTYPE html>
 <nav class="side">
   <a class="brand" href="index.html">√2 是无理数</a>
   <div class="sub">Lean 4 证明 · 循序渐进的教程</div>
-  {nav}
+  <button class="navbtn" type="button" aria-expanded="false">目录 ▾</button>
+  <div class="navbody">{nav}
   <div class="foot">
     <a href="https://github.com/akkaze/sqrt2-irrational">源代码</a><br>
     <a href="https://github.com/akkaze/sqrt2-irrational#readme">如何运行</a>
+  </div>
   </div>
 </nav>
 <main>
