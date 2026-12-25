@@ -111,6 +111,12 @@ $ n^2 $
 #pagebreak()
 $ n $
 #pagebreak()
+$ beta $
+#pagebreak()
+$ n $
+#pagebreak()
+$ n = 2 $
+#pagebreak()
 $ forall $
 #pagebreak()
 $ arrow $
@@ -537,6 +543,16 @@ $ (a, b) $
 #pagebreak()
 $ b < q $
 #pagebreak()
+$ sqrt(2) = p \/ q $
+#pagebreak()
+$ p^2 $
+#pagebreak()
+$ p $
+#pagebreak()
+$ p = 2a $
+#pagebreak()
+$ q^2 = 2a^2 $
+#pagebreak()
 $ p $
 #pagebreak()
 $ q = 0 $
@@ -624,6 +640,26 @@ $ a(2a) = 2a^2 $
 $ 2 $
 #pagebreak()
 $ 2 != 0 $
+#pagebreak()
+$ x = 2a $
+#pagebreak()
+$ (a b)c = a(b c) $
+#pagebreak()
+$ a b = b a $
+#pagebreak()
+$ a(b+c) = a b + a c $
+#pagebreak()
+$ a != 0 $
+#pagebreak()
+$ a b = a c $
+#pagebreak()
+$ b = c $
+#pagebreak()
+$ a b = 0 $
+#pagebreak()
+$ a = 0 $
+#pagebreak()
+$ b = 0 $
 #pagebreak()
 $ n = 2k $
 #pagebreak()

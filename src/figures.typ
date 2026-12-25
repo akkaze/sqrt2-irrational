@@ -3,6 +3,9 @@
 
 #import "@preview/fletcher:0.5.8": diagram, node, edge
 
+#let Ev = math.op("Even")
+#let Op = math.op("Odd")
+
 #set page(width: auto, height: auto, margin: 10pt)
 #set text(size: 10.5pt, font: ("Noto Serif CJK SC", "Libertinus Serif"))
 #show raw: set text(font: ("DejaVu Sans Mono", "Noto Sans Mono CJK SC"), size: 9.5pt)
@@ -276,3 +279,88 @@
     edge((1, 4), (1, 5), "-|>"), edge((1, 5), (1, 6), "-|>"),
   ))
 }
+
+#pagebreak()
+
+// ---------------------------------------------------------------- 16 Pi 依赖 vs 非依赖
+#align(center, grid(
+  columns: (158pt, 158pt), column-gutter: 8pt, row-gutter: 7pt,
+  card([#text(fill: c-blue, weight: "bold")[非依赖]], fill: blue, stroke: c-blue, width: 100%),
+  card([#text(fill: c-green, weight: "bold")[依赖]], fill: green, stroke: c-green, width: 100%),
+  card([`Even : ℕ → Prop`], fill: white, stroke: c-gray, width: 100%),
+  card([`∀ n, Even n ∨ Odd n`], fill: white, stroke: c-gray, width: 100%),
+  card([每个输入的输出类型相同], fill: white, stroke: c-gray, width: 100%),
+  card([输出类型随 `n` 变], fill: white, stroke: c-gray, width: 100%),
+  card([普通箭头 `α → β`], fill: white, stroke: c-gray, width: 100%),
+  card([Pi 的退化情形], fill: white, stroke: c-gray, width: 100%),
+))
+
+#pagebreak()
+
+// ---------------------------------------------------------------- 17 beta 归约
+#align(center, grid(
+  columns: (330pt,), row-gutter: 7pt,
+  card([① Pi 证明项 #linebreak() $f = "fun" n => Ev(n) or Op(n)$], fill: blue, stroke: c-blue),
+  card([② 应用 #linebreak() $f(2)$], fill: white, stroke: c-gray),
+  card([③ $beta$ 归约：$n := 2$ 代入 #linebreak() $Ev(2) or Op(2)$], fill: green, stroke: c-green),
+))
+
+#pagebreak()
+
+// ---------------------------------------------------------------- 18 Prop 四层
+#align(center, grid(
+  columns: (330pt,), row-gutter: 7pt,
+  card([#text(weight: "bold")[数据层] `x : ℕ` #linebreak()
+        被描述的对象，算术的原料], fill: blue, stroke: c-blue),
+  card([#text(weight: "bold")[谓词层] `Even : ℕ → Prop` #linebreak()
+        性质模板，喂给它一个对象就得到命题], fill: blue, stroke: c-blue),
+  card([#text(weight: "bold")[命题层] `Even 2 : Prop` #linebreak()
+        一个具体的问句，有真假但还没有答案], fill: green, stroke: c-green),
+  card([#text(weight: "bold")[证明层] `even_two : Even 2` #linebreak()
+        问句的答案与凭证], fill: green, stroke: c-green),
+))
+
+#pagebreak()
+
+// ---------------------------------------------------------------- 19 rw 五步链
+#align(center, grid(
+  columns: (330pt,), row-gutter: 7pt,
+  card([① 起始 `hsq`：$2(q dot q) = p dot p$], fill: blue, stroke: c-blue),
+  card([② `rw [ha]`：$2(q dot q) = (2a)(2a)$], fill: white, stroke: c-gray),
+  card([③ `Nat.mul_assoc`：$2(q dot q) = 2(a dot (2a))$], fill: white, stroke: c-gray),
+  card([④ `Nat.mul_comm 2 a`：$2(q dot q) = 2(a dot (a dot 2))$], fill: white, stroke: c-gray),
+  card([⑤ `← Nat.mul_assoc`：$2(q dot q) = 2(2(a dot a))$], fill: green, stroke: c-green),
+))
+
+#pagebreak()
+
+// ---------------------------------------------------------------- 20 rfl 归约
+#align(center, grid(
+  columns: (330pt,), row-gutter: 7pt,
+  card([① 目标：$succ(2 dot k) = 2 dot k + 1$], fill: blue, stroke: c-blue),
+  card([② 左端计算：$succ(2 dot k) -> 2 dot k + 1$ #linebreak()
+        $iota$ 归约，展开定义直接算], fill: white, stroke: c-gray),
+  card([③ 两边是同一项 #linebreak() `rfl` 闭合], fill: green, stroke: c-green),
+))
+
+#pagebreak()
+
+// ---------------------------------------------------------------- 21 calc 链
+#align(center, grid(
+  columns: (330pt,), row-gutter: 7pt,
+  card([$n^2$], fill: blue, stroke: c-blue),
+  card([$= n(2k+1)$ #linebreak() 代入 $n = 2k+1$], fill: white, stroke: c-gray),
+  card([$= n dot 2k + n dot 1$ #linebreak() 分配律], fill: white, stroke: c-gray),
+  card([$= 2(n k) + n$ #linebreak() 交换与结合], fill: green, stroke: c-green),
+))
+
+#pagebreak()
+
+// ---------------------------------------------------------------- 22 核心事实四步
+#align(center, grid(
+  columns: (330pt,), row-gutter: 7pt,
+  card([*假设* $sqrt(2) = p \/ q$ 既约，$q != 0$], fill: blue, stroke: c-blue),
+  card([*平方假设* $p^2 = 2q^2$（记作 `hsq`）], fill: white, stroke: c-gray),
+  card([*第 1 步* $p = 2a$ #linebreak() $Ev(p^2) -> Ev(p)$], fill: white, stroke: c-gray),
+  card([*第 2 步* $q^2 = 2a^2$ #linebreak() 代入后两边除以 2], fill: green, stroke: c-green),
+))
