@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>页面已调整 · √2 无理性的 Lean 证明</title>
+<style>
+  body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;
+       background:#eef1f5;color:#1b2430;
+       font-family:"Microsoft YaHei","PingFang SC","Noto Sans CJK SC",system-ui,sans-serif}
+  .card{background:#fff;border:1px solid #d7dee8;border-radius:8px;padding:28px 32px;
+        max-width:480px;box-shadow:0 1px 2px rgba(27,36,48,.06),0 8px 24px rgba(27,36,48,.06)}
+  h1{font-family:"FangSong","STFangsong","Noto Serif CJK SC",serif;font-size:20px;margin:0 0 10px;color:#1f4e79}
+  p{font-size:14.5px;line-height:1.8;color:#44505e;margin:8px 0}
+  a{color:#1f4e79}
+</style>
+</head>
+<body>
+<div class="card">
+  <h1>这一页换了位置</h1>
+  <p id="msg">正在跳转到新的章节…</p>
+  <p>如果几秒后没有跳转，请回到 <a href="/sqrt2-irrational/">目录</a>。</p>
+</div>
+<script>
+  var map = {
+    "03-tactics-basic": "02-tactics",
+    "04-tactics-structure": "02-tactics",
+    "03-lean-basics": "04-lean-basics",
+    "06-lean-basics": "04-lean-basics",
+    "04-goal": "05-goal",
+    "07-goal": "05-goal",
+    "05-def": "06-def",
+    "08-def": "06-def",
+    "05-notation": "03-notation",
+    "06-parity": "07-parity",
+    "09-parity": "07-parity",
+    "07-exclusive": "08-exclusive",
+    "10-exclusive": "08-exclusive",
+    "08-square": "09-square",
+    "11-square": "09-square",
+    "09-key": "10-key",
+    "12-key": "10-key",
+    "10-descent": "11-descent",
+    "13-descent": "11-descent",
+    "11-theorem": "12-theorem",
+    "14-theorem": "12-theorem",
+    "12-map": "13-map",
+    "15-map": "13-map",
+    "13-verify": "14-verify",
+    "16-verify": "14-verify"
+  };
+  var slug = location.pathname.replace(/\/$/, "").split("/").pop().replace(/\.html$/, "");
+  if (map[slug]) {
+    document.getElementById("msg").textContent = "正在跳转到新的章节…";
+    location.replace(map[slug] + ".html");
+  } else {
+    document.getElementById("msg").textContent = "没有找到这个地址，可能链接已经失效。";
+  }
+</script>
+</body>
+</html>

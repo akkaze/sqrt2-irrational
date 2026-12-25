@@ -38,7 +38,7 @@
 <ul>
 <li><code>def</code> 表示「定义」。它引入一个新名字 <code>Even</code>，并把它的含义固定下来。</li>
 <li><code>(n : Nat) : Prop</code> 读作：给一个自然数，返回一个命题。所以 <code>Even</code> 本身不是一个命题，<span class="hi"><code>Even 3</code> 才是命题</span>。</li>
-<li><code>∃ k, n = 2 * k</code> 是「存在某个自然数 <img class="eqi" src="assets/eqi-110.svg" alt="公式">，使 <img class="eqi" src="assets/eqi-111.svg" alt="公式">」。</li>
+<li><code>∃ k, n = 2 * k</code> 是「存在某个自然数 <img class="eqi" src="assets/eqi-115.svg" alt="公式">，使 <img class="eqi" src="assets/eqi-116.svg" alt="公式">」。</li>
 <p>再看奇数，只改了右端：</p>
 </ul>
 <pre data-lang="lean"><code><span class="k">def</span> <span class="t">Odd</span> (n : <span class="t">Nat</span>) : <span class="t">Prop</span> := ∃ k, n = <span class="n">2</span> * k + <span class="n">1</span></code></pre>
@@ -51,14 +51,14 @@
 <p>定义摆好，马上就能证一个具体结论：</p>
 <pre data-lang="lean"><code><span class="k">theorem</span> even_zero : <span class="t">Even</span> <span class="n">0</span> := ⟨<span class="n">0</span>, <span class="k">rfl</span>⟩</code></pre>
 <ul>
-<li><code>Even 0</code> 展开是 <code>∃ k, 0 = 2 * k</code>。要证它，得<span class="hi">交出两样东西</span>：一个具体的 <img class="eqi" src="assets/eqi-112.svg" alt="公式">，以及「等式成立」的证明。</li>
+<li><code>Even 0</code> 展开是 <code>∃ k, 0 = 2 * k</code>。要证它，得<span class="hi">交出两样东西</span>：一个具体的 <img class="eqi" src="assets/eqi-117.svg" alt="公式">，以及「等式成立」的证明。</li>
 <li><code>⟨0, rfl⟩</code> 就是这份打包：<code>0</code> 是见证，<code>rfl</code> 证明 <code>0 = 2 * 0</code>（因为 <code>2 * 0</code> 计算出来就是 <code>0</code>）。</li>
 <li>尖括号 <code>⟨ ⟩</code> 是匿名构造子的写法，在这里对应「存在」的引入规则。</li>
 <p>同理，任何偶数都能由它的见证造出来：</p>
 </ul>
 <pre data-lang="lean"><code><span class="k">theorem</span> even_two_mul (k : <span class="t">Nat</span>) : <span class="t">Even</span> (<span class="n">2</span> * k) := ⟨k, <span class="k">rfl</span>⟩</code></pre>
 <ul>
-<li>这个定理的陈述里带参数 <code>(k : Nat)</code>，意思是「对任意 <img class="eqi" src="assets/eqi-113.svg" alt="公式">」。</li>
+<li>这个定理的陈述里带参数 <code>(k : Nat)</code>，意思是「对任意 <img class="eqi" src="assets/eqi-118.svg" alt="公式">」。</li>
 <li>证明依然是打包：见证就是 <code>k</code> 自己，等式 <code>2 * k = 2 * k</code> 由 <code>rfl</code> 完成。</li>
 <li>读法上，<span class="hi">这条引理几乎是把定义念了一遍</span>。形式化证明里有大量这种「把定义念一遍」的步骤，它们是后面所有推理的落脚点。</li>
 </ul>

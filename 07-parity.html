@@ -26,17 +26,17 @@
 <h2>命题</h2>
 <p><div class="eqb"><img src="assets/eqb-4.svg" alt="公式"></div></p>
 <ul>
-<li>读法：随便给一个自然数，它要么能写成 <img class="eqi" src="assets/eqi-139.svg" alt="公式">，要么能写成 <img class="eqi" src="assets/eqi-140.svg" alt="公式">。</li>
+<li>读法：随便给一个自然数，它要么能写成 <img class="eqi" src="assets/eqi-144.svg" alt="公式">，要么能写成 <img class="eqi" src="assets/eqi-145.svg" alt="公式">。</li>
 <li><span class="hi">没有第三种可能</span>。这条排中律不是白来的，它由自然数的构造方式决定。</li>
-<li>在纸笔证明里这句话通常被跳过；但后面「平方是偶数 ⇒ 底数是偶数」要<span class="hi">对 <img class="eqi" src="assets/eqi-141.svg" alt="公式"> 分类讨论</span>，没有它就无法开分支。</li>
+<li>在纸笔证明里这句话通常被跳过；但后面「平方是偶数 ⇒ 底数是偶数」要<span class="hi">对 <img class="eqi" src="assets/eqi-146.svg" alt="公式"> 分类讨论</span>，没有它就无法开分支。</li>
 </ul>
 <h2>归纳从哪里下手</h2>
 <p>自然数只有两种来源：<code>0</code>，或者「某个数的后继」。所以证明也跟着分两种：</p>
 <figure><img src="assets/fig-2.svg" alt="非奇即偶的归纳步：加一之后形状必然翻转" loading="lazy"><figcaption>非奇即偶的归纳步：加一之后形状必然翻转</figcaption></figure>
 <ul>
 <li><strong>基例</strong>：<code>0 = 2 * 0</code>，是偶数。</li>
-<li><strong>归纳步</strong>：假设 <img class="eqi" src="assets/eqi-142.svg" alt="公式"> 非偶即奇，看 <img class="eqi" src="assets/eqi-143.svg" alt="公式">。若 <img class="eqi" src="assets/eqi-144.svg" alt="公式"> 偶，则 <img class="eqi" src="assets/eqi-145.svg" alt="公式"> 是奇；若 <img class="eqi" src="assets/eqi-146.svg" alt="公式"> 奇，则 <img class="eqi" src="assets/eqi-147.svg" alt="公式"> 是偶。</li>
-<li><span class="hi">两种情形都恰好翻转一次</span>，所以结论对 <img class="eqi" src="assets/eqi-148.svg" alt="公式"> 依然成立。</li>
+<li><strong>归纳步</strong>：假设 <img class="eqi" src="assets/eqi-147.svg" alt="公式"> 非偶即奇，看 <img class="eqi" src="assets/eqi-148.svg" alt="公式">。若 <img class="eqi" src="assets/eqi-149.svg" alt="公式"> 偶，则 <img class="eqi" src="assets/eqi-150.svg" alt="公式"> 是奇；若 <img class="eqi" src="assets/eqi-151.svg" alt="公式"> 奇，则 <img class="eqi" src="assets/eqi-152.svg" alt="公式"> 是偶。</li>
+<li><span class="hi">两种情形都恰好翻转一次</span>，所以结论对 <img class="eqi" src="assets/eqi-153.svg" alt="公式"> 依然成立。</li>
 </ul>
 <h2>写成 Lean</h2>
 <pre data-lang="lean"><code><span class="k">theorem</span> even_or_odd : ∀ n : <span class="t">Nat</span>, <span class="t">Even</span> n ∨ <span class="t">Odd</span> n
@@ -50,14 +50,14 @@
 <li><code>| 0 =&gt; Or.inl even_zero</code>：基例。<code>Or.inl</code> 表示「取左边这支」，也就是选「偶数」。</li>
 <li><code>| n + 1 =&gt;</code>：归纳步。自然数的后继写成 <code>n + 1</code>，Lean 会认出这是递归位置。</li>
 <li><code>(even_or_odd n).elim ...</code>：对归纳假设做分类讨论。<code>elim</code> 的意思是「两支都给我处理」。</li>
-<li>第一支 <code>fun ⟨k, hk⟩ =&gt; Or.inr ⟨k, by rw [hk]⟩</code>：假设 <img class="eqi" src="assets/eqi-149.svg" alt="公式">，那么 <img class="eqi" src="assets/eqi-150.svg" alt="公式">，取「奇数」这一支，见证还是 <code>k</code>。</li>
-<li>第二支 <code>fun ⟨k, hk⟩ =&gt; Or.inl ⟨k + 1, by rw [hk, Nat.mul_succ]⟩</code>：假设 <img class="eqi" src="assets/eqi-151.svg" alt="公式">，那么 <img class="eqi" src="assets/eqi-152.svg" alt="公式">，取「偶数」这一支，见证是 <code>k + 1</code>。</li>
+<li>第一支 <code>fun ⟨k, hk⟩ =&gt; Or.inr ⟨k, by rw [hk]⟩</code>：假设 <img class="eqi" src="assets/eqi-154.svg" alt="公式">，那么 <img class="eqi" src="assets/eqi-155.svg" alt="公式">，取「奇数」这一支，见证还是 <code>k</code>。</li>
+<li>第二支 <code>fun ⟨k, hk⟩ =&gt; Or.inl ⟨k + 1, by rw [hk, Nat.mul_succ]⟩</code>：假设 <img class="eqi" src="assets/eqi-156.svg" alt="公式">，那么 <img class="eqi" src="assets/eqi-157.svg" alt="公式">，取「偶数」这一支，见证是 <code>k + 1</code>。</li>
 </ul>
 <h2>那两处 by 在干什么</h2>
 <p>两处内联证明都只有一条重写，但方向不同：</p>
 <ul>
-<li>第一支：目标是 <code>n + 1 = 2 * k + 1</code>。用 <code>rw [hk]</code> 把 <img class="eqi" src="assets/eqi-153.svg" alt="公式"> 换成 <img class="eqi" src="assets/eqi-154.svg" alt="公式">，得到 <code>2 * k + 1 = 2 * k + 1</code>，<span class="hi">两边一模一样，重写自动收尾</span>。</li>
-<li>第二支：目标是 <code>n + 1 = 2 * (k + 1)</code>。用 <code>rw [hk]</code> 换成 <img class="eqi" src="assets/eqi-155.svg" alt="公式">，再用 <code>Nat.mul_succ</code> 把右边展开成 <img class="eqi" src="assets/eqi-156.svg" alt="公式">，同样两边一致。</li>
+<li>第一支：目标是 <code>n + 1 = 2 * k + 1</code>。用 <code>rw [hk]</code> 把 <img class="eqi" src="assets/eqi-158.svg" alt="公式"> 换成 <img class="eqi" src="assets/eqi-159.svg" alt="公式">，得到 <code>2 * k + 1 = 2 * k + 1</code>，<span class="hi">两边一模一样，重写自动收尾</span>。</li>
+<li>第二支：目标是 <code>n + 1 = 2 * (k + 1)</code>。用 <code>rw [hk]</code> 换成 <img class="eqi" src="assets/eqi-160.svg" alt="公式">，再用 <code>Nat.mul_succ</code> 把右边展开成 <img class="eqi" src="assets/eqi-161.svg" alt="公式">，同样两边一致。</li>
 </ul>
 <aside class="note"><b>Nat.mul_succ 是什么</b><p><code>Nat.mul_succ : a * (b + 1) = a * b + a</code>。它是乘法的定义方程之一：乘一个后继，等于乘完再加一次。这类「定义方程」在 Lean 里可以直接拿来重写，不需要额外证明。</p></aside>
 <aside class="note warn"><b>为什么不用 simp 一把梭</b><p><code>simp</code> 确实可能自动闭合这里的目标，但它会顺手改动别的东西，而且<span class="hi">失败时你完全不知道卡在哪</span>。初学阶段宁可写两步明确的重写，把每一处变形都摆在明面上。</p></aside>
@@ -65,7 +65,7 @@
 <p>它给了我们一个<strong>分类许可证</strong>：任何时候手上有一个自然数，都可以宣布「它要么偶要么奇」，然后分成两条路走。</p>
 <p>后面最关键的一条引理正是这么用的：</p>
 <ul>
-<li>要证「<img class="eqi" src="assets/eqi-157.svg" alt="公式"> 偶 ⇒ <img class="eqi" src="assets/eqi-158.svg" alt="公式"> 偶」，就对 <img class="eqi" src="assets/eqi-159.svg" alt="公式"> 分类。</li>
+<li>要证「<img class="eqi" src="assets/eqi-162.svg" alt="公式"> 偶 ⇒ <img class="eqi" src="assets/eqi-163.svg" alt="公式"> 偶」，就对 <img class="eqi" src="assets/eqi-164.svg" alt="公式"> 分类。</li>
 <li>偶的那支直接是结论；奇的那支推出矛盾。</li>
 <p><span class="hi">没有这条引理，整个证明就走不下去</span>。这也解释了为什么它排在最前面。</p>
 <p>不过在分两支之前，还得先确认一件事：两支不可能同时成立。否则「分类」会漏掉重叠的情形。下一章补上这一块。</p>
