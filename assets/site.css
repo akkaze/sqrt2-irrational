@@ -52,15 +52,20 @@ blockquote{
 blockquote p{margin:0}
 code{font-family:var(--mono);font-size:.9em;background:var(--code-bg);padding:1px 5px;border-radius:3px;color:#4a3b6b}
 pre{
-  position:relative;margin:18px 0;background:#0f1720;color:#dfe6ee;padding:16px 18px;
-  border-radius:6px;overflow-x:auto;font-size:13.4px;line-height:1.68;
+  position:relative;margin:20px 0;background:#0e1620;color:#e6edf5;
+  padding:28px 18px 16px;border:1px solid #1e2b3a;
+  border-radius:6px;overflow-x:auto;font-size:13.4px;line-height:1.7;
+}
+pre[data-lang]:not([data-lang=""])::before{
+  content:attr(data-lang);position:absolute;top:9px;left:15px;
+  font:11px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:#6f8091;
 }
 pre code{background:none;color:inherit;padding:0;font-size:inherit;font-family:var(--mono)}
-pre .k{color:#7fb3ff}
-pre .c{color:#7d8b99;font-style:italic}
-pre .s{color:#b8e08a}
-pre .n{color:#f0b866}
-pre .t{color:#e6a2a2}
+pre .k{color:#82b7ff}   /* 关键字 */
+pre .c{color:#7f8f9d;font-style:italic}  /* 注释 */
+pre .s{color:#a9dd8b}   /* 字符串 */
+pre .n{color:#f3c179}   /* 数字 */
+pre .t{color:#eaa9a9}   /* 类型与定理名 */
 button.copy{
   position:absolute;top:8px;right:8px;font:12px/1 var(--mono);padding:4px 8px;border-radius:3px;
   border:1px solid #2c3a4a;background:#18222e;color:#9fb0c2;cursor:pointer;opacity:0;

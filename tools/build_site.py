@@ -8,6 +8,7 @@
 公式内容是 Typst 数学语法，不是 LaTeX。
 """
 
+import hashlib
 import html
 import re
 import shutil
@@ -326,7 +327,7 @@ PAGE = """<!DOCTYPE html>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{page_title}</title>
 <meta name="description" content="用 Lean 4 逐步证明 √2 不是有理数的中文教程。">
-<link rel="stylesheet" href="assets/site.css">
+<link rel="stylesheet" href="assets/site.css?v={cssv}">
 </head>
 <body>
 <div id="bar"></div>
@@ -347,7 +348,7 @@ PAGE = """<!DOCTYPE html>
 <nav class="pager">{prev}{next}</nav>
 </main>
 </div>
-<script src="assets/site.js"></script>
+<script src="assets/site.js?v={jsv}"></script>
 </body>
 </html>
 """
@@ -399,6 +400,8 @@ def main():
             raise SystemExit(f"d2 渲染失败：{src.name}")
         d2s += 1
 
+    cssv = hashlib.md5((ASSETS / "site.css").read_bytes()).hexdigest()[:8]
+    jsv = hashlib.md5((ASSETS / "site.js").read_bytes()).hexdigest()[:8]
     total = len(pages)
     for idx, (slug, title, body) in enumerate(pages):
         body = fix_eq(body)
@@ -413,7 +416,8 @@ def main():
         escaped = html.escape(title)
         page_title = escaped if slug == "index" else f"{escaped} · √2 是无理数"
         (ROOT / f"{slug}.html").write_text(
-            PAGE.format(title=escaped, page_title=page_title, nav=nav, body=body, prev=prev, next=nxt),
+            PAGE.format(title=escaped, page_title=page_title, nav=nav, body=body,
+                        prev=prev, next=nxt, cssv=cssv, jsv=jsv),
             encoding="utf-8")
 
     (ROOT / ".nojekyll").write_text("", encoding="utf-8")
