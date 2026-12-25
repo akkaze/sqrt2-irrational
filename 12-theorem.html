@@ -39,18 +39,18 @@
   <span class="k">exact</span> hq (no_square_is_twice_square q p hp)</code></pre>
 <ul>
 <li><code>intro hp</code> 把「等式成立」当成假设搬进来——因为结论是否定命题，<span class="hi">否定命题的证明总是从假设它成立开始</span>。</li>
-<li><code>no_square_is_twice_square q p hp</code> 给出 <img class="eqi" src="assets/eqi-236.svg" alt="公式">。</li>
-<li>把它交给 <code>hq</code>（要求 <img class="eqi" src="assets/eqi-237.svg" alt="公式">），两者相撞，目标闭合。</li>
+<li><code>no_square_is_twice_square q p hp</code> 给出 <img class="eqi" src="assets/eqi-242.svg" alt="公式">。</li>
+<li>把它交给 <code>hq</code>（要求 <img class="eqi" src="assets/eqi-243.svg" alt="公式">），两者相撞，目标闭合。</li>
 <li>整个证明<span class="hi">没有一次计算</span>，全部工作量都在前面几章。</li>
 </ul>
 <h2>这句话到底说了什么</h2>
-<p>回头看结论的形式，它和「<img class="eqi" src="assets/eqi-238.svg" alt="公式"> 是无理数」是一回事：</p>
+<p>回头看结论的形式，它和「<img class="eqi" src="assets/eqi-244.svg" alt="公式"> 是无理数」是一回事：</p>
 <ul>
-<li>如果 <img class="eqi" src="assets/eqi-239.svg" alt="公式"> 是有理数，就存在整数 <img class="eqi" src="assets/eqi-240.svg" alt="公式">（<img class="eqi" src="assets/eqi-241.svg" alt="公式">）使 <img class="eqi" src="assets/eqi-242.svg" alt="公式">。</li>
-<li>去分母得 <img class="eqi" src="assets/eqi-243.svg" alt="公式">，正好被主定理否定。</li>
-<li><span class="hi">所以「不存在这样的分数」，也就是「<img class="eqi" src="assets/eqi-244.svg" alt="公式"> 不是有理数」</span>。</li>
+<li>如果 <img class="eqi" src="assets/eqi-245.svg" alt="公式"> 是有理数，就存在整数 <img class="eqi" src="assets/eqi-246.svg" alt="公式">（<img class="eqi" src="assets/eqi-247.svg" alt="公式">）使 <img class="eqi" src="assets/eqi-248.svg" alt="公式">。</li>
+<li>去分母得 <img class="eqi" src="assets/eqi-249.svg" alt="公式">，正好被主定理否定。</li>
+<li><span class="hi">所以「不存在这样的分数」，也就是「<img class="eqi" src="assets/eqi-250.svg" alt="公式"> 不是有理数」</span>。</li>
 </ul>
-<aside class="note"><b>严格性补一句</b><p>严格来说，还差一步「平方函数的单射性」：从 <img class="eqi" src="assets/eqi-245.svg" alt="公式"> 到 <img class="eqi" src="assets/eqi-246.svg" alt="公式"> 用的是代数变形，不是恒等变换。这一步在实数层面是显然的（两边乘 <img class="eqi" src="assets/eqi-247.svg" alt="公式">），在本项目里被省去，因为它不涉及任何数论内容。整个证明的实质是<strong>数论部分</strong>，也就是主定理本身。</p></aside>
+<aside class="note"><b>严格性补一句</b><p>严格来说，还差一步「平方函数的单射性」：从 <img class="eqi" src="assets/eqi-251.svg" alt="公式"> 到 <img class="eqi" src="assets/eqi-252.svg" alt="公式"> 用的是代数变形，不是恒等变换。这一步在实数层面是显然的（两边乘 <img class="eqi" src="assets/eqi-253.svg" alt="公式">），在本项目里被省去，因为它不涉及任何数论内容。整个证明的实质是<strong>数论部分</strong>，也就是主定理本身。</p></aside>
 <h2>用了哪些公理</h2>
 <p>形式化证明有一个好处：可以精确回答「你用了什么」。这条定理最终只依赖三条标准公理：</p>
 <ul>

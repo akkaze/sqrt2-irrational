@@ -22,7 +22,7 @@
 <main>
 <article>
 <h1>构造子与记号：把「设」和「取」翻译成机制</h1>
-<p class="lede">为什么「设 <img class="eqi" src="assets/eqi-90.svg" alt="公式">」能变成一条命令？因为每个命题的证明都是由构造子拼出来的树。</p>
+<p class="lede">为什么「设 <img class="eqi" src="assets/eqi-96.svg" alt="公式">」能变成一条命令？因为每个命题的证明都是由构造子拼出来的树。</p>
 <h2>构造子是什么</h2>
 <p><strong>构造子</strong>是一个归纳类型在定义时列出的「造值规则」：</p>
 <ul>
@@ -35,17 +35,17 @@
 <h2>顺着证明原句看</h2>
 <p>把纸面上的常见说法逐句对照：</p>
 <ul>
-<li><strong>「<img class="eqi" src="assets/eqi-91.svg" alt="公式">，所以 0 是偶数」</strong> —— 造值。<code>Even 0</code> 的证明就是 <code>∃ k, 0 = 2 * k</code> 的一个值，由 <code>Exists.intro</code> 用两个分量造出：见证 <code>0</code>、等式证明 <code>rfl</code>。写作 <code>⟨0, rfl⟩</code> 只是它的匿名写法。</li>
-<li><strong>「设 <img class="eqi" src="assets/eqi-92.svg" alt="公式">」</strong> —— 拆值。手上有一个 <code>Even n</code> 的证明，它必然由 <code>Exists.intro</code> 造出，所以里面一定藏着一对（见证、等式）。拆开就得到 <code>k</code> 与 <code>hk : n = 2*k</code>。</li>
-<li><strong>「则 <img class="eqi" src="assets/eqi-93.svg" alt="公式">，是奇数」</strong> —— 造值，而且是用 <code>Or.inr</code> 造：非奇即偶里的「要么」，形式化就是 <code>Or</code> 的两个构造子二选一。</li>
+<li><strong>「<img class="eqi" src="assets/eqi-97.svg" alt="公式">，所以 0 是偶数」</strong> —— 造值。<code>Even 0</code> 的证明就是 <code>∃ k, 0 = 2 * k</code> 的一个值，由 <code>Exists.intro</code> 用两个分量造出：见证 <code>0</code>、等式证明 <code>rfl</code>。写作 <code>⟨0, rfl⟩</code> 只是它的匿名写法。</li>
+<li><strong>「设 <img class="eqi" src="assets/eqi-98.svg" alt="公式">」</strong> —— 拆值。手上有一个 <code>Even n</code> 的证明，它必然由 <code>Exists.intro</code> 造出，所以里面一定藏着一对（见证、等式）。拆开就得到 <code>k</code> 与 <code>hk : n = 2*k</code>。</li>
+<li><strong>「则 <img class="eqi" src="assets/eqi-99.svg" alt="公式">，是奇数」</strong> —— 造值，而且是用 <code>Or.inr</code> 造：非奇即偶里的「要么」，形式化就是 <code>Or</code> 的两个构造子二选一。</li>
 <li><strong>「1 既偶又奇，矛盾」</strong> —— 零构造子。<code>False</code> 没有任何造值规则，所以只要真的同时拿到两份不相容的证明，就能「造出」它，然后从它推出任何结论。</li>
 </ul>
 <h2>两棵树，同一个形状</h2>
 <p>数据与证明是同构的，这一点看图最直观：</p>
 <figure><img src="assets/fig-12.svg" alt="左边是自然数 3 的构造树，右边是「3 是奇数」的证明树，形状完全同型" loading="lazy"><figcaption>左边是自然数 3 的构造树，右边是「3 是奇数」的证明树，形状完全同型</figcaption></figure>
 <ul>
-<li>左树：<img class="eqi" src="assets/eqi-94.svg" alt="公式"> 是 <code>succ</code> 套三层、底端 <code>zero</code>——<span class="hi">数字就是构造子树</span>。</li>
-<li>右树：<code>Odd 3</code> 的证明由 <code>Exists.intro</code> 造出，两个分量分别是见证 <img class="eqi" src="assets/eqi-95.svg" alt="公式"> 和等式证明——<span class="hi">证明就是推理规则的组合</span>。</li>
+<li>左树：<img class="eqi" src="assets/eqi-100.svg" alt="公式"> 是 <code>succ</code> 套三层、底端 <code>zero</code>——<span class="hi">数字就是构造子树</span>。</li>
+<li>右树：<code>Odd 3</code> 的证明由 <code>Exists.intro</code> 造出，两个分量分别是见证 <img class="eqi" src="assets/eqi-101.svg" alt="公式"> 和等式证明——<span class="hi">证明就是推理规则的组合</span>。</li>
 <li>两棵树形状完全一致，这就是 Curry–Howard 对应的直观形态：命题世界的构造子 = 逻辑里的推理规则。</li>
 <li>注意 <code>Even</code> / <code>Odd</code> 本身是 <code>def</code> 包装出来的名字，不是构造子；真正的构造子来自底层的 <code>∃</code>、<code>∨</code>、<code>∧</code>。</li>
 </ul>
@@ -56,7 +56,7 @@
 <li>这四个是探索期的主力：<span class="hi">不确定某个引理的签名，就 <code>#check</code> 一下</span>，比猜快得多。</li>
 </ul>
 <h3>表达式层：命题怎么写</h3>
-<table><thead><tr><th>数学</th><th>Lean 写法</th><th>读法</th></tr></thead><tbody><tr><td>若 <img class="eqi" src="assets/eqi-96.svg" alt="公式"> 则 <img class="eqi" src="assets/eqi-97.svg" alt="公式"></td><td><code>A → B</code></td><td>函数类型</td></tr><tr><td><img class="eqi" src="assets/eqi-98.svg" alt="公式"> 且 <img class="eqi" src="assets/eqi-99.svg" alt="公式"></td><td><code>A ∧ B</code></td><td>序对</td></tr><tr><td><img class="eqi" src="assets/eqi-100.svg" alt="公式"> 或 <img class="eqi" src="assets/eqi-101.svg" alt="公式"></td><td><code>A ∨ B</code></td><td>和类型</td></tr><tr><td>对所有 <img class="eqi" src="assets/eqi-102.svg" alt="公式"></td><td><code>∀ x, P x</code></td><td>依赖函数</td></tr><tr><td>存在 <img class="eqi" src="assets/eqi-103.svg" alt="公式"></td><td><code>∃ x, P x</code></td><td>依赖对</td></tr><tr><td>不成立</td><td><code>¬ A</code></td><td><code>A → False</code></td></tr><tr><td>当且仅当</td><td><code>A ↔ B</code></td><td>双向蕴含</td></tr><tr><td>相等</td><td><code>a = b</code></td><td>恒等类型</td></tr></tbody></table>
+<table><thead><tr><th>数学</th><th>Lean 写法</th><th>读法</th></tr></thead><tbody><tr><td>若 <img class="eqi" src="assets/eqi-102.svg" alt="公式"> 则 <img class="eqi" src="assets/eqi-103.svg" alt="公式"></td><td><code>A → B</code></td><td>函数类型</td></tr><tr><td><img class="eqi" src="assets/eqi-104.svg" alt="公式"> 且 <img class="eqi" src="assets/eqi-105.svg" alt="公式"></td><td><code>A ∧ B</code></td><td>序对</td></tr><tr><td><img class="eqi" src="assets/eqi-106.svg" alt="公式"> 或 <img class="eqi" src="assets/eqi-107.svg" alt="公式"></td><td><code>A ∨ B</code></td><td>和类型</td></tr><tr><td>对所有 <img class="eqi" src="assets/eqi-108.svg" alt="公式"></td><td><code>∀ x, P x</code></td><td>依赖函数</td></tr><tr><td>存在 <img class="eqi" src="assets/eqi-109.svg" alt="公式"></td><td><code>∃ x, P x</code></td><td>依赖对</td></tr><tr><td>不成立</td><td><code>¬ A</code></td><td><code>A → False</code></td></tr><tr><td>当且仅当</td><td><code>A ↔ B</code></td><td>双向蕴含</td></tr><tr><td>相等</td><td><code>a = b</code></td><td>恒等类型</td></tr></tbody></table>
 <ul>
 <li>尖括号 <code>⟨a, b⟩</code> 是匿名构造子，用来造序对或存在；</li>
 <li><code>.1</code> / <code>.2</code> 取序对的两个分量，也可以写成 <code>h.1</code>、<code>h.2</code>。</li>

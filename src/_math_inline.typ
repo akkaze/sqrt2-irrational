@@ -117,6 +117,18 @@ $ A $
 #pagebreak()
 $ A $
 #pagebreak()
+$ n+1 $
+#pagebreak()
+$ n $
+#pagebreak()
+$ 2k $
+#pagebreak()
+$ 2k+1 $
+#pagebreak()
+$ a != b $
+#pagebreak()
+$ a = b -> "False" $
+#pagebreak()
 $ p = 2a $
 #pagebreak()
 $ n = 2a $
