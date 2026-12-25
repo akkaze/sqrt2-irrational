@@ -15,7 +15,7 @@
   <div class="sub">Lean 4 证明 · 循序渐进的教程</div>
   <div class="quote">「数学存于万物之中。」<span class="who">毕达哥拉斯</span></div>
   <button class="navbtn" type="button" aria-expanded="false">目录 ▾</button>
-  <div class="navbody"><div class="grp">上篇 · 基础</div><ol><li><a class="" href="index.html">√2 是无理数</a></li><li><a class="" href="01-curry-howard.html">类型即命题：先弄懂这门语言的底层约定</a></li><li><a class="" href="02-types.html">Pi 与 Sigma：依赖类型的两大构造</a></li><li><a class="" href="03-tactics.html">形式化证明与策略：把大目标拆成小目标</a></li><li><a class="" href="04-tactics-basic.html">拆与收：七个基本招式</a></li><li><a class="" href="05-tactics-structure.html">构造与判定：另外六个</a></li><li><a class="" href="06-mathlib.html">Mathlib 生态写法：rcases 与 rintro</a></li><li><a class="" href="07-notation.html">构造子与记号：把「设」和「取」翻译成机制</a></li><li><a class="on" href="08-lean-basics.html">先认清一段 Lean 代码的骨架</a></li><li><a class="" href="09-trust.html">证明为什么可信：三条标准与三条公理</a></li></ol><div class="grp">下篇 · 应用</div><ol><li><a class="" href="10-goal.html">把「无理」翻译成一个方程</a></li><li><a class="" href="11-def.html">用「存在」工作：构造与解构</a></li><li><a class="" href="12-parity.html">非奇即偶：第一个归纳证明</a></li><li><a class="" href="13-exclusive.html">奇偶互斥：一条不等式就够</a></li><li><a class="" href="14-square.html">平方不改变奇偶</a></li><li><a class="" href="15-key.html">关键的一步：平方是偶数，底数就是偶数</a></li><li><a class="" href="16-descent.html">无限递降：为什么「更小的解」不可能存在</a></li><li><a class="" href="17-theorem.html">主定理：把引理接起来</a></li><li><a class="" href="18-map.html">回头看：整条链路与用到的招式</a></li><li><a class="" href="19-verify.html">自己验证：跑一遍，然后把它改坏</a></li></ol>
+  <div class="navbody"><div class="grp">上篇 · 基础</div><ol><li><a class="" href="index.html">√2 是无理数</a></li><li><a class="" href="01-curry-howard.html">类型即命题：先弄懂这门语言的底层约定</a></li><li><a class="" href="02-types.html">Pi 与 Sigma：依赖类型的两大构造</a></li><li><a class="" href="03-tactics.html">形式化证明与策略：把大目标拆成小目标</a></li><li><a class="" href="04-tactics-basic.html">拆与收：七个基本招式</a></li><li><a class="" href="05-tactics-structure.html">构造与判定：另外六个</a></li><li><a class="" href="06-mathlib.html">Mathlib 生态写法：rcases 与 rintro</a></li><li><a class="" href="07-notation.html">构造子与记号：把「设」和「取」翻译成机制</a></li><li><a class="" href="08-inductive.html">归纳类型与递归：类型是怎么被定义出来的</a></li><li><a class="on" href="09-lean-basics.html">先认清一段 Lean 代码的骨架</a></li><li><a class="" href="10-trust.html">证明为什么可信：三条标准与三条公理</a></li></ol><div class="grp">下篇 · 应用</div><ol><li><a class="" href="11-goal.html">把「无理」翻译成一个方程</a></li><li><a class="" href="12-def.html">用「存在」工作：构造与解构</a></li><li><a class="" href="13-parity.html">非奇即偶：第一个归纳证明</a></li><li><a class="" href="14-exclusive.html">奇偶互斥：一条不等式就够</a></li><li><a class="" href="15-square.html">平方不改变奇偶</a></li><li><a class="" href="16-key.html">关键的一步：平方是偶数，底数就是偶数</a></li><li><a class="" href="17-descent.html">无限递降：为什么「更小的解」不可能存在</a></li><li><a class="" href="18-theorem.html">主定理：把引理接起来</a></li><li><a class="" href="19-map.html">回头看：整条链路与用到的招式</a></li><li><a class="" href="20-verify.html">自己验证：跑一遍，然后把它改坏</a></li></ol>
   <div class="foot">
     <a href="https://github.com/akkaze/sqrt2-irrational">源代码</a><br>
     <a href="https://github.com/akkaze/sqrt2-irrational#readme">如何运行</a>
@@ -41,7 +41,7 @@
 <ul>
 <li><code>def</code> 表示「定义」。它引入一个新名字 <code>Even</code>，并把它的含义固定下来。</li>
 <li><code>(n : Nat) : Prop</code> 读作：给一个自然数，返回一个命题。所以 <code>Even</code> 本身不是一个命题，<span class="hi"><code>Even 3</code> 才是命题</span>。</li>
-<li><code>∃ k, n = 2 * k</code> 是「存在某个自然数 <img class="eqi" src="assets/eqi-202.svg" alt="公式">，使 <img class="eqi" src="assets/eqi-203.svg" alt="公式">」。</li>
+<li><code>∃ k, n = 2 * k</code> 是「存在某个自然数 <img class="eqi" src="assets/eqi-206.svg" alt="公式">，使 <img class="eqi" src="assets/eqi-207.svg" alt="公式">」。</li>
 <p>再看奇数，只改了右端：</p>
 </ul>
 <pre data-lang="lean"><code><span class="k">def</span> <span class="t">Odd</span> (n : <span class="t">Nat</span>) : <span class="t">Prop</span> := ∃ k, n = <span class="n">2</span> * k + <span class="n">1</span></code></pre>
@@ -54,14 +54,14 @@
 <p>定义摆好，马上就能证一个具体结论：</p>
 <pre data-lang="lean"><code><span class="k">theorem</span> even_zero : <span class="t">Even</span> <span class="n">0</span> := ⟨<span class="n">0</span>, <span class="k">rfl</span>⟩</code></pre>
 <ul>
-<li><code>Even 0</code> 展开是 <code>∃ k, 0 = 2 * k</code>。要证它，得<span class="hi">交出两样东西</span>：一个具体的 <img class="eqi" src="assets/eqi-204.svg" alt="公式">，以及「等式成立」的证明。</li>
+<li><code>Even 0</code> 展开是 <code>∃ k, 0 = 2 * k</code>。要证它，得<span class="hi">交出两样东西</span>：一个具体的 <img class="eqi" src="assets/eqi-208.svg" alt="公式">，以及「等式成立」的证明。</li>
 <li><code>⟨0, rfl⟩</code> 就是这份打包：<code>0</code> 是见证，<code>rfl</code> 证明 <code>0 = 2 * 0</code>（因为 <code>2 * 0</code> 计算出来就是 <code>0</code>）。</li>
 <li>尖括号 <code>⟨ ⟩</code> 是匿名构造子的写法，在这里对应「存在」的引入规则。</li>
 <p>同理，任何偶数都能由它的见证造出来：</p>
 </ul>
 <pre data-lang="lean"><code><span class="k">theorem</span> even_two_mul (k : <span class="t">Nat</span>) : <span class="t">Even</span> (<span class="n">2</span> * k) := ⟨k, <span class="k">rfl</span>⟩</code></pre>
 <ul>
-<li>这个定理的陈述里带参数 <code>(k : Nat)</code>，意思是「对任意 <img class="eqi" src="assets/eqi-205.svg" alt="公式">」。</li>
+<li>这个定理的陈述里带参数 <code>(k : Nat)</code>，意思是「对任意 <img class="eqi" src="assets/eqi-209.svg" alt="公式">」。</li>
 <li>证明依然是打包：见证就是 <code>k</code> 自己，等式 <code>2 * k = 2 * k</code> 由 <code>rfl</code> 完成。</li>
 <li>读法上，<span class="hi">这条引理几乎是把定义念了一遍</span>。形式化证明里有大量这种「把定义念一遍」的步骤，它们是后面所有推理的落脚点。</li>
 </ul>
@@ -87,8 +87,27 @@
 </ul>
 <aside class="note warn"><b>别看最后一行，看第一处</b><p>报错会级联：第一条错误往往才是根因，后面的都是它的连锁反应。修完第一条再重新编译，别一口气改五处。</p></aside>
 <p>骨架清楚了，从下一章开始正面进攻。</p>
+<h2>读真实代码的三个工具</h2>
+<p>真实项目里的写法比教程更省字，看懂它们需要三个小知识。</p>
+<p><strong>隐式参数</strong>。类型参数常写成花括号，由 Lean 自己推断：</p>
+<pre data-lang="lean"><code><span class="k">theorem</span> foo {α : <span class="t">Type</span>} (x : α) : x = x := <span class="k">rfl</span></code></pre>
+<ul>
+<li><code>{α : Type}</code> 是隐式参数，调用 <code>foo 3</code> 时不用写 <code>α</code>。</li>
+<li>想显式指定就加 <code>@</code>：<code>@foo Nat 3</code>——<span class="hi">读源码时看到 <code>@</code> 就知道是在关掉推断</span>。</li>
+<p><strong>局部变量与命名空间</strong>。文件开头常见：</p>
+</ul>
+<pre data-lang="lean"><code><span class="k">namespace</span> <span class="t">IrrationalTwo</span>
+<span class="k">variable</span> (n : <span class="t">Nat</span>)</code></pre>
+<ul>
+<li><code>namespace</code> 只是给名字加前缀，<code>IrrationalTwo.foo</code> 可以简写成 <code>foo</code>。</li>
+<li><code>variable</code> 声明「本文件后面默认有这些参数」，<span class="hi">不代表已经假设成立</span>。</li>
+<p><strong>三个查询命令</strong>。读代码时随手用：</p>
+<li><code>#check foo</code>：看类型，最快弄清「这个东西是什么」。</li>
+<li><code>#print foo</code>：看定义或证明的完整内容。</li>
+<li><code>#print axioms foo</code>：看它依赖哪些公理（第 10 章细讲）。</li>
+</ul>
 </article>
-<nav class="pager"><a href="07-notation.html">← 构造子与记号：把「设」和「取」翻译成机制</a><a href="09-trust.html">证明为什么可信：三条标准与三条公理 →</a></nav>
+<nav class="pager"><a href="08-inductive.html">← 归纳类型与递归：类型是怎么被定义出来的</a><a href="10-trust.html">证明为什么可信：三条标准与三条公理 →</a></nav>
 </main>
 </div>
 <script src="assets/site.js"></script>

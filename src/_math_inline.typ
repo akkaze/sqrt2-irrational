@@ -403,6 +403,14 @@ $ x $
 #pagebreak()
 $ x $
 #pagebreak()
+$ 0 $
+#pagebreak()
+$ n+1 $
+#pagebreak()
+$ x $
+#pagebreak()
+$ a = a $
+#pagebreak()
 $ k $
 #pagebreak()
 $ n = 2k $

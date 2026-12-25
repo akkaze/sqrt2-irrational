@@ -15,7 +15,7 @@
   <div class="sub">Lean 4 证明 · 循序渐进的教程</div>
   <div class="quote">「数学存于万物之中。」<span class="who">毕达哥拉斯</span></div>
   <button class="navbtn" type="button" aria-expanded="false">目录 ▾</button>
-  <div class="navbody"><div class="grp">上篇 · 基础</div><ol><li><a class="" href="index.html">√2 是无理数</a></li><li><a class="" href="01-curry-howard.html">类型即命题：先弄懂这门语言的底层约定</a></li><li><a class="" href="02-types.html">Pi 与 Sigma：依赖类型的两大构造</a></li><li><a class="" href="03-tactics.html">形式化证明与策略：把大目标拆成小目标</a></li><li><a class="" href="04-tactics-basic.html">拆与收：七个基本招式</a></li><li><a class="" href="05-tactics-structure.html">构造与判定：另外六个</a></li><li><a class="" href="06-mathlib.html">Mathlib 生态写法：rcases 与 rintro</a></li><li><a class="" href="07-notation.html">构造子与记号：把「设」和「取」翻译成机制</a></li><li><a class="" href="08-lean-basics.html">先认清一段 Lean 代码的骨架</a></li><li><a class="on" href="09-trust.html">证明为什么可信：三条标准与三条公理</a></li></ol><div class="grp">下篇 · 应用</div><ol><li><a class="" href="10-goal.html">把「无理」翻译成一个方程</a></li><li><a class="" href="11-def.html">用「存在」工作：构造与解构</a></li><li><a class="" href="12-parity.html">非奇即偶：第一个归纳证明</a></li><li><a class="" href="13-exclusive.html">奇偶互斥：一条不等式就够</a></li><li><a class="" href="14-square.html">平方不改变奇偶</a></li><li><a class="" href="15-key.html">关键的一步：平方是偶数，底数就是偶数</a></li><li><a class="" href="16-descent.html">无限递降：为什么「更小的解」不可能存在</a></li><li><a class="" href="17-theorem.html">主定理：把引理接起来</a></li><li><a class="" href="18-map.html">回头看：整条链路与用到的招式</a></li><li><a class="" href="19-verify.html">自己验证：跑一遍，然后把它改坏</a></li></ol>
+  <div class="navbody"><div class="grp">上篇 · 基础</div><ol><li><a class="" href="index.html">√2 是无理数</a></li><li><a class="" href="01-curry-howard.html">类型即命题：先弄懂这门语言的底层约定</a></li><li><a class="" href="02-types.html">Pi 与 Sigma：依赖类型的两大构造</a></li><li><a class="" href="03-tactics.html">形式化证明与策略：把大目标拆成小目标</a></li><li><a class="" href="04-tactics-basic.html">拆与收：七个基本招式</a></li><li><a class="" href="05-tactics-structure.html">构造与判定：另外六个</a></li><li><a class="" href="06-mathlib.html">Mathlib 生态写法：rcases 与 rintro</a></li><li><a class="" href="07-notation.html">构造子与记号：把「设」和「取」翻译成机制</a></li><li><a class="" href="08-inductive.html">归纳类型与递归：类型是怎么被定义出来的</a></li><li><a class="" href="09-lean-basics.html">先认清一段 Lean 代码的骨架</a></li><li><a class="on" href="10-trust.html">证明为什么可信：三条标准与三条公理</a></li></ol><div class="grp">下篇 · 应用</div><ol><li><a class="" href="11-goal.html">把「无理」翻译成一个方程</a></li><li><a class="" href="12-def.html">用「存在」工作：构造与解构</a></li><li><a class="" href="13-parity.html">非奇即偶：第一个归纳证明</a></li><li><a class="" href="14-exclusive.html">奇偶互斥：一条不等式就够</a></li><li><a class="" href="15-square.html">平方不改变奇偶</a></li><li><a class="" href="16-key.html">关键的一步：平方是偶数，底数就是偶数</a></li><li><a class="" href="17-descent.html">无限递降：为什么「更小的解」不可能存在</a></li><li><a class="" href="18-theorem.html">主定理：把引理接起来</a></li><li><a class="" href="19-map.html">回头看：整条链路与用到的招式</a></li><li><a class="" href="20-verify.html">自己验证：跑一遍，然后把它改坏</a></li></ol>
   <div class="foot">
     <a href="https://github.com/akkaze/sqrt2-irrational">源代码</a><br>
     <a href="https://github.com/akkaze/sqrt2-irrational#readme">如何运行</a>
@@ -30,9 +30,9 @@
 <p>一个形式化证明要经得起追问，得同时满足四件事：</p>
 <figure><img src="assets/fig-13.svg" alt="信任链的四环：定义清楚、引理逐个通过、陈述对上命题、公理清单干净" loading="lazy"><figcaption>信任链的四环：定义清楚、引理逐个通过、陈述对上命题、公理清单干净</figcaption></figure>
 <ul>
-<li><strong>定义清楚</strong>：<code>Even</code> 就是「存在 <img class="eqi" src="assets/eqi-206.svg" alt="公式"> 使 <img class="eqi" src="assets/eqi-207.svg" alt="公式">」，不是别的东西。</li>
+<li><strong>定义清楚</strong>：<code>Even</code> 就是「存在 <img class="eqi" src="assets/eqi-210.svg" alt="公式"> 使 <img class="eqi" src="assets/eqi-211.svg" alt="公式">」，不是别的东西。</li>
 <li><strong>引理逐个通过</strong>：没有一段代码被跳过，每条 <code>have</code> 都真的被内核检查过。</li>
-<li><strong>陈述对上命题</strong>：主定理的类型就是「对任意 <img class="eqi" src="assets/eqi-208.svg" alt="公式">，<img class="eqi" src="assets/eqi-209.svg" alt="公式"> 时 <img class="eqi" src="assets/eqi-210.svg" alt="公式">」，不是它的弱化版。</li>
+<li><strong>陈述对上命题</strong>：主定理的类型就是「对任意 <img class="eqi" src="assets/eqi-212.svg" alt="公式">，<img class="eqi" src="assets/eqi-213.svg" alt="公式"> 时 <img class="eqi" src="assets/eqi-214.svg" alt="公式">」，不是它的弱化版。</li>
 <li><strong>公理清单干净</strong>：最后只剩三条标准公理，没有 <code>sorry</code>，没有自己 <code>axiom</code> 出来的东西。</li>
 <p>四环里任何一环断了，整条链就不可信：<span class="hi">一条 <code>sorry</code> 就能让主定理变成一句空话</span>。</p>
 </ul>
@@ -41,11 +41,11 @@
 <ul>
 <li><code>sorry</code> 是最危险的一种：<span class="hi">它让任何命题都能「证明」</span>，编译器只会给一条警告，不会阻止你。</li>
 <li>自定义 <code>axiom</code> 同样危险，而且更隐蔽——它看起来像一条定理，实际是凭空假设。</li>
-<li>第三条最容易被忽略：如果 <code>Even</code> 被定义成「<img class="eqi" src="assets/eqi-211.svg" alt="公式"> 是偶数或 <img class="eqi" src="assets/eqi-212.svg" alt="公式">」，那后面所有证明都白做了。</li>
+<li>第三条最容易被忽略：如果 <code>Even</code> 被定义成「<img class="eqi" src="assets/eqi-215.svg" alt="公式"> 是偶数或 <img class="eqi" src="assets/eqi-216.svg" alt="公式">」，那后面所有证明都白做了。</li>
 </ul>
 <h2>三条标准公理</h2>
 <p>Lean 的内核自带三条公理。它们不是这个项目引入的，而是整个生态公认的底座：</p>
-<table><thead><tr><th>公理</th><th>说的是什么</th><th>为什么需要它</th></tr></thead><tbody><tr><td><code>propext</code></td><td>两个等价命题可以互相替换</td><td>让「<img class="eqi" src="assets/eqi-213.svg" alt="公式">」能当作「<img class="eqi" src="assets/eqi-214.svg" alt="公式"> 就是 <img class="eqi" src="assets/eqi-215.svg" alt="公式">」使用</td></tr><tr><td><code>Classical.choice</code></td><td>从「存在」可以取出一个具体的值</td><td>排中律与经典推理的基础</td></tr><tr><td><code>Quot.sound</code></td><td>商类型里等价的元素相等</td><td>定义整数、有理数这类商结构时需要</td></tr></tbody></table>
+<table><thead><tr><th>公理</th><th>说的是什么</th><th>为什么需要它</th></tr></thead><tbody><tr><td><code>propext</code></td><td>两个等价命题可以互相替换</td><td>让「<img class="eqi" src="assets/eqi-217.svg" alt="公式">」能当作「<img class="eqi" src="assets/eqi-218.svg" alt="公式"> 就是 <img class="eqi" src="assets/eqi-219.svg" alt="公式">」使用</td></tr><tr><td><code>Classical.choice</code></td><td>从「存在」可以取出一个具体的值</td><td>排中律与经典推理的基础</td></tr><tr><td><code>Quot.sound</code></td><td>商类型里等价的元素相等</td><td>定义整数、有理数这类商结构时需要</td></tr></tbody></table>
 <ul>
 <li>这三条在 Lean 社区里被视为<span class="hi">标准配置</span>：几乎所有项目都依赖它们，不用特意声明。</li>
 <li>它们不破坏一致性：Lean 的元理论保证了加入这三条之后仍然不会推出矛盾。</li>
@@ -73,8 +73,8 @@
 <h2>什么叫「定义清楚」</h2>
 <p>定义清楚不是一句口号，它有三个可操作的要求：</p>
 <ol>
-<li><strong>与纸面定义逐字对应</strong>。<code>Even n := ∃ k, n = 2 * k</code> 就是「<img class="eqi" src="assets/eqi-216.svg" alt="公式"> 是偶数」的标准定义，不多不少。</li>
-<li><strong>陈述里没有隐藏前提</strong>。主定理写的是 <code>(hq : q ≠ 0)</code>，这就是分母非零的唯一要求；没有额外的「<img class="eqi" src="assets/eqi-217.svg" alt="公式"> 互质」之类被偷偷塞进去。</li>
+<li><strong>与纸面定义逐字对应</strong>。<code>Even n := ∃ k, n = 2 * k</code> 就是「<img class="eqi" src="assets/eqi-220.svg" alt="公式"> 是偶数」的标准定义，不多不少。</li>
+<li><strong>陈述里没有隐藏前提</strong>。主定理写的是 <code>(hq : q ≠ 0)</code>，这就是分母非零的唯一要求；没有额外的「<img class="eqi" src="assets/eqi-221.svg" alt="公式"> 互质」之类被偷偷塞进去。</li>
 <li><strong>每个名字都能追溯</strong>。<code>Even</code>、<code>Odd</code>、<code>no_square_is_twice_square</code> 全都能在文件里找到定义或证明，没有来历不明的黑盒。</li>
 </ol>
 <ul>
@@ -84,7 +84,7 @@
 <aside class="note"><b>一句话总结</b><p>可信 = 定义没走样 + 没有跳过任何一步 + 只依赖三条标准公理。前两条靠读代码，第三条靠 <code>#print axioms</code> 一行命令。</p></aside>
 <p>到这里应用篇就结束了。下一章回头看整条链路，最后一章动手把它改坏一次——那才是真正理解这些标准的方式。</p>
 </article>
-<nav class="pager"><a href="08-lean-basics.html">← 先认清一段 Lean 代码的骨架</a><a href="10-goal.html">把「无理」翻译成一个方程 →</a></nav>
+<nav class="pager"><a href="09-lean-basics.html">← 先认清一段 Lean 代码的骨架</a><a href="11-goal.html">把「无理」翻译成一个方程 →</a></nav>
 </main>
 </div>
 <script src="assets/site.js"></script>

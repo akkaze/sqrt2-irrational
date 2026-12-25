@@ -90,3 +90,33 @@ theorem even_mul_self {n : Nat} (h : Even n) : Even (n * n)
 :::
 
 骨架清楚了，从下一章开始正面进攻。
+
+## 读真实代码的三个工具
+
+真实项目里的写法比教程更省字，看懂它们需要三个小知识。
+
+**隐式参数**。类型参数常写成花括号，由 Lean 自己推断：
+
+```lean
+theorem foo {α : Type} (x : α) : x = x := rfl
+```
+
+- `{α : Type}` 是隐式参数，调用 `foo 3` 时不用写 `α`。
+- 想显式指定就加 `@`：`@foo Nat 3`——==读源码时看到 `@` 就知道是在关掉推断==。
+
+**局部变量与命名空间**。文件开头常见：
+
+```lean
+namespace IrrationalTwo
+variable (n : Nat)
+```
+
+- `namespace` 只是给名字加前缀，`IrrationalTwo.foo` 可以简写成 `foo`。
+- `variable` 声明「本文件后面默认有这些参数」，==不代表已经假设成立==。
+
+**三个查询命令**。读代码时随手用：
+
+- `#check foo`：看类型，最快弄清「这个东西是什么」。
+- `#print foo`：看定义或证明的完整内容。
+- `#print axioms foo`：看它依赖哪些公理（第 10 章细讲）。
+

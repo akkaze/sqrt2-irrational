@@ -15,7 +15,7 @@
   <div class="sub">Lean 4 证明 · 循序渐进的教程</div>
   <div class="quote">「数学存于万物之中。」<span class="who">毕达哥拉斯</span></div>
   <button class="navbtn" type="button" aria-expanded="false">目录 ▾</button>
-  <div class="navbody"><div class="grp">上篇 · 基础</div><ol><li><a class="" href="index.html">√2 是无理数</a></li><li><a class="" href="01-curry-howard.html">类型即命题：先弄懂这门语言的底层约定</a></li><li><a class="" href="02-types.html">Pi 与 Sigma：依赖类型的两大构造</a></li><li><a class="" href="03-tactics.html">形式化证明与策略：把大目标拆成小目标</a></li><li><a class="" href="04-tactics-basic.html">拆与收：七个基本招式</a></li><li><a class="" href="05-tactics-structure.html">构造与判定：另外六个</a></li><li><a class="" href="06-mathlib.html">Mathlib 生态写法：rcases 与 rintro</a></li><li><a class="" href="07-notation.html">构造子与记号：把「设」和「取」翻译成机制</a></li><li><a class="" href="08-lean-basics.html">先认清一段 Lean 代码的骨架</a></li><li><a class="" href="09-trust.html">证明为什么可信：三条标准与三条公理</a></li></ol><div class="grp">下篇 · 应用</div><ol><li><a class="on" href="10-goal.html">把「无理」翻译成一个方程</a></li><li><a class="" href="11-def.html">用「存在」工作：构造与解构</a></li><li><a class="" href="12-parity.html">非奇即偶：第一个归纳证明</a></li><li><a class="" href="13-exclusive.html">奇偶互斥：一条不等式就够</a></li><li><a class="" href="14-square.html">平方不改变奇偶</a></li><li><a class="" href="15-key.html">关键的一步：平方是偶数，底数就是偶数</a></li><li><a class="" href="16-descent.html">无限递降：为什么「更小的解」不可能存在</a></li><li><a class="" href="17-theorem.html">主定理：把引理接起来</a></li><li><a class="" href="18-map.html">回头看：整条链路与用到的招式</a></li><li><a class="" href="19-verify.html">自己验证：跑一遍，然后把它改坏</a></li></ol>
+  <div class="navbody"><div class="grp">上篇 · 基础</div><ol><li><a class="" href="index.html">√2 是无理数</a></li><li><a class="" href="01-curry-howard.html">类型即命题：先弄懂这门语言的底层约定</a></li><li><a class="" href="02-types.html">Pi 与 Sigma：依赖类型的两大构造</a></li><li><a class="" href="03-tactics.html">形式化证明与策略：把大目标拆成小目标</a></li><li><a class="" href="04-tactics-basic.html">拆与收：七个基本招式</a></li><li><a class="" href="05-tactics-structure.html">构造与判定：另外六个</a></li><li><a class="" href="06-mathlib.html">Mathlib 生态写法：rcases 与 rintro</a></li><li><a class="" href="07-notation.html">构造子与记号：把「设」和「取」翻译成机制</a></li><li><a class="" href="08-inductive.html">归纳类型与递归：类型是怎么被定义出来的</a></li><li><a class="" href="09-lean-basics.html">先认清一段 Lean 代码的骨架</a></li><li><a class="" href="10-trust.html">证明为什么可信：三条标准与三条公理</a></li></ol><div class="grp">下篇 · 应用</div><ol><li><a class="on" href="11-goal.html">把「无理」翻译成一个方程</a></li><li><a class="" href="12-def.html">用「存在」工作：构造与解构</a></li><li><a class="" href="13-parity.html">非奇即偶：第一个归纳证明</a></li><li><a class="" href="14-exclusive.html">奇偶互斥：一条不等式就够</a></li><li><a class="" href="15-square.html">平方不改变奇偶</a></li><li><a class="" href="16-key.html">关键的一步：平方是偶数，底数就是偶数</a></li><li><a class="" href="17-descent.html">无限递降：为什么「更小的解」不可能存在</a></li><li><a class="" href="18-theorem.html">主定理：把引理接起来</a></li><li><a class="" href="19-map.html">回头看：整条链路与用到的招式</a></li><li><a class="" href="20-verify.html">自己验证：跑一遍，然后把它改坏</a></li></ol>
   <div class="foot">
     <a href="https://github.com/akkaze/sqrt2-irrational">源代码</a><br>
     <a href="https://github.com/akkaze/sqrt2-irrational#readme">如何运行</a>
@@ -27,22 +27,22 @@
 <h1>把「无理」翻译成一个方程</h1>
 <p class="lede">接下来要证明的其实不是一句话，而是一个方程的不可解性。翻译做完，问题就变得可以动手了。</p>
 <h2>有理数是什么</h2>
-<p>「<img class="eqi" src="assets/eqi-218.svg" alt="公式"> 是无理数」这句话，先要落到定义上。<strong>有理数</strong>就是能写成两个整数之比的东西：</p>
+<p>「<img class="eqi" src="assets/eqi-222.svg" alt="公式"> 是无理数」这句话，先要落到定义上。<strong>有理数</strong>就是能写成两个整数之比的东西：</p>
 <p><div class="eqb"><img src="assets/eqb-1.svg" alt="公式"></div></p>
 <ul>
 <li>左边是我们想否定的命题。</li>
 <li>右边把「能写成比」展开成存在量词：<span class="hi">存在两个整数，分母不为零，且它们的平方等于 2</span>。</li>
-<li>这里的 <img class="eqi" src="assets/eqi-219.svg" alt="公式"> 都是自然数。用自然数而不是整数，是因为 <img class="eqi" src="assets/eqi-220.svg" alt="公式">，符号问题可以提前约掉，不影响结论。</li>
+<li>这里的 <img class="eqi" src="assets/eqi-223.svg" alt="公式"> 都是自然数。用自然数而不是整数，是因为 <img class="eqi" src="assets/eqi-224.svg" alt="公式">，符号问题可以提前约掉，不影响结论。</li>
 <p>所以「无理」就是上面那个存在命题的反面。证明一个否定命题，标准动作是<span class="hi">假设它成立，然后导出矛盾</span>。</p>
 </ul>
 <h2>两边平方，去掉分母</h2>
 <p>假设真的有这么一对数：</p>
 <p><div class="eqb"><img src="assets/eqb-2.svg" alt="公式"></div></p>
-<p>两边乘 <img class="eqi" src="assets/eqi-221.svg" alt="公式"> 就得到干净的多项式等式：</p>
+<p>两边乘 <img class="eqi" src="assets/eqi-225.svg" alt="公式"> 就得到干净的多项式等式：</p>
 <p><div class="eqb"><img src="assets/eqb-3.svg" alt="公式"></div></p>
 <ul>
 <li>这一步在纸上是「去分母」，在 Lean 里对应一条重写：把分数消掉，只留乘法。</li>
-<li><span class="hi"><img class="eqi" src="assets/eqi-222.svg" alt="公式"> 这条前提是必须的</span>，否则「分母为零」的比没有意义，整个论证会漏掉一个洞。</li>
+<li><span class="hi"><img class="eqi" src="assets/eqi-226.svg" alt="公式"> 这条前提是必须的</span>，否则「分母为零」的比没有意义，整个论证会漏掉一个洞。</li>
 <li>到了这一步，分数已经彻底消失，剩下的全是自然数的乘法等式。这正是我们想要的形态。</li>
 </ul>
 <h2>六步骨架</h2>
@@ -60,7 +60,7 @@
 <figure><img src="assets/fig-5.svg" alt="同一句话的三种说法：自然语言、公式、代码" loading="lazy"><figcaption>同一句话的三种说法：自然语言、公式、代码</figcaption></figure>
 <ul>
 <li>自然语言负责<strong>意思</strong>：平方是偶数，底数也是偶数。</li>
-<li>公式负责<strong>精确</strong>：<img class="eqi" src="assets/eqi-223.svg" alt="公式"> 能被 2 整除，则 <img class="eqi" src="assets/eqi-224.svg" alt="公式"> 能被 2 整除。</li>
+<li>公式负责<strong>精确</strong>：<img class="eqi" src="assets/eqi-227.svg" alt="公式"> 能被 2 整除，则 <img class="eqi" src="assets/eqi-228.svg" alt="公式"> 能被 2 整除。</li>
 <li>代码负责<strong>可检查</strong>：一个具体的引理 <code>even_of_mul_self_even</code>。</li>
 <p>三者必须严丝合缝。如果代码和公式对不上，多半是定义写错了；如果公式和自然语言对不上，多半是自然语言里藏了没说出口的条件。</p>
 </ul>
@@ -68,11 +68,11 @@
 <p>把上面的翻译直接写成 Lean 命题，就是我们要证的东西：</p>
 <pre data-lang="lean"><code><span class="k">theorem</span> sqrt_two_irrational (p q : <span class="t">Nat</span>) (hq : q ≠ <span class="n">0</span>) : p * p ≠ <span class="n">2</span> * (q * q)</code></pre>
 <ul>
-<li>它是一句<span class="hi">全称否定</span>：对任意 <img class="eqi" src="assets/eqi-225.svg" alt="公式">，只要 <img class="eqi" src="assets/eqi-226.svg" alt="公式">，<img class="eqi" src="assets/eqi-227.svg" alt="公式">。</li>
-<li>换个等价说法会更直观：「不存在 <img class="eqi" src="assets/eqi-228.svg" alt="公式"> 使 <img class="eqi" src="assets/eqi-229.svg" alt="公式"> 且 <img class="eqi" src="assets/eqi-230.svg" alt="公式">」。两者在逻辑上互通，前者写起来更好用。</li>
+<li>它是一句<span class="hi">全称否定</span>：对任意 <img class="eqi" src="assets/eqi-229.svg" alt="公式">，只要 <img class="eqi" src="assets/eqi-230.svg" alt="公式">，<img class="eqi" src="assets/eqi-231.svg" alt="公式">。</li>
+<li>换个等价说法会更直观：「不存在 <img class="eqi" src="assets/eqi-232.svg" alt="公式"> 使 <img class="eqi" src="assets/eqi-233.svg" alt="公式"> 且 <img class="eqi" src="assets/eqi-234.svg" alt="公式">」。两者在逻辑上互通，前者写起来更好用。</li>
 <li>这条陈述里没有任何「实数」「根号」「无穷」——<span class="hi">全部对象都是自然数</span>。这是形式化时最重要的简化：把概念问题变成算术问题。</li>
 </ul>
-<aside class="note"><b>为什么不用「既约分数」</b><p>教科书的证明常从「设 <img class="eqi" src="assets/eqi-231.svg" alt="公式"> 已既约」出发，然后说「<img class="eqi" src="assets/eqi-232.svg" alt="公式"> 都是偶数，与既约矛盾」。这条路线要么引入最大公约数，要么先证「任何分数都能约到既约」。我们走的是另一条等价路线：<strong>不要求既约，改证「更小的解不存在」</strong>。省掉 gcd 的一整套引理，只多用一次归纳。</p></aside>
+<aside class="note"><b>为什么不用「既约分数」</b><p>教科书的证明常从「设 <img class="eqi" src="assets/eqi-235.svg" alt="公式"> 已既约」出发，然后说「<img class="eqi" src="assets/eqi-236.svg" alt="公式"> 都是偶数，与既约矛盾」。这条路线要么引入最大公约数，要么先证「任何分数都能约到既约」。我们走的是另一条等价路线：<strong>不要求既约，改证「更小的解不存在」</strong>。省掉 gcd 的一整套引理，只多用一次归纳。</p></aside>
 <h2>剩下的工作清单</h2>
 <p>到这里，问题已经拆成四件独立的事：</p>
 <ol>
@@ -83,7 +83,7 @@
 <p>前三件各自都不难，难的是让它们在对的形式下互相咬合。这就是接下来几章的内容。</p>
 </ol>
 </article>
-<nav class="pager"><a href="09-trust.html">← 证明为什么可信：三条标准与三条公理</a><a href="11-def.html">用「存在」工作：构造与解构 →</a></nav>
+<nav class="pager"><a href="10-trust.html">← 证明为什么可信：三条标准与三条公理</a><a href="12-def.html">用「存在」工作：构造与解构 →</a></nav>
 </main>
 </div>
 <script src="assets/site.js"></script>

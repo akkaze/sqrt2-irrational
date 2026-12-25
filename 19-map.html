@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>回头看：整条链路与用到的招式 · √2 是无理数</title>
+<meta name="description" content="用 Lean 4 逐步证明 √2 不是有理数的中文教程。">
+<link rel="stylesheet" href="assets/site.css?v=20261225b">
+</head>
+<body>
+<div id="bar"></div>
+<div class="wrap">
+<nav class="side">
+  <a class="brand" href="index.html">√2 是无理数</a>
+  <div class="sub">Lean 4 证明 · 循序渐进的教程</div>
+  <div class="quote">「数学存于万物之中。」<span class="who">毕达哥拉斯</span></div>
+  <button class="navbtn" type="button" aria-expanded="false">目录 ▾</button>
+  <div class="navbody"><div class="grp">上篇 · 基础</div><ol><li><a class="" href="index.html">√2 是无理数</a></li><li><a class="" href="01-curry-howard.html">类型即命题：先弄懂这门语言的底层约定</a></li><li><a class="" href="02-types.html">Pi 与 Sigma：依赖类型的两大构造</a></li><li><a class="" href="03-tactics.html">形式化证明与策略：把大目标拆成小目标</a></li><li><a class="" href="04-tactics-basic.html">拆与收：七个基本招式</a></li><li><a class="" href="05-tactics-structure.html">构造与判定：另外六个</a></li><li><a class="" href="06-mathlib.html">Mathlib 生态写法：rcases 与 rintro</a></li><li><a class="" href="07-notation.html">构造子与记号：把「设」和「取」翻译成机制</a></li><li><a class="" href="08-inductive.html">归纳类型与递归：类型是怎么被定义出来的</a></li><li><a class="" href="09-lean-basics.html">先认清一段 Lean 代码的骨架</a></li><li><a class="" href="10-trust.html">证明为什么可信：三条标准与三条公理</a></li></ol><div class="grp">下篇 · 应用</div><ol><li><a class="" href="11-goal.html">把「无理」翻译成一个方程</a></li><li><a class="" href="12-def.html">用「存在」工作：构造与解构</a></li><li><a class="" href="13-parity.html">非奇即偶：第一个归纳证明</a></li><li><a class="" href="14-exclusive.html">奇偶互斥：一条不等式就够</a></li><li><a class="" href="15-square.html">平方不改变奇偶</a></li><li><a class="" href="16-key.html">关键的一步：平方是偶数，底数就是偶数</a></li><li><a class="" href="17-descent.html">无限递降：为什么「更小的解」不可能存在</a></li><li><a class="" href="18-theorem.html">主定理：把引理接起来</a></li><li><a class="on" href="19-map.html">回头看：整条链路与用到的招式</a></li><li><a class="" href="20-verify.html">自己验证：跑一遍，然后把它改坏</a></li></ol>
+  <div class="foot">
+    <a href="https://github.com/akkaze/sqrt2-irrational">源代码</a><br>
+    <a href="https://github.com/akkaze/sqrt2-irrational#readme">如何运行</a>
+  </div>
+  </div>
+</nav>
+<main>
+<article>
+<h1>回头看：整条链路与用到的招式</h1>
+<p class="lede">把走过的路重走一遍，这次只看骨架。</p>
+<h2>一句话版本</h2>
+<p>证明的全部内容是：<span class="hi">假设 <img class="eqi" src="assets/eqi-370.svg" alt="公式">，一步步造出更小的解，直到无法继续</span>。</p>
+<ul>
+<li>用到的数学：奇偶性、一次分类讨论、一次强归纳。</li>
+<li>用到的工具：存在量词的拆装、乘法重写、线性算术判定。</li>
+<li>没有用到：最大公约数、质因数分解、实数理论。</li>
+</ul>
+<h2>链条</h2>
+<p>从底到顶一共七层：</p>
+<ol>
+<li><strong>定义</strong>：<img class="eqi" src="assets/eqi-371.svg" alt="公式">、<img class="eqi" src="assets/eqi-372.svg" alt="公式"> 写成存在量词。</li>
+<li><strong>分类</strong>：任何自然数非偶即奇。</li>
+<li><strong>互斥</strong>：不可能同时是两种。</li>
+<li><strong>守恒</strong>：奇数的平方仍奇。</li>
+<li><strong>关键</strong>：平方偶 ⇒ 底数偶。</li>
+<li><strong>核心</strong>：等式 <img class="eqi" src="assets/eqi-373.svg" alt="公式"> 只有平凡解。</li>
+<li><strong>主定理</strong>：<img class="eqi" src="assets/eqi-374.svg" alt="公式"> 不是有理数。</li>
+<p><span class="hi">每一层只依赖它下面那层</span>，没有跨层引用。这是好证明的共同特征：结构清楚，替换任意一层都不影响其他部分。</p>
+</ol>
+<h2>招式表</h2>
+<table><thead><tr><th>招式</th><th>做什么</th><th>在哪一章出场</th><th>属于哪类动作</th></tr></thead><tbody><tr><td><code>intro</code></td><td>把前提搬进假设区</td><td>主定理</td><td>搬前提</td></tr><tr><td><code>obtain</code></td><td>拆开存在量词或序对</td><td>递降、奇偶</td><td>搬前提</td></tr><tr><td><code>rcases</code></td><td>按情形分类</td><td>关键引理</td><td>搬前提</td></tr><tr><td><code>refine</code></td><td>先造结构，留洞后补</td><td>平方守恒</td><td>改目标</td></tr><tr><td><code>rw</code></td><td>按等式重写目标或假设</td><td>全程</td><td>改目标</td></tr><tr><td><code>simp</code></td><td>用一组引理批量重写</td><td>平方守恒</td><td>改目标</td></tr><tr><td><code>exact</code></td><td>直接闭合目标</td><td>全程</td><td>收尾</td></tr><tr><td><code>rfl</code></td><td>闭合定义相等的目标</td><td>各处基例</td><td>收尾</td></tr><tr><td><code>decide</code></td><td>判定具体的可计算命题</td><td>约去因子</td><td>收尾</td></tr><tr><td><code>omega</code></td><td>判定线性算术矛盾</td><td>互斥、递降</td><td>收尾</td></tr><tr><td><code>exfalso</code></td><td>把目标换成 <code>False</code></td><td>递降</td><td>改目标</td></tr><tr><td><code>by_cases</code></td><td>分两种情形讨论</td><td>递降</td><td>改目标</td></tr></tbody></table>
+<ul>
+<li>注意表的最后三列：<span class="hi">绝大多数招式都在「搬前提」和「改目标」，真正判定的只有少数</span>。</li>
+<li>这也是形式化证明的常态：写起来像是在整理信息，而不是在算。</li>
+</ul>
+<h2>三个反复出现的模式</h2>
+<p><strong>模式一：拆开—代入—重装</strong>。几乎所有引理都是这个三步：把假设里的存在拆开，把见证代进目标，再把结果重新包装成需要的形状。</p>
+<p><strong>模式二：分类要配互斥</strong>。每次说「分两种情形」，都得确认两种情形不重叠。少这一步，证明会留下一个隐蔽的漏洞。</p>
+<p><strong>模式三：矛盾用来关死路</strong>。当某条分支不可能成立时，不必硬证结论，直接造矛盾，再用空类型收尾即可。</p>
+<aside class="note"><b>一个反直觉的收获</b><p>这套证明里最难的部分不是数学，而是<strong>把「显然」写清楚</strong>：<img class="eqi" src="assets/eqi-375.svg" alt="公式"> 要几步重写，<img class="eqi" src="assets/eqi-376.svg" alt="公式"> 可以约去要先证明 <img class="eqi" src="assets/eqi-377.svg" alt="公式">。形式化的价值正在于此——它逼你把省略的每一处都补上。</p></aside>
+<h2>证明结构词汇 ↔ 策略</h2>
+<p>读论文时的常见说法，与 Lean 里的对应关系：</p>
+<table><thead><tr><th>纸面结构词汇</th><th>Lean 对应</th></tr></thead><tbody><tr><td>「不妨设」</td><td><code>obtain</code> / <code>rcases</code></td></tr><tr><td>「分两种情形」</td><td><code>cases</code> / <code>rcases</code></td></tr><tr><td>「由归纳假设」</td><td><code>induction ... with</code> 的递归分支</td></tr><tr><td>「记 <img class="eqi" src="assets/eqi-378.svg" alt="公式">」</td><td><code>have ha : x = 2 * a := ...</code></td></tr><tr><td>「于是」</td><td><code>calc</code> 的下一行</td></tr><tr><td>「显然」</td><td><code>rfl</code> / <code>decide</code> / <code>omega</code></td></tr><tr><td>「矛盾」</td><td><code>absurd</code> / <code>exfalso</code> / <code>.elim</code></td></tr><tr><td>「这就完成了证明」</td><td><code>exact</code></td></tr></tbody></table>
+<ul>
+<li>这张表最好反过来用：<span class="hi">写证明时先想「这句话怎么说」，再找对应的策略</span>。</li>
+</ul>
+<h2>Nat 引理 ↔ 纸面说法</h2>
+<p>本项目用到的算术引理，都在 <code>Nat</code> 命名空间下：</p>
+<table><thead><tr><th>引理</th><th>数学内容</th><th>纸面词汇</th></tr></thead><tbody><tr><td><code>Nat.mul_assoc</code></td><td><img class="eqi" src="assets/eqi-379.svg" alt="公式"></td><td>「打开 / 收拢括号」</td></tr><tr><td><code>Nat.mul_comm</code></td><td><img class="eqi" src="assets/eqi-380.svg" alt="公式"></td><td>「交换」</td></tr><tr><td><code>Nat.mul_add</code></td><td><img class="eqi" src="assets/eqi-381.svg" alt="公式"></td><td>「提公因子」</td></tr><tr><td><code>Nat.mul_left_cancel</code></td><td>若 <img class="eqi" src="assets/eqi-382.svg" alt="公式"> 且 <img class="eqi" src="assets/eqi-383.svg" alt="公式">，则 <img class="eqi" src="assets/eqi-384.svg" alt="公式"></td><td>「约去」</td></tr><tr><td><code>Nat.eq_zero_of_mul_eq_zero</code></td><td>若 <img class="eqi" src="assets/eqi-385.svg" alt="公式">，则 <img class="eqi" src="assets/eqi-386.svg" alt="公式"> 或 <img class="eqi" src="assets/eqi-387.svg" alt="公式"></td><td>「乘为零」</td></tr><tr><td><code>Nat.mul_right_cancel</code></td><td>同上，右侧约去</td><td>「两边除以」</td></tr></tbody></table>
+<ul>
+<li>六条引理撑起了全部代数变形，<span class="hi">没有一条需要自己证</span>。</li>
+<li>用到它们的地方都集中在第 14、16 章，可以对照着读。</li>
+</ul>
+<h2>每个策略的纸面说法</h2>
+<p>回头看时最有用的一张表：写证明卡住的时候，先想「这句话在纸上会怎么说」，再去找对应的策略。</p>
+<table><thead><tr><th>策略</th><th>纸面说法</th><th>在本项目出现的位置</th></tr></thead><tbody><tr><td><code>intro</code></td><td>「设……」「任取……」「反证：假设……」</td><td>主定理、递降</td></tr><tr><td><code>obtain</code></td><td>「设 <img class="eqi" src="assets/eqi-388.svg" alt="公式">」「取出它的商」</td><td>奇偶、平方守恒</td></tr><tr><td><code>rw</code></td><td>「代入」「由……改写」「即」</td><td>全程</td></tr><tr><td><code>rfl</code></td><td>「两边显然相等」</td><td>各基例</td></tr><tr><td><code>exact</code></td><td>「由……即得」「正是所证」</td><td>全程</td></tr><tr><td><code>refine</code></td><td>「取 <img class="eqi" src="assets/eqi-389.svg" alt="公式">，余下验证等式」</td><td>平方守恒</td></tr><tr><td><code>have</code></td><td>「先证一个辅助结论」</td><td>递降</td></tr><tr><td><code>calc</code></td><td>「于是 <img class="eqi" src="assets/eqi-390.svg" alt="公式">」</td><td>备选写法</td></tr><tr><td><code>decide</code></td><td>「显然 <img class="eqi" src="assets/eqi-391.svg" alt="公式">」</td><td>约去因子</td></tr><tr><td><code>omega</code></td><td>「简单计算可得」「显然矛盾」</td><td>互斥、递降</td></tr><tr><td><code>absurd</code></td><td>「与……矛盾」</td><td>关键引理（<code>.elim</code>）</td></tr><tr><td><code>exfalso</code></td><td>「只要能推出矛盾就够了」</td><td>递降</td></tr></tbody></table>
+<ul>
+<li>这张表可以倒着用：读到论文里一句「显然」，就想它对应哪个策略——<span class="hi">多数「显然」都能落到 <code>rfl</code>、<code>decide</code> 或 <code>omega</code></span>。</li>
+<li>落在表外的「显然」，通常意味着真的要证一步引理。</li>
+<p>最后一步：自己跑一遍，看看它是不是真的成立。</p>
+</ul>
+</article>
+<nav class="pager"><a href="18-theorem.html">← 主定理：把引理接起来</a><a href="20-verify.html">自己验证：跑一遍，然后把它改坏 →</a></nav>
+</main>
+</div>
+<script src="assets/site.js"></script>
+</body>
+</html>
