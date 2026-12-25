@@ -9,6 +9,7 @@
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
+body.nav-open{overflow:hidden}
 body{
   margin:0;background:var(--bg);color:var(--ink);
   font-family:var(--serif);
@@ -67,6 +68,7 @@ h3{
   font-family:var(--sans);font-weight:600;font-size:17px;line-height:1.6;
   margin:28px 0 8px;color:#2b5d8a;
 }
+h2,h3{scroll-margin-top:20px}
 p{margin:0 0 15px}
 p.lede{font-family:var(--fangsong);color:#4a5a6a;font-size:17.5px;line-height:1.8;margin:-2px 0 30px}
 ul,ol{margin:0 0 16px;padding-left:22px}
@@ -174,7 +176,6 @@ h3.subgrp{font-size:13px;color:#5b7186;font-weight:600;letter-spacing:.05em;marg
     border-radius:4px;cursor:pointer;
   }
   nav.side .navbody{display:none}
-  nav.side.open .navbody{display:block;max-height:58vh;overflow-y:auto;margin-top:8px}
   nav.side ol{display:flex;flex-wrap:wrap;gap:2px 4px;font-size:13px}
   nav.side li a{padding:3px 8px;border-left:0;border-radius:3px}
   nav.side .grp{flex:0 0 100%;margin:8px 0 2px}
@@ -207,4 +208,47 @@ h3.subgrp{font-size:13px;color:#5b7186;font-weight:600;letter-spacing:.05em;marg
 .navbody ol li a{display:block;padding:4px 8px;margin-left:-10px;padding-left:10px;font-size:13px;line-height:1.45;color:#3f4c5c;text-decoration:none;border-left:2px solid transparent;border-radius:0 4px 4px 0}
 .navbody ol li a:hover{background:#f2f6fb;color:#1f4e79}
 .navbody ol li a.on{background:#eaf1fa;color:#1f4e79;font-weight:600;border-left-color:#2e74b5}
-@media (max-width:900px){.navbody ol li a{font-size:14px;padding:6px 10px}}
+
+/* 章内小节 */
+.pgrow{display:flex;align-items:center;gap:2px}
+.navbody .pgrow a{flex:1;min-width:0;margin-left:0;padding-left:10px}
+.pgrow .caret{
+  flex:0 0 auto;width:18px;height:20px;padding:0;border:0;background:none;
+  color:#a3b0be;font-size:9px;line-height:1;cursor:pointer;
+}
+.pgrow .caret::before{content:"▸";display:inline-block;transition:transform .15s}
+.pg.has-sub.open>.pgrow .caret::before{transform:rotate(90deg)}
+.pgrow .caret:hover{color:#2e74b5}
+.pg>ol.subs{display:none;margin:0 0 4px 12px;padding:0 0 0 8px;border-left:1px solid #e6edf4}
+.pg.open>ol.subs{display:block}
+.pg>ol.subs li a{
+  margin-left:0;padding:3px 8px;font-size:12.4px;line-height:1.5;
+  color:#65758a;border-left:0;border-radius:3px;
+}
+.pg>ol.subs li.lv3 a{padding-left:18px;font-size:12px;color:#7b8a9c}
+.pg>ol.subs li.lv3 a::before{content:"· ";color:#b8c4d1}
+.pg>ol.subs li a:hover{background:#f2f6fb;color:#1f4e79}
+
+/* 手机端：目录按钮调出抽屉 */
+.drawer-head{display:none}
+#navmask{display:none;position:fixed;inset:0;background:rgba(18,34,50,.42);z-index:29}
+#navmask.on{display:block}
+@media (max-width:900px){
+  .navbody ol li a{font-size:14px;padding:6px 10px}
+  .drawer-head{display:flex;align-items:center;justify-content:space-between;font-family:var(--sans);
+    font-size:13px;font-weight:700;letter-spacing:.06em;color:var(--primary);
+    padding:2px 2px 10px;margin-bottom:6px;border-bottom:1px solid var(--line)}
+  .drawer-close{border:0;background:none;font-size:22px;line-height:1;color:#8a99a8;padding:0 4px;cursor:pointer}
+  nav.side .navbody{
+    display:block;position:fixed;top:0;left:0;bottom:0;width:min(86vw,340px);
+    max-height:none;margin:0;padding:16px 14px 40px;background:#fff;
+    border-right:1px solid var(--line);box-shadow:0 0 28px rgba(20,40,60,.16);
+    overflow-y:auto;transform:translateX(-104%);transition:transform .22s ease;z-index:30;
+  }
+  nav.side{backdrop-filter:none}
+  nav.side.open .navbody{transform:none}
+  nav.side ol{display:block}
+  nav.side .grp{flex:0 0 auto;margin:14px 0 4px}
+  .pg>ol.subs li a{font-size:13px;padding:5px 8px}
+  h2,h3{scroll-margin-top:76px}
+}
