@@ -1,0 +1,41 @@
+direction: down
+
+e0: {
+  shape: rectangle
+  label: |latex
+    \mathrm{Even}\ 0 \quad 0 = 2 \cdot 0
+  |
+  style.fill: "#EFF6FF"
+  style.stroke: "#2563EB"
+  style.stroke-width: 2
+}
+e1: {
+  shape: rectangle
+  label: |latex
+    \mathrm{Odd}\ 1 \quad 1 = 2 \cdot 0 + 1
+  |
+  style.fill: "#FFFBEB"
+  style.stroke: "#D97706"
+  style.stroke-width: 2
+}
+e2: {
+  shape: rectangle
+  label: |latex
+    \mathrm{Even}\ 2 \quad 2 = 2\,(0+1)
+  |
+  style.fill: "#EFF6FF"
+  style.stroke: "#2563EB"
+  style.stroke-width: 2
+}
+e3: {
+  shape: rectangle
+  label: |latex
+    \mathrm{Odd}\ 3 \quad 3 = 2 \cdot 1 + 1
+  |
+  style.fill: "#FFFBEB"
+  style.stroke: "#D97706"
+  style.stroke-width: 2
+}
+e0 -> e1: "+1 · rw 代入" {style.font-size: 20}
+e1 -> e2: "+1 · rw 代入" {style.font-size: 20}
+e2 -> e3: "+1 · rw 代入" {style.font-size: 20}

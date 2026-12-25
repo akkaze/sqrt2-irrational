@@ -1,0 +1,26 @@
+direction: down
+
+goal: {
+  shape: rectangle
+  label: |latex
+    \mathrm{Goal}:\ p \cdot p \ne 2 \cdot q \cdot q
+  |
+  style.fill: "#FEF2F2"
+  style.stroke: "#DC2626"
+  style.stroke-width: 2
+}
+
+hyp: {
+  shape: rectangle
+  label: |latex
+    \begin{array}{ll}
+    p : \mathrm{Nat} & q : \mathrm{Nat} \\
+    hq : q \ne 0 & hp : p \cdot p = 2 \cdot q \cdot q
+    \end{array}
+  |
+  style.fill: "#F0FDF4"
+  style.stroke: "#16A34A"
+  style.stroke-width: 2
+}
+
+goal -> hyp: "intro p hp" {style.font-size: 20}

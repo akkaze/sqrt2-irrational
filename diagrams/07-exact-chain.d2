@@ -1,0 +1,49 @@
+direction: down
+
+p: "p" {style.fill: "#EFF6FF"; style.stroke: "#2563EB"}
+q: "q" {style.fill: "#EFF6FF"; style.stroke: "#2563EB"}
+hp: "hp" {style.fill: "#F0FDF4"; style.stroke: "#16A34A"}
+
+lemma: {
+  shape: rectangle
+  label: |latex
+    \mathrm{no\_square\_is\_twice\_square}
+  |
+  style.fill: "#F5F3FF"
+  style.stroke: "#7C3AED"
+  style.stroke-width: 2
+}
+zero: {
+  shape: rectangle
+  label: |latex
+    q = 0
+  |
+  style.fill: "#FFFFFF"
+  style.stroke: "#94A3B8"
+  style.stroke-width: 2
+}
+hq: {
+  shape: rectangle
+  label: |latex
+    hq : q \ne 0
+  |
+  style.fill: "#F0FDF4"
+  style.stroke: "#16A34A"
+  style.stroke-width: 2
+}
+goal: {
+  shape: rectangle
+  label: |latex
+    \mathrm{False}
+  |
+  style.fill: "#FEF2F2"
+  style.stroke: "#DC2626"
+  style.stroke-width: 2
+}
+
+p -> lemma: "实参 1" {style.font-size: 20}
+q -> lemma: "实参 2" {style.font-size: 20}
+hp -> lemma: "实参 3" {style.font-size: 20}
+lemma -> zero: "" {style.font-size: 20}
+zero -> goal: "" {style.font-size: 20}
+hq -> goal: "应用" {style.font-size: 20}

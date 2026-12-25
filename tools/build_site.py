@@ -18,7 +18,8 @@ from pathlib import Path
 ROOT = Path("/home/zhengankun/tmp/sqrt2-irrational")  # 站点仓库根（构建产物输出处）
 CONTENT = ROOT / "content"
 ASSETS = ROOT / "assets"
-SRC = ROOT / "src"
+CACHE = Path("/home/zhengankun/.cache/sqrt2-irrational")
+SRC = CACHE / "src"
 TYPST = shutil.which("typst") or str(Path.home() / ".cargo/bin/typst")
 D2 = shutil.which("d2") or str(Path.home() / ".local/bin/d2")
 D2_FONT = str(Path.home() / ".fonts/simhei.ttf")
@@ -407,7 +408,7 @@ def main():
         render_typst(SRC / "figures.typ", str(ASSETS / "fig-{p}.svg"))
     figs = len(list(ASSETS.glob("fig-*.svg")))
     d2s = 0
-    for src in sorted((ROOT / "diagrams").glob("*.d2")):
+    for src in sorted((CACHE / "diagrams").glob("*.d2")):
         out = ASSETS / (src.stem + ".svg")
         cmd = [D2, str(src), str(out), "--layout", "tala", "--pad", "8",
                "--font-regular", D2_FONT, "--font-bold", D2_FONT,
