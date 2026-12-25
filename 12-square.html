@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>平方不改变奇偶 · √2 是无理数</title>
 <meta name="description" content="用 Lean 4 逐步证明 √2 不是有理数的中文教程。">
-<link rel="stylesheet" href="assets/site.css">
+<link rel="stylesheet" href="assets/site.css?v=20261225b">
 </head>
 <body>
 <div id="bar"></div>
@@ -13,7 +13,7 @@
 <nav class="side">
   <a class="brand" href="index.html">√2 是无理数</a>
   <div class="sub">Lean 4 证明 · 循序渐进的教程</div>
-  <div class="grp">上篇 · 基础</div><ol><li><a class="" href="index.html">√2 是无理数</a></li><li><a class="" href="01-curry-howard.html">类型即命题：先弄懂这门语言的底层约定</a></li><li><a class="" href="02-tactics.html">形式化证明与策略：把大目标拆成小目标</a></li><li><a class="" href="03-tactics-basic.html">六个基础招式：拆、代、收</a></li><li><a class="" href="04-tactics-structure.html">另外六个招式：把证明写成文章</a></li><li><a class="" href="05-notation.html">构造子与记号：把「设」和「取」翻译成机制</a></li><li><a class="" href="06-lean-basics.html">先认清一段 Lean 代码的骨架</a></li></ol><div class="grp">下篇 · 应用</div><ol><li><a class="" href="07-goal.html">把「无理」翻译成一个方程</a></li><li><a class="" href="08-def.html">用「存在」工作：构造与解构</a></li><li><a class="" href="09-parity.html">非奇即偶：第一个归纳证明</a></li><li><a class="" href="10-exclusive.html">奇偶互斥：一条不等式就够</a></li><li><a class="on" href="11-square.html">平方不改变奇偶</a></li><li><a class="" href="12-key.html">关键的一步：平方是偶数，底数就是偶数</a></li><li><a class="" href="13-descent.html">无限递降：为什么「更小的解」不可能存在</a></li><li><a class="" href="14-theorem.html">主定理：把引理接起来</a></li><li><a class="" href="15-map.html">回头看：整条链路与用到的招式</a></li><li><a class="" href="16-verify.html">自己验证：跑一遍，然后把它改坏</a></li></ol>
+  <div class="grp">上篇 · 基础</div><ol><li><a class="" href="index.html">√2 是无理数</a></li><li><a class="" href="01-curry-howard.html">类型即命题：先弄懂这门语言的底层约定</a></li><li><a class="" href="02-types.html">Pi 类型与 Prop 宇宙：Lean 里所有东西的归属</a></li><li><a class="" href="03-tactics.html">形式化证明与策略：把大目标拆成小目标</a></li><li><a class="" href="04-tactics-basic.html">六个基础招式：拆、代、收</a></li><li><a class="" href="05-tactics-structure.html">另外六个招式：把证明写成文章</a></li><li><a class="" href="06-notation.html">构造子与记号：把「设」和「取」翻译成机制</a></li><li><a class="" href="07-lean-basics.html">先认清一段 Lean 代码的骨架</a></li></ol><div class="grp">下篇 · 应用</div><ol><li><a class="" href="08-goal.html">把「无理」翻译成一个方程</a></li><li><a class="" href="09-def.html">用「存在」工作：构造与解构</a></li><li><a class="" href="10-parity.html">非奇即偶：第一个归纳证明</a></li><li><a class="" href="11-exclusive.html">奇偶互斥：一条不等式就够</a></li><li><a class="on" href="12-square.html">平方不改变奇偶</a></li><li><a class="" href="13-key.html">关键的一步：平方是偶数，底数就是偶数</a></li><li><a class="" href="14-descent.html">无限递降：为什么「更小的解」不可能存在</a></li><li><a class="" href="15-theorem.html">主定理：把引理接起来</a></li><li><a class="" href="16-map.html">回头看：整条链路与用到的招式</a></li><li><a class="" href="17-verify.html">自己验证：跑一遍，然后把它改坏</a></li></ol>
   <div class="foot">
     <a href="https://github.com/akkaze/sqrt2-irrational">源代码</a><br>
     <a href="https://github.com/akkaze/sqrt2-irrational#readme">如何运行</a>
@@ -29,9 +29,9 @@
 <p><div class="eqb"><img src="assets/eqb-7.svg" alt="公式"></div></p>
 <figure><img src="assets/fig-3.svg" alt="偶数的平方与奇数的平方：形状会变，奇偶不变" loading="lazy"><figcaption>偶数的平方与奇数的平方：形状会变，奇偶不变</figcaption></figure>
 <ul>
-<li>左边一列：<img class="eqi" src="assets/eqi-178.svg" alt="公式">，平方得 <img class="eqi" src="assets/eqi-179.svg" alt="公式">，仍是 <img class="eqi" src="assets/eqi-180.svg" alt="公式"> 的倍数。</li>
-<li>右边一列：<img class="eqi" src="assets/eqi-181.svg" alt="公式">，平方得 <img class="eqi" src="assets/eqi-182.svg" alt="公式">，仍是「偶数加一」。</li>
-<li><span class="hi">两边的套路一致</span>：拆开定义、代进去、把结果重新凑成 <img class="eqi" src="assets/eqi-183.svg" alt="公式"> 乘某个东西的形状。</li>
+<li>左边一列：<img class="eqi" src="assets/eqi-190.svg" alt="公式">，平方得 <img class="eqi" src="assets/eqi-191.svg" alt="公式">，仍是 <img class="eqi" src="assets/eqi-192.svg" alt="公式"> 的倍数。</li>
+<li>右边一列：<img class="eqi" src="assets/eqi-193.svg" alt="公式">，平方得 <img class="eqi" src="assets/eqi-194.svg" alt="公式">，仍是「偶数加一」。</li>
+<li><span class="hi">两边的套路一致</span>：拆开定义、代进去、把结果重新凑成 <img class="eqi" src="assets/eqi-195.svg" alt="公式"> 乘某个东西的形状。</li>
 </ul>
 <h2>偶数情形</h2>
 <pre data-lang="lean"><code><span class="k">theorem</span> even_mul_self {n : <span class="t">Nat</span>} (h : <span class="t">Even</span> n) : <span class="t">Even</span> (n * n) := <span class="k">by</span>
@@ -41,9 +41,9 @@
   <span class="k">simp</span> [<span class="t">Nat</span>.mul_comm, <span class="t">Nat</span>.mul_left_comm]</code></pre>
 <p>逐行看：</p>
 <ul>
-<li><code>obtain ⟨k, hk⟩ := h</code> 拆出 <img class="eqi" src="assets/eqi-184.svg" alt="公式">。</li>
+<li><code>obtain ⟨k, hk⟩ := h</code> 拆出 <img class="eqi" src="assets/eqi-196.svg" alt="公式">。</li>
 <li><code>refine ⟨2 * k * k, ?_⟩</code> <span class="hi">先造存在，把等式留成待办的子目标</span>。<code>?_</code> 是占位符，意思稍后补。</li>
-<li><code>rw [hk]</code> 把目标里的 <img class="eqi" src="assets/eqi-185.svg" alt="公式"> 换成 <img class="eqi" src="assets/eqi-186.svg" alt="公式">，此时要证 <code>(2*k) * (2*k) = 2 * (2*k*k)</code>。</li>
+<li><code>rw [hk]</code> 把目标里的 <img class="eqi" src="assets/eqi-197.svg" alt="公式"> 换成 <img class="eqi" src="assets/eqi-198.svg" alt="公式">，此时要证 <code>(2*k) * (2*k) = 2 * (2*k*k)</code>。</li>
 <li><code>simp [Nat.mul_comm, Nat.mul_left_comm]</code> 用交换律重排两边，让它们变成同一个形状。</li>
 </ul>
 <aside class="note"><b>refine 与 exact 的区别</b><p><code>exact</code> 要求一次交齐；<code>refine</code> 允许在构造里留洞，用 <code>?_</code> 标记，然后逐个填。<span class="hi">当你要证明一个存在命题、但等式还得算一下时，<code>refine</code> 是最顺手的工具</span>。</p></aside>
@@ -56,28 +56,28 @@
   <span class="k">simp</span> [<span class="t">Nat</span>.mul_add, <span class="t">Nat</span>.mul_comm, <span class="t">Nat</span>.mul_left_comm]
   <span class="k">omega</span></code></pre>
 <ul>
-<li>见证取 <code>2*k*k + 2*k</code>，因为 <img class="eqi" src="assets/eqi-187.svg" alt="公式">。</li>
-<li><code>simp [Nat.mul_add, ...]</code> 把 <img class="eqi" src="assets/eqi-188.svg" alt="公式"> 展开成多项式。</li>
+<li>见证取 <code>2*k*k + 2*k</code>，因为 <img class="eqi" src="assets/eqi-199.svg" alt="公式">。</li>
+<li><code>simp [Nat.mul_add, ...]</code> 把 <img class="eqi" src="assets/eqi-200.svg" alt="公式"> 展开成多项式。</li>
 <li>然后 <code>omega</code> 收尾：剩下的部分已经化归为线性等式，判定器能直接判定。</li>
 </ul>
 <h2>为什么这里必须动手算</h2>
 <p>前面几条引理都只是「拆定义、重装定义」，几乎不用思考。这一条不一样：</p>
 <ul>
-<li>它要<strong>分配律</strong>：<img class="eqi" src="assets/eqi-189.svg" alt="公式">。</li>
-<li>它要<strong>重新打包</strong>：把 <img class="eqi" src="assets/eqi-190.svg" alt="公式"> 变回 <img class="eqi" src="assets/eqi-191.svg" alt="公式">，才算证明了「是奇数」。</li>
-<li><span class="hi">见证必须由你自己找出来</span>，机器不会替你猜 <img class="eqi" src="assets/eqi-192.svg" alt="公式"> 这个表达式。</li>
+<li>它要<strong>分配律</strong>：<img class="eqi" src="assets/eqi-201.svg" alt="公式">。</li>
+<li>它要<strong>重新打包</strong>：把 <img class="eqi" src="assets/eqi-202.svg" alt="公式"> 变回 <img class="eqi" src="assets/eqi-203.svg" alt="公式">，才算证明了「是奇数」。</li>
+<li><span class="hi">见证必须由你自己找出来</span>，机器不会替你猜 <img class="eqi" src="assets/eqi-204.svg" alt="公式"> 这个表达式。</li>
 <p>这是形式化证明里很典型的一类工作：<strong>结论好说，见证难找</strong>。找到了，剩下的交给重写与判定器。</p>
 </ul>
 <aside class="note warn"><b>别把见证写错</b><p>见证写错不会静默通过，会留下一个无法闭合的等式。这时把目标打印出来，对着纸上的展开式逐项比对，一般三分钟能发现差在哪。</p></aside>
 <h2>这两条引理怎么用</h2>
 <p>它们只在一个地方出场，但很关键：</p>
 <ul>
-<li><code>odd_mul_self</code> 用来<strong>排除</strong>奇数情形：如果 <img class="eqi" src="assets/eqi-193.svg" alt="公式"> 是奇数，那么 <img class="eqi" src="assets/eqi-194.svg" alt="公式"> 也是奇数，于是不可能「<img class="eqi" src="assets/eqi-195.svg" alt="公式"> 是偶数」。</li>
+<li><code>odd_mul_self</code> 用来<strong>排除</strong>奇数情形：如果 <img class="eqi" src="assets/eqi-205.svg" alt="公式"> 是奇数，那么 <img class="eqi" src="assets/eqi-206.svg" alt="公式"> 也是奇数，于是不可能「<img class="eqi" src="assets/eqi-207.svg" alt="公式"> 是偶数」。</li>
 <li><code>even_mul_self</code> 这一条在本证明里其实没被用到，但它是同族的对照物。留着的理由是让「平方保持奇偶」这个说法完整——<span class="hi">一个只朝一个方向成立的命题，读起来会让人怀疑漏了另一半</span>。</li>
 <p>下一章把这两条合起来，得到那个真正关键的引理。</p>
 </ul>
 </article>
-<nav class="pager"><a href="10-exclusive.html">← 奇偶互斥：一条不等式就够</a><a href="12-key.html">关键的一步：平方是偶数，底数就是偶数 →</a></nav>
+<nav class="pager"><a href="11-exclusive.html">← 奇偶互斥：一条不等式就够</a><a href="13-key.html">关键的一步：平方是偶数，底数就是偶数 →</a></nav>
 </main>
 </div>
 <script src="assets/site.js"></script>

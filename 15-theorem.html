@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>主定理：把引理接起来 · √2 是无理数</title>
+<meta name="description" content="用 Lean 4 逐步证明 √2 不是有理数的中文教程。">
+<link rel="stylesheet" href="assets/site.css?v=20261225b">
+</head>
+<body>
+<div id="bar"></div>
+<div class="wrap">
+<nav class="side">
+  <a class="brand" href="index.html">√2 是无理数</a>
+  <div class="sub">Lean 4 证明 · 循序渐进的教程</div>
+  <div class="grp">上篇 · 基础</div><ol><li><a class="" href="index.html">√2 是无理数</a></li><li><a class="" href="01-curry-howard.html">类型即命题：先弄懂这门语言的底层约定</a></li><li><a class="" href="02-types.html">Pi 类型与 Prop 宇宙：Lean 里所有东西的归属</a></li><li><a class="" href="03-tactics.html">形式化证明与策略：把大目标拆成小目标</a></li><li><a class="" href="04-tactics-basic.html">六个基础招式：拆、代、收</a></li><li><a class="" href="05-tactics-structure.html">另外六个招式：把证明写成文章</a></li><li><a class="" href="06-notation.html">构造子与记号：把「设」和「取」翻译成机制</a></li><li><a class="" href="07-lean-basics.html">先认清一段 Lean 代码的骨架</a></li></ol><div class="grp">下篇 · 应用</div><ol><li><a class="" href="08-goal.html">把「无理」翻译成一个方程</a></li><li><a class="" href="09-def.html">用「存在」工作：构造与解构</a></li><li><a class="" href="10-parity.html">非奇即偶：第一个归纳证明</a></li><li><a class="" href="11-exclusive.html">奇偶互斥：一条不等式就够</a></li><li><a class="" href="12-square.html">平方不改变奇偶</a></li><li><a class="" href="13-key.html">关键的一步：平方是偶数，底数就是偶数</a></li><li><a class="" href="14-descent.html">无限递降：为什么「更小的解」不可能存在</a></li><li><a class="on" href="15-theorem.html">主定理：把引理接起来</a></li><li><a class="" href="16-map.html">回头看：整条链路与用到的招式</a></li><li><a class="" href="17-verify.html">自己验证：跑一遍，然后把它改坏</a></li></ol>
+  <div class="foot">
+    <a href="https://github.com/akkaze/sqrt2-irrational">源代码</a><br>
+    <a href="https://github.com/akkaze/sqrt2-irrational#readme">如何运行</a>
+  </div>
+</nav>
+<main>
+<article>
+<h1>主定理：把引理接起来</h1>
+<p class="lede">最后一步几乎没有新的数学，只有一句话的翻译和一次调用。</p>
+<h2>组装</h2>
+<p>到这里，所有零件都齐了：</p>
+<figure><img src="assets/03-lemma-deps.svg" alt="引理依赖：定义托住三条引理，三条引理托住关键引理，再一路到主定理" loading="lazy"><figcaption>引理依赖：定义托住三条引理，三条引理托住关键引理，再一路到主定理</figcaption></figure>
+<ul>
+<li>最底层是两个定义，<span class="hi">它们决定了后续所有命题的写法</span>。</li>
+<li>中间层是三条奇偶引理，各管一件事：分类、互斥、平方守恒。</li>
+<li>关键引理把三条同时用上，得到「平方偶 ⇒ 底数偶」。</li>
+<li>核心事实再加上强归纳，得到「没有非零解」。</li>
+<li>最上面才是主定理，它的证明只有两行。</li>
+</ul>
+<h2>主定理</h2>
+<pre data-lang="lean"><code><span class="k">theorem</span> sqrt_two_irrational (p q : <span class="t">Nat</span>) (hq : q ≠ <span class="n">0</span>) : p * p ≠ <span class="n">2</span> * (q * q) := <span class="k">by</span>
+  <span class="k">intro</span> hp
+  <span class="k">exact</span> hq (no_square_is_twice_square q p hp)</code></pre>
+<ul>
+<li><code>intro hp</code> 把「等式成立」当成假设搬进来——因为结论是否定命题，<span class="hi">否定命题的证明总是从假设它成立开始</span>。</li>
+<li><code>no_square_is_twice_square q p hp</code> 给出 <img class="eqi" src="assets/eqi-260.svg" alt="公式">。</li>
+<li>把它交给 <code>hq</code>（要求 <img class="eqi" src="assets/eqi-261.svg" alt="公式">），两者相撞，目标闭合。</li>
+<li>整个证明<span class="hi">没有一次计算</span>，全部工作量都在前面几章。</li>
+</ul>
+<h2>这句话到底说了什么</h2>
+<p>回头看结论的形式，它和「<img class="eqi" src="assets/eqi-262.svg" alt="公式"> 是无理数」是一回事：</p>
+<ul>
+<li>如果 <img class="eqi" src="assets/eqi-263.svg" alt="公式"> 是有理数，就存在整数 <img class="eqi" src="assets/eqi-264.svg" alt="公式">（<img class="eqi" src="assets/eqi-265.svg" alt="公式">）使 <img class="eqi" src="assets/eqi-266.svg" alt="公式">。</li>
+<li>去分母得 <img class="eqi" src="assets/eqi-267.svg" alt="公式">，正好被主定理否定。</li>
+<li><span class="hi">所以「不存在这样的分数」，也就是「<img class="eqi" src="assets/eqi-268.svg" alt="公式"> 不是有理数」</span>。</li>
+</ul>
+<aside class="note"><b>严格性补一句</b><p>严格来说，还差一步「平方函数的单射性」：从 <img class="eqi" src="assets/eqi-269.svg" alt="公式"> 到 <img class="eqi" src="assets/eqi-270.svg" alt="公式"> 用的是代数变形，不是恒等变换。这一步在实数层面是显然的（两边乘 <img class="eqi" src="assets/eqi-271.svg" alt="公式">），在本项目里被省去，因为它不涉及任何数论内容。整个证明的实质是<strong>数论部分</strong>，也就是主定理本身。</p></aside>
+<h2>用了哪些公理</h2>
+<p>形式化证明有一个好处：可以精确回答「你用了什么」。这条定理最终只依赖三条标准公理：</p>
+<ul>
+<li><strong>propext</strong>：命题外延性，两个等价命题可视为相同。</li>
+<li><strong>Classical.choice</strong>：选择公理，用于处理「非此即彼」的经典推理。</li>
+<li><strong>Quot.sound</strong>：商类型的相容性。</li>
+<p>这三条是 Lean 核心库的标准配置，<span class="hi">没有任何项目特有的假设，也没有 <code>sorry</code></span>。换句话说，这不是「大致证了一下」，而是一个完整、可复核的证明。</p>
+<p>下一章做一次总复盘：把整条链路和用到的招式都摊开看一遍。</p>
+</ul>
+</article>
+<nav class="pager"><a href="14-descent.html">← 无限递降：为什么「更小的解」不可能存在</a><a href="16-map.html">回头看：整条链路与用到的招式 →</a></nav>
+</main>
+</div>
+<script src="assets/site.js"></script>
+</body>
+</html>

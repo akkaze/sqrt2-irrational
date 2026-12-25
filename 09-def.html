@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>用「存在」工作：构造与解构 · √2 是无理数</title>
 <meta name="description" content="用 Lean 4 逐步证明 √2 不是有理数的中文教程。">
-<link rel="stylesheet" href="assets/site.css">
+<link rel="stylesheet" href="assets/site.css?v=20261225b">
 </head>
 <body>
 <div id="bar"></div>
@@ -13,7 +13,7 @@
 <nav class="side">
   <a class="brand" href="index.html">√2 是无理数</a>
   <div class="sub">Lean 4 证明 · 循序渐进的教程</div>
-  <div class="grp">上篇 · 基础</div><ol><li><a class="" href="index.html">√2 是无理数</a></li><li><a class="" href="01-curry-howard.html">类型即命题：先弄懂这门语言的底层约定</a></li><li><a class="" href="02-tactics.html">形式化证明与策略：把大目标拆成小目标</a></li><li><a class="" href="03-tactics-basic.html">六个基础招式：拆、代、收</a></li><li><a class="" href="04-tactics-structure.html">另外六个招式：把证明写成文章</a></li><li><a class="" href="05-notation.html">构造子与记号：把「设」和「取」翻译成机制</a></li><li><a class="" href="06-lean-basics.html">先认清一段 Lean 代码的骨架</a></li></ol><div class="grp">下篇 · 应用</div><ol><li><a class="" href="07-goal.html">把「无理」翻译成一个方程</a></li><li><a class="on" href="08-def.html">用「存在」工作：构造与解构</a></li><li><a class="" href="09-parity.html">非奇即偶：第一个归纳证明</a></li><li><a class="" href="10-exclusive.html">奇偶互斥：一条不等式就够</a></li><li><a class="" href="11-square.html">平方不改变奇偶</a></li><li><a class="" href="12-key.html">关键的一步：平方是偶数，底数就是偶数</a></li><li><a class="" href="13-descent.html">无限递降：为什么「更小的解」不可能存在</a></li><li><a class="" href="14-theorem.html">主定理：把引理接起来</a></li><li><a class="" href="15-map.html">回头看：整条链路与用到的招式</a></li><li><a class="" href="16-verify.html">自己验证：跑一遍，然后把它改坏</a></li></ol>
+  <div class="grp">上篇 · 基础</div><ol><li><a class="" href="index.html">√2 是无理数</a></li><li><a class="" href="01-curry-howard.html">类型即命题：先弄懂这门语言的底层约定</a></li><li><a class="" href="02-types.html">Pi 类型与 Prop 宇宙：Lean 里所有东西的归属</a></li><li><a class="" href="03-tactics.html">形式化证明与策略：把大目标拆成小目标</a></li><li><a class="" href="04-tactics-basic.html">六个基础招式：拆、代、收</a></li><li><a class="" href="05-tactics-structure.html">另外六个招式：把证明写成文章</a></li><li><a class="" href="06-notation.html">构造子与记号：把「设」和「取」翻译成机制</a></li><li><a class="" href="07-lean-basics.html">先认清一段 Lean 代码的骨架</a></li></ol><div class="grp">下篇 · 应用</div><ol><li><a class="" href="08-goal.html">把「无理」翻译成一个方程</a></li><li><a class="on" href="09-def.html">用「存在」工作：构造与解构</a></li><li><a class="" href="10-parity.html">非奇即偶：第一个归纳证明</a></li><li><a class="" href="11-exclusive.html">奇偶互斥：一条不等式就够</a></li><li><a class="" href="12-square.html">平方不改变奇偶</a></li><li><a class="" href="13-key.html">关键的一步：平方是偶数，底数就是偶数</a></li><li><a class="" href="14-descent.html">无限递降：为什么「更小的解」不可能存在</a></li><li><a class="" href="15-theorem.html">主定理：把引理接起来</a></li><li><a class="" href="16-map.html">回头看：整条链路与用到的招式</a></li><li><a class="" href="17-verify.html">自己验证：跑一遍，然后把它改坏</a></li></ol>
   <div class="foot">
     <a href="https://github.com/akkaze/sqrt2-irrational">源代码</a><br>
     <a href="https://github.com/akkaze/sqrt2-irrational#readme">如何运行</a>
@@ -24,7 +24,7 @@
 <h1>用「存在」工作：构造与解构</h1>
 <p class="lede">奇偶性的定义用了存在量词。用它的方式只有两种：造一个出来，或者拆一个开来。学会这两招，一半的引理都能写。</p>
 <h2>造一个：给见证</h2>
-<p>要证 <code>∃ k, n = 2 * k</code>，你得<span class="hi">亲手交出一个 <img class="eqi" src="assets/eqi-135.svg" alt="公式"></span>，再证明它确实让等式成立。这个 <img class="eqi" src="assets/eqi-136.svg" alt="公式"> 叫<strong>见证</strong>。</p>
+<p>要证 <code>∃ k, n = 2 * k</code>，你得<span class="hi">亲手交出一个 <img class="eqi" src="assets/eqi-147.svg" alt="公式"></span>，再证明它确实让等式成立。这个 <img class="eqi" src="assets/eqi-148.svg" alt="公式"> 叫<strong>见证</strong>。</p>
 <pre data-lang="lean"><code><span class="k">theorem</span> even_zero : <span class="t">Even</span> <span class="n">0</span> := ⟨<span class="n">0</span>, <span class="k">rfl</span>⟩
 
 <span class="k">theorem</span> even_two_mul (k : <span class="t">Nat</span>) : <span class="t">Even</span> (<span class="n">2</span> * k) := ⟨k, <span class="k">rfl</span>⟩</code></pre>
@@ -39,7 +39,7 @@
 <pre data-lang="lean"><code><span class="k">obtain</span> ⟨k, hk⟩ := h</code></pre>
 <ul>
 <li>拆完之后，你手上多两样东西：一个具体的 <code>k</code>，以及一条等式 <code>hk : n = 2 * k</code>。</li>
-<li><span class="hi">这一步就是「设 <img class="eqi" src="assets/eqi-137.svg" alt="公式">」</span>。纸笔证明里一句话，在 Lean 里是一条命令。</li>
+<li><span class="hi">这一步就是「设 <img class="eqi" src="assets/eqi-149.svg" alt="公式">」</span>。纸笔证明里一句话，在 Lean 里是一条命令。</li>
 <li>名字可以随便取，但建议 <code>k</code> 配 <code>hk</code>、<code>a</code> 配 <code>ha</code>，读起来不费劲。</li>
 </ul>
 <h2>完整例子：偶数加偶数</h2>
@@ -49,22 +49,22 @@
   <span class="k">obtain</span> ⟨b, hb⟩ := hn
   <span class="k">exact</span> ⟨a + b, <span class="k">by</span> <span class="k">rw</span> [ha, hb]; <span class="k">omega</span>⟩</code></pre>
 <ul>
-<li>前两行<span class="hi">各拆一个存在</span>，得到 <img class="eqi" src="assets/eqi-138.svg" alt="公式"> 和 <img class="eqi" src="assets/eqi-139.svg" alt="公式">。</li>
-<li>第三行<span class="hi">造一个新的存在</span>：见证取 <code>a + b</code>，因为 <img class="eqi" src="assets/eqi-140.svg" alt="公式">。</li>
-<li><code>rw [ha, hb]</code> 把目标里的 <img class="eqi" src="assets/eqi-141.svg" alt="公式"> 换成 <img class="eqi" src="assets/eqi-142.svg" alt="公式">；剩下 <code>2 * a + 2 * b = 2 * (a + b)</code> 交给 <code>omega</code>。</li>
+<li>前两行<span class="hi">各拆一个存在</span>，得到 <img class="eqi" src="assets/eqi-150.svg" alt="公式"> 和 <img class="eqi" src="assets/eqi-151.svg" alt="公式">。</li>
+<li>第三行<span class="hi">造一个新的存在</span>：见证取 <code>a + b</code>，因为 <img class="eqi" src="assets/eqi-152.svg" alt="公式">。</li>
+<li><code>rw [ha, hb]</code> 把目标里的 <img class="eqi" src="assets/eqi-153.svg" alt="公式"> 换成 <img class="eqi" src="assets/eqi-154.svg" alt="公式">；剩下 <code>2 * a + 2 * b = 2 * (a + b)</code> 交给 <code>omega</code>。</li>
 <li>读法上，这就是「偶 + 偶 = 偶」，<span class="hi">一行不多一行不少</span>。</li>
 </ul>
 <aside class="note warn"><b>拆开之后别丢</b><p><code>obtain</code> 会用掉原来的 <code>h</code>。如果后面还需要它，提前用 <code>have</code> 复制一份，或者别急着 <code>obtain</code>。</p></aside>
 <h2>为什么这个定义好用</h2>
-<p>回头看这条定义的价值：它把「能被 2 整除」这个<strong>性质</strong>，变成了「长成 <img class="eqi" src="assets/eqi-143.svg" alt="公式"> 这个<strong>形状</strong>」。</p>
+<p>回头看这条定义的价值：它把「能被 2 整除」这个<strong>性质</strong>，变成了「长成 <img class="eqi" src="assets/eqi-155.svg" alt="公式"> 这个<strong>形状</strong>」。</p>
 <ul>
 <li>性质只能用整除的引理去推，牵扯一堆额外概念；</li>
 <li>形状可以直接拆、直接代、直接算。</li>
-<p>形式化里有个经验：<span class="hi">定义要选「能拆出具体对象」的那种</span>。<code>∃ k, n = 2k</code> 能拆出一个 <img class="eqi" src="assets/eqi-144.svg" alt="公式">，所以每一步都能落到具体的数和等式上。</p>
+<p>形式化里有个经验：<span class="hi">定义要选「能拆出具体对象」的那种</span>。<code>∃ k, n = 2k</code> 能拆出一个 <img class="eqi" src="assets/eqi-156.svg" alt="公式">，所以每一步都能落到具体的数和等式上。</p>
 <p>下一章开始证第一条真正的引理：每个自然数，非偶即奇。</p>
 </ul>
 </article>
-<nav class="pager"><a href="07-goal.html">← 把「无理」翻译成一个方程</a><a href="09-parity.html">非奇即偶：第一个归纳证明 →</a></nav>
+<nav class="pager"><a href="08-goal.html">← 把「无理」翻译成一个方程</a><a href="10-parity.html">非奇即偶：第一个归纳证明 →</a></nav>
 </main>
 </div>
 <script src="assets/site.js"></script>

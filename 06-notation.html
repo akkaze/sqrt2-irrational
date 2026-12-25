@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>构造子与记号：把「设」和「取」翻译成机制 · √2 是无理数</title>
+<meta name="description" content="用 Lean 4 逐步证明 √2 不是有理数的中文教程。">
+<link rel="stylesheet" href="assets/site.css?v=20261225b">
+</head>
+<body>
+<div id="bar"></div>
+<div class="wrap">
+<nav class="side">
+  <a class="brand" href="index.html">√2 是无理数</a>
+  <div class="sub">Lean 4 证明 · 循序渐进的教程</div>
+  <div class="grp">上篇 · 基础</div><ol><li><a class="" href="index.html">√2 是无理数</a></li><li><a class="" href="01-curry-howard.html">类型即命题：先弄懂这门语言的底层约定</a></li><li><a class="" href="02-types.html">Pi 类型与 Prop 宇宙：Lean 里所有东西的归属</a></li><li><a class="" href="03-tactics.html">形式化证明与策略：把大目标拆成小目标</a></li><li><a class="" href="04-tactics-basic.html">六个基础招式：拆、代、收</a></li><li><a class="" href="05-tactics-structure.html">另外六个招式：把证明写成文章</a></li><li><a class="on" href="06-notation.html">构造子与记号：把「设」和「取」翻译成机制</a></li><li><a class="" href="07-lean-basics.html">先认清一段 Lean 代码的骨架</a></li></ol><div class="grp">下篇 · 应用</div><ol><li><a class="" href="08-goal.html">把「无理」翻译成一个方程</a></li><li><a class="" href="09-def.html">用「存在」工作：构造与解构</a></li><li><a class="" href="10-parity.html">非奇即偶：第一个归纳证明</a></li><li><a class="" href="11-exclusive.html">奇偶互斥：一条不等式就够</a></li><li><a class="" href="12-square.html">平方不改变奇偶</a></li><li><a class="" href="13-key.html">关键的一步：平方是偶数，底数就是偶数</a></li><li><a class="" href="14-descent.html">无限递降：为什么「更小的解」不可能存在</a></li><li><a class="" href="15-theorem.html">主定理：把引理接起来</a></li><li><a class="" href="16-map.html">回头看：整条链路与用到的招式</a></li><li><a class="" href="17-verify.html">自己验证：跑一遍，然后把它改坏</a></li></ol>
+  <div class="foot">
+    <a href="https://github.com/akkaze/sqrt2-irrational">源代码</a><br>
+    <a href="https://github.com/akkaze/sqrt2-irrational#readme">如何运行</a>
+  </div>
+</nav>
+<main>
+<article>
+<h1>构造子与记号：把「设」和「取」翻译成机制</h1>
+<p class="lede">为什么「设 <img class="eqi" src="assets/eqi-109.svg" alt="公式">」能变成一条命令？因为每个命题的证明都是由构造子拼出来的树。</p>
+<h2>构造子是什么</h2>
+<p><strong>构造子</strong>是一个归纳类型在定义时列出的「造值规则」：</p>
+<ul>
+<li>每条规则说明「用这种方式能造出一个该类型的值」；</li>
+<li>该类型的<span class="hi">每一个值都必然由某个构造子造出</span>，没有例外；</li>
+<li>构造子本质是函数：输入若干分量，返回该类型的一个值。</li>
+<p>对自然数，构造子就是 <code>zero</code> 和 <code>succ</code>；对「且」，是 <code>And.intro</code>；对「存在」，是 <code>Exists.intro</code>；对「或」，是 <code>Or.inl</code> 与 <code>Or.inr</code>。</p>
+<p>关键的一步在这里：<strong>证明也是值</strong>，所以证明也有构造子。而这些构造子，正好就是逻辑里的推理规则。</p>
+</ul>
+<h2>顺着证明原句看</h2>
+<p>把纸面上的常见说法逐句对照：</p>
+<table><thead><tr><th>证明原句</th><th>构造子视角</th></tr></thead><tbody><tr><td>①「<img class="eqi" src="assets/eqi-110.svg" alt="公式">，所以 0 是偶数」</td><td><strong>造值</strong>：<code>Even 0</code> 的证明是 <code>∃ k, 0 = 2 * k</code> 的一个值，由 <code>Exists.intro</code> 造出——见证 <code>0</code>，证据 <code>rfl</code>。<code>⟨0, rfl⟩</code> 只是它的匿名写法。</td></tr><tr><td>②「设 <img class="eqi" src="assets/eqi-111.svg" alt="公式">」</td><td><strong>拆值</strong>：手上这个 <code>Even n</code> 的证明必然由 <code>Exists.intro</code> 造出，所以里面一定藏着一对（见证、等式）。拆开得到 <code>k</code> 与 <code>hk : n = 2 * k</code>。</td></tr><tr><td>③「则 <img class="eqi" src="assets/eqi-112.svg" alt="公式">，是奇数」</td><td><strong>造值</strong>，用的是 <code>Or.inr</code>：非奇即偶里的「要么」，形式化就是 <code>Or</code> 的两个构造子二选一。</td></tr><tr><td>④「<img class="eqi" src="assets/eqi-113.svg" alt="公式"> 是偶数，写 <img class="eqi" src="assets/eqi-114.svg" alt="公式">」</td><td><strong>拆了立刻用</strong>：<code>obtain ⟨a, ha⟩</code> 一次取出见证与等式，正对应「设 <img class="eqi" src="assets/eqi-115.svg" alt="公式">」这一句。</td></tr><tr><td>⑤「两边约去 2，得 <img class="eqi" src="assets/eqi-116.svg" alt="公式">」</td><td><strong>现场造证据</strong>：消去律要求先有「<img class="eqi" src="assets/eqi-117.svg" alt="公式">」的证明，<code>(by decide)</code> 当场造出来——<span class="hi">因子非零也是要证的东西</span>。</td></tr><tr><td>⑥「1 既偶又奇，矛盾」</td><td><strong>零构造子</strong>：<code>False</code> 没有任何造值规则，唯一途径是真的拿到两份不相容的证明；<code>False.elim</code> 再从它推出任意结论。</td></tr></tbody></table>
+<ul>
+<li>这张表值得多看几遍：<span class="hi">纸面上每一个「设」「取」「故」，在 Lean 里都是某个构造子的造值或拆值</span>。</li>
+<li>特别注意第 ⑤ 行：纸面一句「约去」，形式化后多出「因子不为零」这个前提。这类隐藏条件是形式化最容易漏的地方。</li>
+<li>「穷尽性」是拆值能成立的根本：每个值必由某个构造子造出，所以按构造子分情形<span class="hi">不会遗漏任何情况</span>。</li>
+</ul>
+<h2>两棵树，同一个形状</h2>
+<p>数据与证明是同构的，这一点看图最直观：</p>
+<figure><img src="assets/fig-12.svg" alt="左边是自然数 3 的构造树，右边是「3 是奇数」的证明树，形状完全同型" loading="lazy"><figcaption>左边是自然数 3 的构造树，右边是「3 是奇数」的证明树，形状完全同型</figcaption></figure>
+<ul>
+<li>左树：<img class="eqi" src="assets/eqi-118.svg" alt="公式"> 是 <code>succ</code> 套三层、底端 <code>zero</code>——<span class="hi">数字就是构造子树</span>。</li>
+<li>右树：<code>Odd 3</code> 的证明由 <code>Exists.intro</code> 造出，两个分量分别是见证 <img class="eqi" src="assets/eqi-119.svg" alt="公式"> 和等式证明——<span class="hi">证明就是推理规则的组合</span>。</li>
+<li>两棵树形状完全一致，这就是 Curry–Howard 对应的直观形态：命题世界的构造子 = 逻辑里的推理规则。</li>
+<li>注意 <code>Even</code> / <code>Odd</code> 本身是 <code>def</code> 包装出来的名字，不是构造子；真正的构造子来自底层的 <code>∃</code>、<code>∨</code>、<code>∧</code>。</li>
+</ul>
+<h2>记号速查表</h2>
+<h3>命令层：和编译器对话</h3>
+<table><thead><tr><th>写法</th><th>作用</th></tr></thead><tbody><tr><td><code>#check e</code></td><td>查看 <code>e</code> 的类型</td></tr><tr><td><code>#print foo</code></td><td>打印定义或定理的完整内容</td></tr><tr><td><code>#print axioms foo</code></td><td>列出这条定理依赖的全部公理</td></tr><tr><td><code>#eval e</code></td><td>把 <code>e</code> 当程序跑出结果</td></tr><tr><td><code>#reduce e</code></td><td>把 <code>e</code> 归约到规范形，不执行副作用</td></tr></tbody></table>
+<ul>
+<li>这四个是探索期的主力：<span class="hi">不确定某个引理的签名，就 <code>#check</code> 一下</span>，比猜快得多。</li>
+</ul>
+<h3>表达式层：命题怎么写</h3>
+<table><thead><tr><th>数学</th><th>Lean 写法</th><th>读法</th></tr></thead><tbody><tr><td>若 <img class="eqi" src="assets/eqi-120.svg" alt="公式"> 则 <img class="eqi" src="assets/eqi-121.svg" alt="公式"></td><td><code>A → B</code></td><td>函数类型</td></tr><tr><td><img class="eqi" src="assets/eqi-122.svg" alt="公式"> 且 <img class="eqi" src="assets/eqi-123.svg" alt="公式"></td><td><code>A ∧ B</code></td><td>序对</td></tr><tr><td><img class="eqi" src="assets/eqi-124.svg" alt="公式"> 或 <img class="eqi" src="assets/eqi-125.svg" alt="公式"></td><td><code>A ∨ B</code></td><td>和类型</td></tr><tr><td>对所有 <img class="eqi" src="assets/eqi-126.svg" alt="公式"></td><td><code>∀ x, P x</code></td><td>依赖函数</td></tr><tr><td>存在 <img class="eqi" src="assets/eqi-127.svg" alt="公式"></td><td><code>∃ x, P x</code></td><td>依赖对</td></tr><tr><td>不成立</td><td><code>¬ A</code></td><td><code>A → False</code></td></tr><tr><td>当且仅当</td><td><code>A ↔ B</code></td><td>双向蕴含</td></tr><tr><td>相等</td><td><code>a = b</code></td><td>恒等类型</td></tr></tbody></table>
+<ul>
+<li>尖括号 <code>⟨a, b⟩</code> 是匿名构造子，用来造序对或存在；</li>
+<li><code>.1</code> / <code>.2</code> 取序对的两个分量，也可以写成 <code>h.1</code>、<code>h.2</code>。</li>
+</ul>
+<h3>策略层：证明怎么写</h3>
+<table><thead><tr><th>策略</th><th>作用</th><th>出现在</th></tr></thead><tbody><tr><td><code>intro</code></td><td>搬入前提</td><td>主定理、递降</td></tr><tr><td><code>obtain</code> / <code>rcases</code></td><td>拆存在、拆析取</td><td>全程</td></tr><tr><td><code>rw</code></td><td>按等式重写</td><td>全程</td></tr><tr><td><code>refine</code></td><td>留洞构造</td><td>平方守恒</td></tr><tr><td><code>have</code></td><td>立中间结论</td><td>递降</td></tr><tr><td><code>calc</code></td><td>等式链</td><td>备选写法</td></tr><tr><td><code>exact</code></td><td>直接闭合</td><td>全程</td></tr><tr><td><code>rfl</code></td><td>定义相等</td><td>各基例</td></tr><tr><td><code>decide</code></td><td>算具体命题</td><td>约去因子</td></tr><tr><td><code>omega</code></td><td>线性算术</td><td>互斥、递降</td></tr><tr><td><code>exfalso</code></td><td>目标换成 <code>False</code></td><td>递降</td></tr><tr><td><code>absurd</code></td><td>矛盾收尾</td><td>关键引理</td></tr></tbody></table>
+<ul>
+<li>记不住没关系，<span class="hi">用的时候回来查表就行</span>；重要的是知道每一格属于「搬前提 / 改目标 / 收尾」哪一类。</li>
+<p>记号这一层通了，就可以回到数学本身。下一章从「无理」这个词开始，把它翻译成一个可操作的方程。</p>
+</ul>
+</article>
+<nav class="pager"><a href="05-tactics-structure.html">← 另外六个招式：把证明写成文章</a><a href="07-lean-basics.html">先认清一段 Lean 代码的骨架 →</a></nav>
+</main>
+</div>
+<script src="assets/site.js"></script>
+</body>
+</html>

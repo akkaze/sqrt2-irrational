@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>类型即命题：先弄懂这门语言的底层约定 · √2 是无理数</title>
 <meta name="description" content="用 Lean 4 逐步证明 √2 不是有理数的中文教程。">
-<link rel="stylesheet" href="assets/site.css">
+<link rel="stylesheet" href="assets/site.css?v=20261225b">
 </head>
 <body>
 <div id="bar"></div>
@@ -13,7 +13,7 @@
 <nav class="side">
   <a class="brand" href="index.html">√2 是无理数</a>
   <div class="sub">Lean 4 证明 · 循序渐进的教程</div>
-  <div class="grp">上篇 · 基础</div><ol><li><a class="" href="index.html">√2 是无理数</a></li><li><a class="on" href="01-curry-howard.html">类型即命题：先弄懂这门语言的底层约定</a></li><li><a class="" href="02-tactics.html">形式化证明与策略：把大目标拆成小目标</a></li><li><a class="" href="03-tactics-basic.html">六个基础招式：拆、代、收</a></li><li><a class="" href="04-tactics-structure.html">另外六个招式：把证明写成文章</a></li><li><a class="" href="05-notation.html">构造子与记号：把「设」和「取」翻译成机制</a></li><li><a class="" href="06-lean-basics.html">先认清一段 Lean 代码的骨架</a></li></ol><div class="grp">下篇 · 应用</div><ol><li><a class="" href="07-goal.html">把「无理」翻译成一个方程</a></li><li><a class="" href="08-def.html">用「存在」工作：构造与解构</a></li><li><a class="" href="09-parity.html">非奇即偶：第一个归纳证明</a></li><li><a class="" href="10-exclusive.html">奇偶互斥：一条不等式就够</a></li><li><a class="" href="11-square.html">平方不改变奇偶</a></li><li><a class="" href="12-key.html">关键的一步：平方是偶数，底数就是偶数</a></li><li><a class="" href="13-descent.html">无限递降：为什么「更小的解」不可能存在</a></li><li><a class="" href="14-theorem.html">主定理：把引理接起来</a></li><li><a class="" href="15-map.html">回头看：整条链路与用到的招式</a></li><li><a class="" href="16-verify.html">自己验证：跑一遍，然后把它改坏</a></li></ol>
+  <div class="grp">上篇 · 基础</div><ol><li><a class="" href="index.html">√2 是无理数</a></li><li><a class="on" href="01-curry-howard.html">类型即命题：先弄懂这门语言的底层约定</a></li><li><a class="" href="02-types.html">Pi 类型与 Prop 宇宙：Lean 里所有东西的归属</a></li><li><a class="" href="03-tactics.html">形式化证明与策略：把大目标拆成小目标</a></li><li><a class="" href="04-tactics-basic.html">六个基础招式：拆、代、收</a></li><li><a class="" href="05-tactics-structure.html">另外六个招式：把证明写成文章</a></li><li><a class="" href="06-notation.html">构造子与记号：把「设」和「取」翻译成机制</a></li><li><a class="" href="07-lean-basics.html">先认清一段 Lean 代码的骨架</a></li></ol><div class="grp">下篇 · 应用</div><ol><li><a class="" href="08-goal.html">把「无理」翻译成一个方程</a></li><li><a class="" href="09-def.html">用「存在」工作：构造与解构</a></li><li><a class="" href="10-parity.html">非奇即偶：第一个归纳证明</a></li><li><a class="" href="11-exclusive.html">奇偶互斥：一条不等式就够</a></li><li><a class="" href="12-square.html">平方不改变奇偶</a></li><li><a class="" href="13-key.html">关键的一步：平方是偶数，底数就是偶数</a></li><li><a class="" href="14-descent.html">无限递降：为什么「更小的解」不可能存在</a></li><li><a class="" href="15-theorem.html">主定理：把引理接起来</a></li><li><a class="" href="16-map.html">回头看：整条链路与用到的招式</a></li><li><a class="" href="17-verify.html">自己验证：跑一遍，然后把它改坏</a></li></ol>
   <div class="foot">
     <a href="https://github.com/akkaze/sqrt2-irrational">源代码</a><br>
     <a href="https://github.com/akkaze/sqrt2-irrational#readme">如何运行</a>
@@ -80,7 +80,7 @@
 <aside class="note"><b>一个直觉检验</b><p><code>A → A</code> 的证明是 <code>fun a =&gt; a</code>。那么 <code>A → B → A</code> 的证明是什么？答案是 <code>fun a _ =&gt; a</code>：拿到 <img class="eqi" src="assets/eqi-51.svg" alt="公式"> 的证明，忽略 <img class="eqi" src="assets/eqi-52.svg" alt="公式"> 的证明，把 <img class="eqi" src="assets/eqi-53.svg" alt="公式"> 交出去。你可以先在纸上想一想，后面我们会不断重复这种「构造项」的动作。</p></aside>
 <p>下一章看这套约定怎么落到实际操作上：证明不是一口气写出来的，而是一步一步把目标拆小的。</p>
 </article>
-<nav class="pager"><a href="index.html">← √2 是无理数</a><a href="02-tactics.html">形式化证明与策略：把大目标拆成小目标 →</a></nav>
+<nav class="pager"><a href="index.html">← √2 是无理数</a><a href="02-types.html">Pi 类型与 Prop 宇宙：Lean 里所有东西的归属 →</a></nav>
 </main>
 </div>
 <script src="assets/site.js"></script>

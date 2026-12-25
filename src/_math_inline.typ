@@ -107,6 +107,28 @@ $ B $
 #pagebreak()
 $ A $
 #pagebreak()
+$ n^2 $
+#pagebreak()
+$ n $
+#pagebreak()
+$ A $
+#pagebreak()
+$ B $
+#pagebreak()
+$ A $
+#pagebreak()
+$ B $
+#pagebreak()
+$ A $
+#pagebreak()
+$ B $
+#pagebreak()
+$ x $
+#pagebreak()
+$ x $
+#pagebreak()
+$ A $
+#pagebreak()
 $ n $
 #pagebreak()
 $ a : "Nat" $
@@ -190,6 +212,8 @@ $ b != 0 $
 $ b < 2b $
 #pagebreak()
 $ 4a^2 = 2q^2 $
+#pagebreak()
+$ p $
 #pagebreak()
 $ n = 2k $
 #pagebreak()

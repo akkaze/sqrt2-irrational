@@ -342,7 +342,7 @@ PAGE = """<!DOCTYPE html>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{page_title}</title>
 <meta name="description" content="用 Lean 4 逐步证明 √2 不是有理数的中文教程。">
-<link rel="stylesheet" href="assets/site.css">
+<link rel="stylesheet" href="assets/site.css?v=20261225b">
 </head>
 <body>
 <div id="bar"></div>
@@ -423,9 +423,9 @@ def main():
             _s, _t, _ = item
             return f'<li><a class="{"on" if _s == slug else ""}" href="{_s}.html">{_t}</a></li>'
         nav = ('<div class="grp">上篇 · 基础</div><ol>'
-               + "".join(_link(p) for p in pages[:7]) + '</ol>'
+               + "".join(_link(p) for p in pages[:8]) + '</ol>'
                + '<div class="grp">下篇 · 应用</div><ol>'
-               + "".join(_link(p) for p in pages[7:]) + '</ol>')
+               + "".join(_link(p) for p in pages[8:]) + '</ol>')
         prev = (f'<a href="{pages[idx - 1][0]}.html">← {pages[idx - 1][1]}</a>'
                 if idx > 0 else '<span class="ph">←</span>')
         nxt = (f'<a href="{pages[idx + 1][0]}.html">{pages[idx + 1][1]} →</a>'

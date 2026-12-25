@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pi 类型与 Prop 宇宙：Lean 里所有东西的归属 · √2 是无理数</title>
+<meta name="description" content="用 Lean 4 逐步证明 √2 不是有理数的中文教程。">
+<link rel="stylesheet" href="assets/site.css?v=20261225b">
+</head>
+<body>
+<div id="bar"></div>
+<div class="wrap">
+<nav class="side">
+  <a class="brand" href="index.html">√2 是无理数</a>
+  <div class="sub">Lean 4 证明 · 循序渐进的教程</div>
+  <div class="grp">上篇 · 基础</div><ol><li><a class="" href="index.html">√2 是无理数</a></li><li><a class="" href="01-curry-howard.html">类型即命题：先弄懂这门语言的底层约定</a></li><li><a class="on" href="02-types.html">Pi 类型与 Prop 宇宙：Lean 里所有东西的归属</a></li><li><a class="" href="03-tactics.html">形式化证明与策略：把大目标拆成小目标</a></li><li><a class="" href="04-tactics-basic.html">六个基础招式：拆、代、收</a></li><li><a class="" href="05-tactics-structure.html">另外六个招式：把证明写成文章</a></li><li><a class="" href="06-notation.html">构造子与记号：把「设」和「取」翻译成机制</a></li><li><a class="" href="07-lean-basics.html">先认清一段 Lean 代码的骨架</a></li></ol><div class="grp">下篇 · 应用</div><ol><li><a class="" href="08-goal.html">把「无理」翻译成一个方程</a></li><li><a class="" href="09-def.html">用「存在」工作：构造与解构</a></li><li><a class="" href="10-parity.html">非奇即偶：第一个归纳证明</a></li><li><a class="" href="11-exclusive.html">奇偶互斥：一条不等式就够</a></li><li><a class="" href="12-square.html">平方不改变奇偶</a></li><li><a class="" href="13-key.html">关键的一步：平方是偶数，底数就是偶数</a></li><li><a class="" href="14-descent.html">无限递降：为什么「更小的解」不可能存在</a></li><li><a class="" href="15-theorem.html">主定理：把引理接起来</a></li><li><a class="" href="16-map.html">回头看：整条链路与用到的招式</a></li><li><a class="" href="17-verify.html">自己验证：跑一遍，然后把它改坏</a></li></ol>
+  <div class="foot">
+    <a href="https://github.com/akkaze/sqrt2-irrational">源代码</a><br>
+    <a href="https://github.com/akkaze/sqrt2-irrational#readme">如何运行</a>
+  </div>
+</nav>
+<main>
+<article>
+<h1>Pi 类型与 Prop 宇宙：Lean 里所有东西的归属</h1>
+<p class="lede">上一章说「命题即类型」。这一章回答更基础的问题：类型本身住在哪，函数类型为什么能表达「对所有」，命题和数据的层级差在哪里。</p>
+<h2>Pi 类型：依赖函数</h2>
+<p>Lean 里所有的「对所有」都是<strong>依赖函数类型</strong>，写作 <code>∀ x : α, β x</code>：</p>
+<pre data-lang="lean"><code><span class="c">-- 依赖函数：返回的类型依赖输入</span>
+<span class="k">def</span> evenToHalf (n : <span class="t">Nat</span>) (h : <span class="t">Even</span> n) : <span class="t">Nat</span> := n / <span class="n">2</span>
+
+<span class="c">-- 非依赖的普通函数只是它的特例</span>
+<span class="k">def</span> double (n : <span class="t">Nat</span>) : <span class="t">Nat</span> := <span class="n">2</span> * n</code></pre>
+<ul>
+<li><code>evenToHalf</code> 的第二个参数 <code>h</code> 的类型是 <code>Even n</code>，<span class="hi">依赖第一个参数 <code>n</code></span>。这就是「依赖」的含义：返回类型或参数类型里出现了前面的变量。</li>
+<li><code>double</code> 的类型是 <code>Nat → Nat</code>，可写成 <code>∀ _ : Nat, Nat</code>——返回类型不依赖输入，于是退化成普通的箭头类型。</li>
+<li>换句话说：<span class="hi"><code>A → B</code> 只是 <code>∀ x : A, B</code> 的简写</span>，只是那个变量没被用到。</li>
+<p>证明里最常见的依赖函数就是定理的全称：</p>
+</ul>
+<pre data-lang="lean"><code><span class="k">theorem</span> even_of_mul_self_even {n : <span class="t">Nat</span>} (h : <span class="t">Even</span> (n * n)) : <span class="t">Even</span> n
+
+<span class="c">-- 它的完整类型是：</span>
+<span class="c">-- ∀ {n : Nat}, Even (n * n) → Even n</span></code></pre>
+<ul>
+<li>花括号 <code>{n : Nat}</code> 表示<strong>隐式参数</strong>：Lean 会根据后面的类型自动推断，不必手写。</li>
+<li>这条定理作为一个「函数」的身份很直白：喂给它一个 <code>n</code> 和一份「<img class="eqi" src="assets/eqi-54.svg" alt="公式"> 是偶数」的证明，它吐出「<img class="eqi" src="assets/eqi-55.svg" alt="公式"> 是偶数」的证明。</li>
+<li>这就是为什么 <code>exact even_of_mul_self_even h</code> 能工作：<span class="hi">应用定理 = 调用函数</span>。</li>
+</ul>
+<h2>Prop：命题住的宇宙</h2>
+<p>每个类型都有一个「住在哪一层」的归属：</p>
+<pre data-lang="lean"><code>#check <span class="t">Nat</span>    <span class="c">-- Nat : Type</span>
+#check <span class="t">Prop</span>   <span class="c">-- Prop : Type</span>
+#check <span class="t">True</span>   <span class="c">-- True : Prop</span></code></pre>
+<ul>
+<li><code>Nat</code> 的类型是 <code>Type</code>：数据住在类型层。</li>
+<li><code>Prop</code> 的类型也是 <code>Type</code>：命题本身也是一个类型，只不过它住在<span class="hi">专门的命题层</span>。</li>
+<li><code>True</code> 的类型是 <code>Prop</code>：具体命题住在命题层。</li>
+<p>这个分层不是为了好看，它有一个实际后果：<strong>命题的证明不参与计算</strong>。</p>
+<li>两份 <code>Even 4</code> 的证明在 Lean 眼里没有区别，编译器可以只保留一份、甚至整个擦掉——这叫<strong>证明无关性</strong>。</li>
+<li>所以你可以放心地在类型里塞进任意复杂的命题，<span class="hi">不会拖慢运行</span>。</li>
+<li>反过来说，<code>Nat</code> 的值不能这样擦除：<code>2</code> 和 <code>3</code> 是不同的数据，程序行为依赖它们。</li>
+</ul>
+<h2>项目里用到的类型一览</h2>
+<table><thead><tr><th>数学写法</th><th>Lean 类型</th><th>值长什么样</th></tr></thead><tbody><tr><td>自然数</td><td><code>Nat</code></td><td><code>0</code>、<code>1</code>、<code>n + 1</code></td></tr><tr><td><img class="eqi" src="assets/eqi-56.svg" alt="公式"> 且 <img class="eqi" src="assets/eqi-57.svg" alt="公式"></td><td><code>A ∧ B</code></td><td>序对 <code>⟨ha, hb⟩</code></td></tr><tr><td><img class="eqi" src="assets/eqi-58.svg" alt="公式"> 或 <img class="eqi" src="assets/eqi-59.svg" alt="公式"></td><td><code>A ∨ B</code></td><td><code>Or.inl ha</code> 或 <code>Or.inr hb</code></td></tr><tr><td>若 <img class="eqi" src="assets/eqi-60.svg" alt="公式"> 则 <img class="eqi" src="assets/eqi-61.svg" alt="公式"></td><td><code>A → B</code></td><td>函数 <code>fun ha =&gt; ...</code></td></tr><tr><td>对所有 <img class="eqi" src="assets/eqi-62.svg" alt="公式"></td><td><code>∀ x, P x</code></td><td>函数 <code>fun x =&gt; ...</code></td></tr><tr><td>存在 <img class="eqi" src="assets/eqi-63.svg" alt="公式"></td><td><code>∃ x, P x</code></td><td>序对 <code>⟨x, hx⟩</code></td></tr><tr><td><img class="eqi" src="assets/eqi-64.svg" alt="公式"> 不成立</td><td><code>¬ A</code>，即 <code>A → False</code></td><td>函数 <code>fun ha =&gt; ...</code></td></tr><tr><td>两者等价</td><td><code>A ↔ B</code></td><td>一对函数 <code>⟨前, 后⟩</code></td></tr><tr><td>相等</td><td><code>a = b</code></td><td><code>rfl</code> 或一条等式证明</td></tr><tr><td>矛盾</td><td><code>False</code></td><td><span class="hi">没有任何值</span></td></tr></tbody></table>
+<ul>
+<li>最右一列是这章的重点：每个类型都对应一种「值长什么样」，而<span class="hi">值就是证明</span>。</li>
+<li><code>False</code> 那一行是唯一空着的：它没有构造子，所以谁也不可能凭空造出一个。</li>
+<li>表格里的 <code>∧</code>、<code>∨</code>、<code>∃</code> 在 Lean 里不是关键字，而是<strong>归纳类型</strong>——它们由构造子定义，也就是下一节要讲的两种造值方式之一。</li>
+</ul>
+<h2>类型关系图</h2>
+<p>把上面的层级画出来，谁属于谁、谁作用于谁就一目了然：</p>
+<figure><img src="assets/08-type-map.svg" alt="类型关系：Type 之下分数据与命题两层，证明住在命题之下" loading="lazy"><figcaption>类型关系：Type 之下分数据与命题两层，证明住在命题之下</figcaption></figure>
+<ul>
+<li>最上层 <code>Type</code> 是<span class="hi">所有类型的类型</span>：<code>Nat</code> 和 <code>Prop</code> 都在它下面。</li>
+<li>中间分成两支：左边是数据（<code>Nat</code> 与它的值 <code>2</code>），右边是命题（<code>Prop</code> 与具体命题 <code>Even 2</code>）。</li>
+<li>最下面一层是证明：<code>h : Even 2</code> 住在命题之下，<span class="hi">它是命题的元素，不是类型的元素</span>。</li>
+<li>读这张图的方式：竖线是「属于」，从下往上是「是什么的成员」。</li>
+</ul>
+<h2>Pi 类型 vs 归纳类型：两种造值哲学</h2>
+<p>Lean 里造一个值只有两条路：</p>
+<table><thead><tr><th></th><th>Pi 类型（函数）</th><th>归纳类型（数据与命题）</th></tr></thead><tbody><tr><td>写法</td><td><code>∀ x, P x</code>、<code>A → B</code></td><td><code>inductive</code> 声明的类型</td></tr><tr><td>造值</td><td>写一个函数 <code>fun x =&gt; ...</code></td><td>用构造子，如 <code>Or.inl</code>、<code>Exists.intro</code></td></tr><tr><td>拆值</td><td>应用它：<code>f a</code></td><td>模式匹配、<code>cases</code>、<code>obtain</code></td></tr><tr><td>例子</td><td>定理本身、<code>Nat.succ</code></td><td><code>Nat</code>、<code>And</code>、<code>Or</code>、<code>Exists</code>、<code>Eq</code></td></tr></tbody></table>
+<ul>
+<li>两条路对应两种日常动作：<strong>函数靠应用</strong>，<strong>数据靠拆解</strong>。</li>
+<li>这也解释了策略的分工：<code>intro</code> 面对的是 Pi（把参数搬进来），<code>cases</code>/<code>obtain</code> 面对的是归纳类型（按构造子分情形）。</li>
+<li>一个证明里两种动作交替出现，就是前几章那张「假设区在长、目标在缩」的图。</li>
+<p>类型这一层看清之后，可以回到证明的写法了。下一章讲策略——它本质上是在替你填这两类值。</p>
+</ul>
+</article>
+<nav class="pager"><a href="01-curry-howard.html">← 类型即命题：先弄懂这门语言的底层约定</a><a href="03-tactics.html">形式化证明与策略：把大目标拆成小目标 →</a></nav>
+</main>
+</div>
+<script src="assets/site.js"></script>
+</body>
+</html>
