@@ -583,6 +583,14 @@ $ 2 $
 #pagebreak()
 $ 2 != 0 $
 #pagebreak()
+$ n = 2k $
+#pagebreak()
+$ 2k^2 $
+#pagebreak()
+$ a = b = c $
+#pagebreak()
+$ 2 != 0 $
+#pagebreak()
 $ q $
 #pagebreak()
 $ q = 0 $

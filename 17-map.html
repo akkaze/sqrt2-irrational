@@ -55,7 +55,14 @@
 <p><strong>模式二：分类要配互斥</strong>。每次说「分两种情形」，都得确认两种情形不重叠。少这一步，证明会留下一个隐蔽的漏洞。</p>
 <p><strong>模式三：矛盾用来关死路</strong>。当某条分支不可能成立时，不必硬证结论，直接造矛盾，再用空类型收尾即可。</p>
 <aside class="note"><b>一个反直觉的收获</b><p>这套证明里最难的部分不是数学，而是<strong>把「显然」写清楚</strong>：<img class="eqi" src="assets/eqi-289.svg" alt="公式"> 要几步重写，<img class="eqi" src="assets/eqi-290.svg" alt="公式"> 可以约去要先证明 <img class="eqi" src="assets/eqi-291.svg" alt="公式">。形式化的价值正在于此——它逼你把省略的每一处都补上。</p></aside>
+<h2>每个策略的纸面说法</h2>
+<p>回头看时最有用的一张表：写证明卡住的时候，先想「这句话在纸上会怎么说」，再去找对应的策略。</p>
+<table><thead><tr><th>策略</th><th>纸面说法</th><th>在本项目出现的位置</th></tr></thead><tbody><tr><td><code>intro</code></td><td>「设……」「任取……」「反证：假设……」</td><td>主定理、递降</td></tr><tr><td><code>obtain</code></td><td>「设 <img class="eqi" src="assets/eqi-292.svg" alt="公式">」「取出它的商」</td><td>奇偶、平方守恒</td></tr><tr><td><code>rw</code></td><td>「代入」「由……改写」「即」</td><td>全程</td></tr><tr><td><code>rfl</code></td><td>「两边显然相等」</td><td>各基例</td></tr><tr><td><code>exact</code></td><td>「由……即得」「正是所证」</td><td>全程</td></tr><tr><td><code>refine</code></td><td>「取 <img class="eqi" src="assets/eqi-293.svg" alt="公式">，余下验证等式」</td><td>平方守恒</td></tr><tr><td><code>have</code></td><td>「先证一个辅助结论」</td><td>递降</td></tr><tr><td><code>calc</code></td><td>「于是 <img class="eqi" src="assets/eqi-294.svg" alt="公式">」</td><td>备选写法</td></tr><tr><td><code>decide</code></td><td>「显然 <img class="eqi" src="assets/eqi-295.svg" alt="公式">」</td><td>约去因子</td></tr><tr><td><code>omega</code></td><td>「简单计算可得」「显然矛盾」</td><td>互斥、递降</td></tr><tr><td><code>absurd</code></td><td>「与……矛盾」</td><td>关键引理（<code>.elim</code>）</td></tr><tr><td><code>exfalso</code></td><td>「只要能推出矛盾就够了」</td><td>递降</td></tr></tbody></table>
+<ul>
+<li>这张表可以倒着用：读到论文里一句「显然」，就想它对应哪个策略——<span class="hi">多数「显然」都能落到 <code>rfl</code>、<code>decide</code> 或 <code>omega</code></span>。</li>
+<li>落在表外的「显然」，通常意味着真的要证一步引理。</li>
 <p>最后一步：自己跑一遍，看看它是不是真的成立。</p>
+</ul>
 </article>
 <nav class="pager"><a href="16-trust.html">← 证明为什么可信：三条标准与三条公理</a><a href="18-verify.html">自己验证：跑一遍，然后把它改坏 →</a></nav>
 </main>
