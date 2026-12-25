@@ -425,10 +425,19 @@ def main():
         def _link(item):
             _s, _t, _ = item
             return f'<li><a class="{"on" if _s == slug else ""}" href="{_s}.html">{_t}</a></li>'
-        nav = ('<div class="grp">上篇 · 基础</div><ol>'
-               + "".join(_link(p) for p in pages[:11]) + '</ol>'
-               + '<div class="grp">下篇 · 应用</div><ol>'
-               + "".join(_link(p) for p in pages[11:]) + '</ol>')
+        SECTIONS = [("上篇 · 语言", ("01", "02", "03")),
+                    ("上篇 · 证明工具", ("04", "05", "06", "07")),
+                    ("上篇 · 工程与可信", ("08", "09", "10")),
+                    ("下篇 · 翻译命题", ("11", "12")),
+                    ("下篇 · 奇偶层", ("13", "14", "15")),
+                    ("下篇 · 收尾", ("16", "17", "18")),
+                    ("下篇 · 复盘", ("19", "20"))]
+        nav = ""
+        for grp, nums in SECTIONS:
+            items = [p for p in pages if p[0][:2] in nums]
+            if not items:
+                continue
+            nav += f'<div class="grp">{grp}</div><ol>' + "".join(_link(p) for p in items) + '</ol>'
         prev = (f'<a href="{pages[idx - 1][0]}.html">← {pages[idx - 1][1]}</a>'
                 if idx > 0 else '<span class="ph">←</span>')
         nxt = (f'<a href="{pages[idx + 1][0]}.html">{pages[idx + 1][1]} →</a>'

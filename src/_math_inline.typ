@@ -259,6 +259,14 @@ $ x $
 #pagebreak()
 $ A $
 #pagebreak()
+$ 0 $
+#pagebreak()
+$ n+1 $
+#pagebreak()
+$ x $
+#pagebreak()
+$ a = a $
+#pagebreak()
 $ n $
 #pagebreak()
 $ a : "Nat" $
@@ -365,10 +373,6 @@ $ 4a^2 = 2q^2 $
 #pagebreak()
 $ n = 2k $
 #pagebreak()
-$ p $
-#pagebreak()
-$ n = 2k $
-#pagebreak()
 $ n = 2k $
 #pagebreak()
 $ 0 = 2 dot 0 $
@@ -407,13 +411,9 @@ $ x $
 #pagebreak()
 $ x $
 #pagebreak()
-$ 0 $
+$ p $
 #pagebreak()
-$ n+1 $
-#pagebreak()
-$ x $
-#pagebreak()
-$ a = a $
+$ n = 2k $
 #pagebreak()
 $ k $
 #pagebreak()

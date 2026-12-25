@@ -15,7 +15,7 @@
   <div class="sub">Lean 4 证明 · 循序渐进的教程</div>
   <div class="quote">「数学存于万物之中。」<span class="who">毕达哥拉斯</span></div>
   <button class="navbtn" type="button" aria-expanded="false">目录 ▾</button>
-  <div class="navbody"><div class="grp">上篇 · 基础</div><ol><li><a class="" href="index.html">√2 是无理数</a></li><li><a class="" href="01-curry-howard.html">类型即命题：先弄懂这门语言的底层约定</a></li><li><a class="" href="02-types.html">Pi 与 Sigma：依赖类型的两大构造</a></li><li><a class="" href="03-tactics.html">形式化证明与策略：把大目标拆成小目标</a></li><li><a class="" href="04-tactics-basic.html">拆与收：七个基本招式</a></li><li><a class="" href="05-tactics-structure.html">构造与判定：另外六个</a></li><li><a class="" href="06-mathlib.html">Mathlib 生态写法：rcases 与 rintro</a></li><li><a class="" href="07-notation.html">构造子与记号：把「设」和「取」翻译成机制</a></li><li><a class="on" href="08-inductive.html">归纳类型与递归：类型是怎么被定义出来的</a></li><li><a class="" href="09-lean-basics.html">先认清一段 Lean 代码的骨架</a></li><li><a class="" href="10-trust.html">证明为什么可信：三条标准与三条公理</a></li></ol><div class="grp">下篇 · 应用</div><ol><li><a class="" href="11-goal.html">把「无理」翻译成一个方程</a></li><li><a class="" href="12-def.html">用「存在」工作：构造与解构</a></li><li><a class="" href="13-parity.html">非奇即偶：第一个归纳证明</a></li><li><a class="" href="14-exclusive.html">奇偶互斥：一条不等式就够</a></li><li><a class="" href="15-square.html">平方不改变奇偶</a></li><li><a class="" href="16-key.html">关键的一步：平方是偶数，底数就是偶数</a></li><li><a class="" href="17-descent.html">无限递降：为什么「更小的解」不可能存在</a></li><li><a class="" href="18-theorem.html">主定理：把引理接起来</a></li><li><a class="" href="19-map.html">回头看：整条链路与用到的招式</a></li><li><a class="" href="20-verify.html">自己验证：跑一遍，然后把它改坏</a></li></ol>
+  <div class="navbody"><div class="grp">上篇 · 语言</div><ol><li><a class="" href="01-curry-howard.html">类型即命题：先弄懂这门语言的底层约定</a></li><li><a class="" href="02-types.html">Pi 与 Sigma：依赖类型的两大构造</a></li><li><a class="on" href="03-inductive.html">归纳类型与递归：类型是怎么被定义出来的</a></li></ol><div class="grp">上篇 · 证明工具</div><ol><li><a class="" href="04-tactics.html">形式化证明与策略：把大目标拆成小目标</a></li><li><a class="" href="05-tactics-basic.html">拆与收：七个基本招式</a></li><li><a class="" href="06-tactics-structure.html">构造与判定：另外六个</a></li><li><a class="" href="07-notation.html">构造子与记号：把「设」和「取」翻译成机制</a></li></ol><div class="grp">上篇 · 工程与可信</div><ol><li><a class="" href="08-mathlib.html">Mathlib 生态写法：rcases 与 rintro</a></li><li><a class="" href="09-lean-basics.html">先认清一段 Lean 代码的骨架</a></li><li><a class="" href="10-trust.html">证明为什么可信：三条标准与三条公理</a></li></ol><div class="grp">下篇 · 翻译命题</div><ol><li><a class="" href="11-goal.html">把「无理」翻译成一个方程</a></li><li><a class="" href="12-def.html">用「存在」工作：构造与解构</a></li></ol><div class="grp">下篇 · 奇偶层</div><ol><li><a class="" href="13-parity.html">非奇即偶：第一个归纳证明</a></li><li><a class="" href="14-exclusive.html">奇偶互斥：一条不等式就够</a></li><li><a class="" href="15-square.html">平方不改变奇偶</a></li></ol><div class="grp">下篇 · 收尾</div><ol><li><a class="" href="16-key.html">关键的一步：平方是偶数，底数就是偶数</a></li><li><a class="" href="17-descent.html">无限递降：为什么「更小的解」不可能存在</a></li><li><a class="" href="18-theorem.html">主定理：把引理接起来</a></li></ol><div class="grp">下篇 · 复盘</div><ol><li><a class="" href="19-map.html">回头看：整条链路与用到的招式</a></li><li><a class="" href="20-verify.html">自己验证：跑一遍，然后把它改坏</a></li></ol>
   <div class="foot">
     <a href="https://github.com/akkaze/sqrt2-irrational">源代码</a><br>
     <a href="https://github.com/akkaze/sqrt2-irrational#readme">如何运行</a>
@@ -25,7 +25,7 @@
 <main>
 <article>
 <h1>归纳类型与递归：类型是怎么被定义出来的</h1>
-<p class="lede">上一章讲了构造子怎么用。这一章反过来问：类型本身是怎么造出来的？答案只有一句——列举它的所有造法。</p>
+<p class="lede">前两章讲了命题、类型与量词。这一章往回退一步：类型本身是怎么被定义出来的？答案只有一句——列举它的所有造法。</p>
 <h2>一个类型 = 一组构造子</h2>
 <p>Lean 里定义新类型的标准方式是 <code>inductive</code>：</p>
 <pre data-lang="lean"><code>inductive <span class="t">Nat</span> <span class="k">where</span>
@@ -38,7 +38,7 @@
 <li>由此得到一条铁律：<span class="hi">对归纳类型做证明，只要覆盖所有构造子就够了</span>。</li>
 </ul>
 <h2>本项目会用到的归纳类型</h2>
-<table><thead><tr><th>类型</th><th>构造子</th><th>直觉</th></tr></thead><tbody><tr><td><code>Nat</code></td><td><code>zero</code>、<code>succ n</code></td><td><img class="eqi" src="assets/eqi-204.svg" alt="公式">、<img class="eqi" src="assets/eqi-205.svg" alt="公式"></td></tr><tr><td><code>Or P Q</code></td><td><code>Or.inl h</code>、<code>Or.inr h</code></td><td>左成立、右成立</td></tr><tr><td><code>And P Q</code></td><td><code>And.intro hp hq</code></td><td>两条一起成立</td></tr><tr><td><code>Exists P</code></td><td><code>Exists.intro x hx</code></td><td>见证 <img class="eqi" src="assets/eqi-206.svg" alt="公式"> 加证据 <code>hx</code></td></tr><tr><td><code>Eq a b</code></td><td><code>Eq.refl a</code></td><td>只有 <img class="eqi" src="assets/eqi-207.svg" alt="公式"> 这一种</td></tr><tr><td><code>False</code></td><td><em>无</em></td><td>无法构造</td></tr></tbody></table>
+<table><thead><tr><th>类型</th><th>构造子</th><th>直觉</th></tr></thead><tbody><tr><td><code>Nat</code></td><td><code>zero</code>、<code>succ n</code></td><td><img class="eqi" src="assets/eqi-130.svg" alt="公式">、<img class="eqi" src="assets/eqi-131.svg" alt="公式"></td></tr><tr><td><code>Or P Q</code></td><td><code>Or.inl h</code>、<code>Or.inr h</code></td><td>左成立、右成立</td></tr><tr><td><code>And P Q</code></td><td><code>And.intro hp hq</code></td><td>两条一起成立</td></tr><tr><td><code>Exists P</code></td><td><code>Exists.intro x hx</code></td><td>见证 <img class="eqi" src="assets/eqi-132.svg" alt="公式"> 加证据 <code>hx</code></td></tr><tr><td><code>Eq a b</code></td><td><code>Eq.refl a</code></td><td>只有 <img class="eqi" src="assets/eqi-133.svg" alt="公式"> 这一种</td></tr><tr><td><code>False</code></td><td><em>无</em></td><td>无法构造</td></tr></tbody></table>
 <ul>
 <li>前四行应该很眼熟：<code>Or</code>、<code>And</code>、<code>Exists</code> 就是 <code>∨</code>、<code>∧</code>、<code>∃</code> 的真身。</li>
 <li><code>Eq</code> 只有一个构造子 <code>refl</code>：<span class="hi">能证明的相等，都是「同一个东西」</span>。这正是 <code>rfl</code> 威力的来源。</li>
@@ -85,10 +85,10 @@
 <li>定义函数：按构造子分派，递归必须变小。</li>
 <li>证明定理：按构造子分情形，递归分支拿归纳假设。</li>
 <li>三条规则同源，<span class="hi">都是「把构造方式穷尽」这一件事</span>。</li>
-<p>下一章回到具体代码：一段定理由哪几个部件组成，报错该怎么读。</p>
+<p>下一章开始讲策略：拿到一个目标之后，怎么一步步把它拆开、变形、收掉。</p>
 </ul>
 </article>
-<nav class="pager"><a href="07-notation.html">← 构造子与记号：把「设」和「取」翻译成机制</a><a href="09-lean-basics.html">先认清一段 Lean 代码的骨架 →</a></nav>
+<nav class="pager"><a href="02-types.html">← Pi 与 Sigma：依赖类型的两大构造</a><a href="04-tactics.html">形式化证明与策略：把大目标拆成小目标 →</a></nav>
 </main>
 </div>
 <script src="assets/site.js"></script>
