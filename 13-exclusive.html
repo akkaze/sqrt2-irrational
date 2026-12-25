@@ -15,7 +15,7 @@
   <div class="sub">Lean 4 证明 · 循序渐进的教程</div>
   <div class="quote">「数学存于万物之中。」<span class="who">毕达哥拉斯</span></div>
   <button class="navbtn" type="button" aria-expanded="false">目录 ▾</button>
-  <div class="navbody"><div class="grp">上篇 · 基础</div><ol><li><a class="" href="index.html">√2 是无理数</a></li><li><a class="" href="01-curry-howard.html">类型即命题：先弄懂这门语言的底层约定</a></li><li><a class="" href="02-types.html">Pi 与 Sigma：依赖类型的两大构造</a></li><li><a class="" href="03-tactics.html">形式化证明与策略：把大目标拆成小目标</a></li><li><a class="" href="04-tactics-basic.html">拆与收：七个基本招式</a></li><li><a class="" href="05-tactics-structure.html">构造与判定：另外六个</a></li><li><a class="" href="06-mathlib.html">Mathlib 生态写法：rcases 与 rintro</a></li><li><a class="" href="07-notation.html">构造子与记号：把「设」和「取」翻译成机制</a></li><li><a class="" href="08-lean-basics.html">先认清一段 Lean 代码的骨架</a></li></ol><div class="grp">下篇 · 应用</div><ol><li><a class="" href="09-goal.html">把「无理」翻译成一个方程</a></li><li><a class="" href="10-def.html">用「存在」工作：构造与解构</a></li><li><a class="" href="11-parity.html">非奇即偶：第一个归纳证明</a></li><li><a class="on" href="12-exclusive.html">奇偶互斥：一条不等式就够</a></li><li><a class="" href="13-square.html">平方不改变奇偶</a></li><li><a class="" href="14-key.html">关键的一步：平方是偶数，底数就是偶数</a></li><li><a class="" href="15-descent.html">无限递降：为什么「更小的解」不可能存在</a></li><li><a class="" href="16-theorem.html">主定理：把引理接起来</a></li><li><a class="" href="17-trust.html">证明为什么可信：三条标准与三条公理</a></li><li><a class="" href="18-map.html">回头看：整条链路与用到的招式</a></li><li><a class="" href="19-verify.html">自己验证：跑一遍，然后把它改坏</a></li></ol>
+  <div class="navbody"><div class="grp">上篇 · 基础</div><ol><li><a class="" href="index.html">√2 是无理数</a></li><li><a class="" href="01-curry-howard.html">类型即命题：先弄懂这门语言的底层约定</a></li><li><a class="" href="02-types.html">Pi 与 Sigma：依赖类型的两大构造</a></li><li><a class="" href="03-tactics.html">形式化证明与策略：把大目标拆成小目标</a></li><li><a class="" href="04-tactics-basic.html">拆与收：七个基本招式</a></li><li><a class="" href="05-tactics-structure.html">构造与判定：另外六个</a></li><li><a class="" href="06-mathlib.html">Mathlib 生态写法：rcases 与 rintro</a></li><li><a class="" href="07-notation.html">构造子与记号：把「设」和「取」翻译成机制</a></li><li><a class="" href="08-lean-basics.html">先认清一段 Lean 代码的骨架</a></li><li><a class="" href="09-trust.html">证明为什么可信：三条标准与三条公理</a></li></ol><div class="grp">下篇 · 应用</div><ol><li><a class="" href="10-goal.html">把「无理」翻译成一个方程</a></li><li><a class="" href="11-def.html">用「存在」工作：构造与解构</a></li><li><a class="" href="12-parity.html">非奇即偶：第一个归纳证明</a></li><li><a class="on" href="13-exclusive.html">奇偶互斥：一条不等式就够</a></li><li><a class="" href="14-square.html">平方不改变奇偶</a></li><li><a class="" href="15-key.html">关键的一步：平方是偶数，底数就是偶数</a></li><li><a class="" href="16-descent.html">无限递降：为什么「更小的解」不可能存在</a></li><li><a class="" href="17-theorem.html">主定理：把引理接起来</a></li><li><a class="" href="18-map.html">回头看：整条链路与用到的招式</a></li><li><a class="" href="19-verify.html">自己验证：跑一遍，然后把它改坏</a></li></ol>
   <div class="foot">
     <a href="https://github.com/akkaze/sqrt2-irrational">源代码</a><br>
     <a href="https://github.com/akkaze/sqrt2-irrational#readme">如何运行</a>
@@ -25,12 +25,12 @@
 <main>
 <article>
 <h1>奇偶互斥：一条不等式就够</h1>
-<p class="lede">一个数不可能既是 <img class="eqi" src="assets/eqi-196.svg" alt="公式"> 又是 <img class="eqi" src="assets/eqi-197.svg" alt="公式">。看上去要用很多话说明，实际只要一条算术判定。</p>
+<p class="lede">一个数不可能既是 <img class="eqi" src="assets/eqi-208.svg" alt="公式"> 又是 <img class="eqi" src="assets/eqi-209.svg" alt="公式">。看上去要用很多话说明，实际只要一条算术判定。</p>
 <h2>命题</h2>
 <p><div class="eqb"><img src="assets/eqb-5.svg" alt="公式"></div></p>
 <ul>
-<li>换成熟悉的写法：<img class="eqi" src="assets/eqi-198.svg" alt="公式">。</li>
-<li>等价于「若 <img class="eqi" src="assets/eqi-199.svg" alt="公式"> 且 <img class="eqi" src="assets/eqi-200.svg" alt="公式">，则矛盾」。</li>
+<li>换成熟悉的写法：<img class="eqi" src="assets/eqi-210.svg" alt="公式">。</li>
+<li>等价于「若 <img class="eqi" src="assets/eqi-211.svg" alt="公式"> 且 <img class="eqi" src="assets/eqi-212.svg" alt="公式">，则矛盾」。</li>
 <li><span class="hi">这条引理的作用是给「分类讨论」上锁</span>：保证两支不重叠，分完就穷尽了。</li>
 </ul>
 <h2>证明</h2>
@@ -39,7 +39,7 @@
   <span class="k">obtain</span> ⟨b, hb⟩ := ho
   <span class="k">omega</span></code></pre>
 <ul>
-<li>前两行把两个存在拆开，得到 <img class="eqi" src="assets/eqi-201.svg" alt="公式"> 和 <img class="eqi" src="assets/eqi-202.svg" alt="公式">。</li>
+<li>前两行把两个存在拆开，得到 <img class="eqi" src="assets/eqi-213.svg" alt="公式"> 和 <img class="eqi" src="assets/eqi-214.svg" alt="公式">。</li>
 <li>第三行 <code>omega</code> 处理剩下的算术矛盾。</li>
 <li><span class="hi">整条证明就是「拆开 + 判死」两步</span>，没有第三个动作。</li>
 </ul>
@@ -47,9 +47,9 @@
 <p><code>omega</code> 是 Lean 自带的<strong>线性整数算术判定器</strong>。你给它一堆「整数之间的加减与不等关系」，它要么找到一个矛盾，要么给出一个满足所有条件的赋值。</p>
 <ul>
 <li>它能处理：加法、减法、乘常数、比较、等式、整除的简单情形。</li>
-<li>它不能处理：变量乘变量（比如 <img class="eqi" src="assets/eqi-203.svg" alt="公式">）、除法、复杂的非线性关系。</li>
+<li>它不能处理：变量乘变量（比如 <img class="eqi" src="assets/eqi-215.svg" alt="公式">）、除法、复杂的非线性关系。</li>
 <li>输出只有两种：<span class="hi">证完，或者明确告诉你「搞不定」</span>，不会瞎猜。</li>
-<p>在这里，两式相减得到 <img class="eqi" src="assets/eqi-204.svg" alt="公式">，即「偶数等于奇数」，<code>omega</code> 一眼看出无解。</p>
+<p>在这里，两式相减得到 <img class="eqi" src="assets/eqi-216.svg" alt="公式">，即「偶数等于奇数」，<code>omega</code> 一眼看出无解。</p>
 </ul>
 <aside class="note"><b>为什么它不需要额外假设</b><p><code>2a = 2b + 1</code> 在整数上无解，这是纯算术事实，不依赖任何数学库。<code>omega</code> 内部把等式化成线性约束求解，所以这类「差一个 1」的矛盾是它的主场。</p></aside>
 <h2>把它接进证明里</h2>
@@ -58,7 +58,7 @@
   <span class="k">fun</span> he =&gt; even_ne_odd he h</code></pre>
 <ul>
 <li><code>¬ Even n</code> 的定义就是 <code>Even n → False</code>。</li>
-<li>所以证明它只需要一个函数：<span class="hi">给一个「<img class="eqi" src="assets/eqi-205.svg" alt="公式"> 偶」的证明，我就能造出矛盾</span>。</li>
+<li>所以证明它只需要一个函数：<span class="hi">给一个「<img class="eqi" src="assets/eqi-217.svg" alt="公式"> 偶」的证明，我就能造出矛盾</span>。</li>
 <li><code>fun he =&gt; even_ne_odd he h</code> 正是这个函数：把两个相反的证明喂给互斥引理。</li>
 </ul>
 <aside class="note warn"><b>顺序要对</b><p><code>even_ne_odd</code> 的参数顺序是「先偶、后奇」。写成 <code>even_ne_odd h he</code> 会报类型不匹配。这类错误很常见，读错误信息里两边的类型就行。</p></aside>
@@ -67,11 +67,11 @@
 <ol>
 <li><strong>分类</strong>：任何自然数非偶即奇。</li>
 <li><strong>互斥</strong>：不可能同时是两种。</li>
-<li><strong>定义</strong>：偶是 <img class="eqi" src="assets/eqi-206.svg" alt="公式">，奇是 <img class="eqi" src="assets/eqi-207.svg" alt="公式">。</li>
+<li><strong>定义</strong>：偶是 <img class="eqi" src="assets/eqi-218.svg" alt="公式">，奇是 <img class="eqi" src="assets/eqi-219.svg" alt="公式">。</li>
 <p>还差一件事：平方之后，奇偶性会不会变。下一章就来处理它——那是唯一需要真正做代数的地方。</p>
 </ol>
 </article>
-<nav class="pager"><a href="11-parity.html">← 非奇即偶：第一个归纳证明</a><a href="13-square.html">平方不改变奇偶 →</a></nav>
+<nav class="pager"><a href="12-parity.html">← 非奇即偶：第一个归纳证明</a><a href="14-square.html">平方不改变奇偶 →</a></nav>
 </main>
 </div>
 <script src="assets/site.js"></script>

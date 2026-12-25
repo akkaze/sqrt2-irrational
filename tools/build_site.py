@@ -426,9 +426,9 @@ def main():
             _s, _t, _ = item
             return f'<li><a class="{"on" if _s == slug else ""}" href="{_s}.html">{_t}</a></li>'
         nav = ('<div class="grp">上篇 · 基础</div><ol>'
-               + "".join(_link(p) for p in pages[:9]) + '</ol>'
+               + "".join(_link(p) for p in pages[:10]) + '</ol>'
                + '<div class="grp">下篇 · 应用</div><ol>'
-               + "".join(_link(p) for p in pages[9:]) + '</ol>')
+               + "".join(_link(p) for p in pages[10:]) + '</ol>')
         prev = (f'<a href="{pages[idx - 1][0]}.html">← {pages[idx - 1][1]}</a>'
                 if idx > 0 else '<span class="ph">←</span>')
         nxt = (f'<a href="{pages[idx + 1][0]}.html">{pages[idx + 1][1]} →</a>'
