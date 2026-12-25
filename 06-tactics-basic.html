@@ -27,7 +27,7 @@
 <article>
 <h1>拆与收：七个基本招式</h1>
 <p class="lede">证明里八成的时间只用这七个动作：三个负责拆，三个负责收，一个负责归纳。</p>
-<p>上一章画了地图，这一章先看最常用的七个。每个招式都按同一个套路：<strong>它干什么、怎么用、在本项目哪里出场、写错了会怎样</strong>。</p>
+<p><a href="05-tactics.html">上一章</a>画了地图，这一章先看最常用的七个。每个招式都按同一个套路：<strong>它干什么、怎么用、在本项目哪里出场、写错了会怎样</strong>。</p>
 <h2>rw：重写</h2>
 <p><strong>一句话</strong>：把目标（或假设）里的某个式子，按一条等式换成另一个式子。</p>
 <p><strong>用法</strong>：<code>rw [l₁, l₂, …, lₙ]</code>，依次用这些引理改写；默认改目标，加 <code>at h</code> 改假设。</p>
@@ -144,7 +144,7 @@
 </ul>
 <aside class="note warn"><b>常见坑</b><p>最常见的报错是「差一层包装」：目标是 <code>Even 1</code>，手头是 <code>∃ k, 1 = 2 * k</code> 的证明。这时用类型标注 <code>(⟨c, hc⟩ : Even 1)</code> 或先 <code>show</code> 对齐，而不是反复改表达式。</p></aside>
 <p><strong>纸面说法</strong>：「由……即得」「正是所证」。</p>
-<figure><img src="assets/fig-26.svg" alt="四个实参汇入核心事实，返回值恰好是目标 <code>False</code>" loading="lazy"><figcaption>四个实参汇入核心事实，返回值恰好是目标 <code>False</code></figcaption></figure>
+<figure><img src="assets/fig-26.svg" alt="四个实参汇入核心事实，返回值恰好是目标 114" loading="lazy"><figcaption>四个实参汇入核心事实，返回值恰好是目标 114</figcaption></figure>
 <ul>
 <li>前两个实参是<strong>数据</strong>（<code>p</code>、<code>q</code>），后两个是<strong>证据</strong>（互质、平方等式）——注意顺序与类型签名严格一致。</li>
 <li>引理的返回值就是 <code>False</code>，而当前目标也正是 <code>False</code>，所以 <code>exact</code> 一步闭合，不需要额外动作。</li>
@@ -198,7 +198,7 @@
 </ul>
 <aside class="note warn"><b>常见坑</b><p>归纳变量如果在目标里已经被别的假设「钉死」，归纳会失效或变得没用——需要先用 <code>revert</code> 把它放回目标。</p></aside>
 <p><strong>纸面说法</strong>：「对 <img class="eqi" src="assets/eqi-190.svg" alt="公式"> 归纳。基例……归纳步假设……」</p>
-<p>这七个招式到这里。下一章看剩下八个：它们不直接推进数学，而是<span class="hi">把证明组织得更像一篇可以读的文章</span>。</p>
+<p>这七个招式到这里。<a href="07-tactics-structure.html">下一章</a>看剩下八个：它们不直接推进数学，而是<span class="hi">把证明组织得更像一篇可以读的文章</span>。</p>
 </article>
 <nav class="pager"><a href="05-tactics.html">← 形式化证明与策略：把大目标拆成小目标</a><a href="07-tactics-structure.html">构造与判定：另外六个 →</a></nav>
 </main>

@@ -57,7 +57,7 @@
 <li><code>:= by</code> 的意思是：<span class="hi">接下来不直接给证明项，而是给一串指令</span>。</li>
 <li><code>intro a</code> 把蕴含的前提搬进假设区，<code>a</code> 是你给这个假设起的名字。</li>
 <li><code>exact a</code> 用 <code>a</code> 闭合目标。</li>
-<li>这段代码和上一章的 <code>fun a =&gt; a</code> <span class="hi">完全等价</span>：策略模式只是构造项的另一种语法。</li>
+<li>这段代码和<a href="04-notation.html">上一章</a>的 <code>fun a =&gt; a</code> <span class="hi">完全等价</span>：策略模式只是构造项的另一种语法。</li>
 </ul>
 <aside class="note"><b>两种写法，同一份证明</b><p><code>fun a =&gt; a</code> 是「项风格」，<code>by intro a; exact a</code> 是「策略风格」。前者更像函数式编程，后者更像写推导。初学阶段用策略风格，因为每一步都能立刻看到状态变化。</p></aside>
 <h2>三类动作，覆盖大部分证明</h2>
@@ -84,7 +84,7 @@
 <p>策略的粒度就是你思考的粒度。目标太大时，先 <code>intro</code> 把前提摆出来；目标太抽象时，先 <code>apply</code> 一个已知引理；剩下纯粹算术的部分，交给 <code>omega</code>。</p>
 <aside class="note warn"><b>一个常见卡点</b><p>如果 <code>exact</code> 报错说「类型不匹配」，八成不是你想错，而是某处定义还没展开，或者参数顺序反了。读错误信息里冒号左右两边的类型，比反复猜有效得多。</p></aside>
 <p>策略这一层通了，还剩最后一件事：把十五个招式逐个拆开。</p>
-<p>接下来两章，把这十五个招式逐个拆开：<span class="hi">第 6 章看最常用的七个，第 7 章看负责组织结构的八个</span>。每个都按同一个套路写——它干什么、怎么用、在本项目哪里出场、写错了会怎样。</p>
+<p>接下来两章，把这十五个招式逐个拆开：<span class="hi"><a href="06-tactics-basic.html">第 6 章</a>看最常用的七个，<a href="07-tactics-structure.html">第 7 章</a>看负责组织结构的八个</span>。每个都按同一个套路写——它干什么、怎么用、在本项目哪里出场、写错了会怎样。</p>
 </article>
 <nav class="pager"><a href="04-notation.html">← 联结词、构造子与记号</a><a href="06-tactics-basic.html">拆与收：七个基本招式 →</a></nav>
 </main>

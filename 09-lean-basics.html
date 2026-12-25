@@ -89,7 +89,7 @@
 <li><strong>目标未解决</strong> <code>unsolved goals</code>：策略序列用完了，但还有子目标没关。编辑器会把剩下的目标全列出来，通常说明你漏了一种情况。</li>
 </ul>
 <aside class="note warn"><b>别看最后一行，看第一处</b><p>报错会级联：第一条错误往往才是根因，后面的都是它的连锁反应。修完第一条再重新编译，别一口气改五处。</p></aside>
-<p>骨架清楚了。下一章先把工程摆好，再讨论凭什么相信编译结果——之后才进入应用篇。</p>
+<p>骨架清楚了。<a href="10-engineering.html">下一章</a>先把工程摆好，再讨论凭什么相信编译结果——之后才进入应用篇。</p>
 <h2>读真实代码的三个工具</h2>
 <p>真实项目里的写法比教程更省字，看懂它们需要三个小知识。</p>
 <p><strong>隐式参数</strong>。类型参数常写成花括号，由 Lean 自己推断：</p>
@@ -107,7 +107,7 @@
 <p><strong>三个查询命令</strong>。读代码时随手用：</p>
 <li><code>#check foo</code>：看类型，最快弄清「这个东西是什么」。</li>
 <li><code>#print foo</code>：看定义或证明的完整内容。</li>
-<li><code>#print axioms foo</code>：看它依赖哪些公理（第 11 章细讲）。</li>
+<li><code>#print axioms foo</code>：看它依赖哪些公理（<a href="11-trust.html">第 11 章</a>细讲）。</li>
 </ul>
 </article>
 <nav class="pager"><a href="08-mathlib.html">← Mathlib 生态写法：rcases 与 rintro</a><a href="10-engineering.html">工程结构：lake、文件与命名 →</a></nav>

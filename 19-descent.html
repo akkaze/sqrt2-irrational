@@ -102,7 +102,7 @@
 <li><code>intro p hp</code> 把 <img class="eqi" src="assets/eqi-356.svg" alt="公式"> 和等式假设搬进来；后面所有内容都在证 <img class="eqi" src="assets/eqi-357.svg" alt="公式">。</li>
 <li><code>by_cases hq : q = 0</code> 把平凡情形立刻解决，剩下的是 <img class="eqi" src="assets/eqi-358.svg" alt="公式"> 的硬骨头。</li>
 <li><code>exfalso</code> 表示<span class="hi">目标从「<img class="eqi" src="assets/eqi-359.svg" alt="公式">」切换成 <code>False</code></span>：既然这一支不可能，就干脆证矛盾。</li>
-<li><code>hsq</code> 把等式包装成 <code>Even (p*p)</code>，好喂给上一章的引理。</li>
+<li><code>hsq</code> 把等式包装成 <code>Even (p*p)</code>，好喂给<a href="18-key.html">上一章</a>的引理。</li>
 <li><code>h1</code> 把 <img class="eqi" src="assets/eqi-360.svg" alt="公式"> 代进去，并把右边整理成「<img class="eqi" src="assets/eqi-361.svg" alt="公式"> 乘某个东西」的形状，为下一步约去做准备。</li>
 <li><code>h2</code> 用 <code>Nat.mul_left_cancel</code> <span class="hi">两边同时约去因子 2</span>。这一步在纸上是一句话，在 Lean 里要显式调用引理。</li>
 <li><code>h3</code> 把 <img class="eqi" src="assets/eqi-362.svg" alt="公式"> 重排成 <img class="eqi" src="assets/eqi-363.svg" alt="公式">，用的是乘法交换的引理 <code>Nat.mul_left_comm</code>。</li>

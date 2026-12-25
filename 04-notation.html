@@ -69,7 +69,7 @@
 <table><thead><tr><th>策略</th><th>作用</th><th>出现在</th></tr></thead><tbody><tr><td><code>intro</code></td><td>搬入前提</td><td>主定理、递降</td></tr><tr><td><code>obtain</code> / <code>rcases</code></td><td>拆存在、拆析取</td><td>全程</td></tr><tr><td><code>rw</code></td><td>按等式重写</td><td>全程</td></tr><tr><td><code>refine</code></td><td>留洞构造</td><td>平方守恒</td></tr><tr><td><code>have</code></td><td>立中间结论</td><td>递降</td></tr><tr><td><code>calc</code></td><td>等式链</td><td>备选写法</td></tr><tr><td><code>exact</code></td><td>直接闭合</td><td>全程</td></tr><tr><td><code>rfl</code></td><td>定义相等</td><td>各基例</td></tr><tr><td><code>decide</code></td><td>算具体命题</td><td>约去因子</td></tr><tr><td><code>omega</code></td><td>线性算术</td><td>互斥、递降</td></tr><tr><td><code>exfalso</code></td><td>目标换成 <code>False</code></td><td>递降</td></tr><tr><td><code>absurd</code></td><td>矛盾收尾</td><td>关键引理</td></tr></tbody></table>
 <ul>
 <li>记不住没关系，<span class="hi">用的时候回来查表就行</span>；重要的是知道每一格属于「搬前提 / 改目标 / 收尾」哪一类。</li>
-<p>记号这一层通了，语言部分就到这里。接下来进入证明：第 5 章看证明状态，第 6、7 章把十五个招式逐个拆开，第 8、9 章讲生态与代码骨架，第 10、11 章讲工程与可信。应用篇要等第 12 章的路线图才开场。</p>
+<p>记号这一层通了，语言部分就到这里。接下来进入证明：<a href="05-tactics.html">第 5 章</a>看证明状态，<a href="06-tactics-basic.html">第 6 章</a>和<a href="07-tactics-structure.html">第 7 章</a>把十五个招式逐个拆开，<a href="08-mathlib.html">第 8 章</a>、<a href="09-lean-basics.html">第 9 章</a>讲生态与代码骨架，<a href="10-engineering.html">第 10 章</a>、<a href="11-trust.html">第 11 章</a>讲工程与可信。应用篇要等<a href="12-roadmap.html">第 12 章</a>的路线图才开场。</p>
 </ul>
 <h2>符号速查：<code>:=</code>、<code>=</code>、<code>:</code> 和一批怪符号</h2>
 <p>Lean 的符号大多有固定读法，混用会写出「看着对但编译不过」的代码。</p>
