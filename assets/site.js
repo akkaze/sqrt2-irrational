@@ -35,3 +35,21 @@ if (side && navbtn) {
     navbtn.textContent = open ? '目录 ▴' : '目录 ▾';
   });
 }
+
+// 版本自检：CDN 可能缓存旧 HTML，发现版本落后就带参数重载一次
+(function () {
+  var KEY = 'sqrt2-site-ver';
+  fetch('version.json?t=' + Date.now(), { cache: 'no-store' })
+    .then(function (r) { return r.json(); })
+    .then(function (d) {
+      var cur = localStorage.getItem(KEY);
+      if (!cur) { localStorage.setItem(KEY, d.v); return; }
+      if (cur !== d.v && location.search.indexOf('bust=') < 0) {
+        localStorage.setItem(KEY, d.v);
+        var u = new URL(location.href);
+        u.searchParams.set('bust', d.v);
+        location.replace(u.toString());
+      }
+    })
+    .catch(function () {});
+})();

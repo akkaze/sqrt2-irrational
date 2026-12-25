@@ -343,7 +343,7 @@ PAGE = """<!DOCTYPE html>
 <title>{page_title}</title>
 <meta name="description" content="用 Lean 4 逐步证明 √2 不是有理数的中文教程。">
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
-<link rel="stylesheet" href="assets/site.css?v=20261225c">
+<link rel="stylesheet" href="assets/site.css?v=20261225d">
 </head>
 <body>
 <div id="bar"></div>
@@ -367,7 +367,7 @@ PAGE = """<!DOCTYPE html>
 <nav class="pager">{prev}{next}</nav>
 </main>
 </div>
-<script src="assets/site.js"></script>
+<script src="assets/site.js?v=20261225d"></script>
 </body>
 </html>
 """
@@ -451,6 +451,9 @@ def main():
             encoding="utf-8")
 
     (ROOT / ".nojekyll").write_text("", encoding="utf-8")
+    import json as _json, time as _time
+    (ROOT / "version.json").write_text(
+        _json.dumps({"v": str(int(_time.time()))}), encoding="utf-8")
     print(f"pages={total} block={len(conv.blocks)} inline={len(conv.inlines)} figs={figs} d2={d2s}")
 
 
