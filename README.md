@@ -40,7 +40,14 @@ lake build        # 编译证明
 - 公式与插图都是**矢量资源**，放在 `assets/`，随页面一起加载，不依赖任何字体；
 - 成品 HTML 直接放在仓库根目录，由 GitHub Pages 提供。
 
-排版源文件不在本仓库，只在本地维护；仓库里保存的是成品。
+排版源文件不在 `main` 分支上：`src/`（Typst 图与公式模板）、`diagrams/`（d2）、`tools/build_site.py` 都推在 `sources` 分支，`main` 里保存的是成品。取回源文件：
+
+```bash
+git fetch origin sources
+git worktree add ../sqrt2-src sources
+```
+
+站点的书写与发布约定在 `.trae/rules/`，构建流程在 `.trae/skills/`。
 
 ## 许可
 
