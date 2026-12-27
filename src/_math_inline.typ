@@ -307,6 +307,20 @@ $ x $
 #pagebreak()
 $ x $
 #pagebreak()
+$ A $
+#pagebreak()
+$ B $
+#pagebreak()
+$ k $
+#pagebreak()
+$ A $
+#pagebreak()
+$ B $
+#pagebreak()
+$ A $
+#pagebreak()
+$ B $
+#pagebreak()
 $ P and Q $
 #pagebreak()
 $ P or Q $
@@ -329,20 +343,6 @@ $ exists x, P x $
 #pagebreak()
 $ a $
 #pagebreak()
-$ A $
-#pagebreak()
-$ B $
-#pagebreak()
-$ A $
-#pagebreak()
-$ B $
-#pagebreak()
-$ A $
-#pagebreak()
-$ B $
-#pagebreak()
-$ k $
-#pagebreak()
 $ n $
 #pagebreak()
 $ a : "Nat" $
@@ -353,6 +353,8 @@ $ A $
 #pagebreak()
 $ A $
 #pagebreak()
+$ A $
+#pagebreak()
 $ A and B $
 #pagebreak()
 $ A $
@@ -362,8 +364,6 @@ $ B $
 $ A $
 #pagebreak()
 $ A and B $
-#pagebreak()
-$ A $
 #pagebreak()
 $ A $
 #pagebreak()
@@ -380,6 +380,10 @@ $ 2k+1 $
 $ a != b $
 #pagebreak()
 $ a = b -> "False" $
+#pagebreak()
+$ p $
+#pagebreak()
+$ q = 0 $
 #pagebreak()
 $ n $
 #pagebreak()
@@ -401,17 +405,15 @@ $ n = 2a $
 #pagebreak()
 $ k $
 #pagebreak()
-$ n $
-#pagebreak()
-$ p $
-#pagebreak()
-$ q = 0 $
-#pagebreak()
 $ p = 2a $
 #pagebreak()
 $ n $
 #pagebreak()
+$ n $
+#pagebreak()
 $ n^2 = 2 dot (2k^2) $
+#pagebreak()
+$ 2k^2 $
 #pagebreak()
 $ 2k^2 $
 #pagebreak()
@@ -426,6 +428,10 @@ $ 2(n k) $
 $ a = b = c $
 #pagebreak()
 $ a = b = c $
+#pagebreak()
+$ a = b = c $
+#pagebreak()
+$ 2 != 0 $
 #pagebreak()
 $ 2 != 0 $
 #pagebreak()
@@ -459,12 +465,6 @@ $ b < 2b $
 #pagebreak()
 $ 4a^2 = 2q^2 $
 #pagebreak()
-$ 2k^2 $
-#pagebreak()
-$ a = b = c $
-#pagebreak()
-$ 2 != 0 $
-#pagebreak()
 $ p $
 #pagebreak()
 $ p $
@@ -479,11 +479,11 @@ $ k $
 #pagebreak()
 $ k $
 #pagebreak()
-$ k $
-#pagebreak()
 $ n = 2k $
 #pagebreak()
 $ k = 0 $
+#pagebreak()
+$ k $
 #pagebreak()
 $ k $
 #pagebreak()
@@ -561,6 +561,14 @@ $ k $
 #pagebreak()
 $ k $
 #pagebreak()
+$ k $
+#pagebreak()
+$ n = 2k $
+#pagebreak()
+$ k = 0 $
+#pagebreak()
+$ n = 2k $
+#pagebreak()
 $ n = 2k $
 #pagebreak()
 $ m = 2a $
@@ -573,19 +581,11 @@ $ m, n $
 #pagebreak()
 $ 2a, 2b $
 #pagebreak()
+$ a + b $
+#pagebreak()
 $ 2k $
 #pagebreak()
 $ k $
-#pagebreak()
-$ k $
-#pagebreak()
-$ n = 2k $
-#pagebreak()
-$ k = 0 $
-#pagebreak()
-$ n = 2k $
-#pagebreak()
-$ a + b $
 #pagebreak()
 $ 2k $
 #pagebreak()
@@ -595,8 +595,6 @@ $ n $
 #pagebreak()
 $ n $
 #pagebreak()
-$ n+1 $
-#pagebreak()
 $ n $
 #pagebreak()
 $ n+1 $
@@ -605,7 +603,13 @@ $ n $
 #pagebreak()
 $ n+1 $
 #pagebreak()
+$ n $
+#pagebreak()
 $ n+1 $
+#pagebreak()
+$ n+1 $
+#pagebreak()
+$ 0 $
 #pagebreak()
 $ n = 2k $
 #pagebreak()
@@ -615,6 +619,12 @@ $ n = 2k+1 $
 #pagebreak()
 $ n+1 = 2k+2 = 2(k+1) $
 #pagebreak()
+$ 0 = 2 dot 0 $
+#pagebreak()
+$ n = 2k $
+#pagebreak()
+$ n+1 $
+#pagebreak()
 $ n $
 #pagebreak()
 $ 2k $
@@ -623,23 +633,13 @@ $ 2k+1 $
 #pagebreak()
 $ 2k+2 $
 #pagebreak()
+$ n+1 = 2k+2 = 2(k+1) $
+#pagebreak()
 $ p^2 $
 #pagebreak()
 $ p $
 #pagebreak()
 $ p $
-#pagebreak()
-$ n $
-#pagebreak()
-$ 0 $
-#pagebreak()
-$ 0 = 2 dot 0 $
-#pagebreak()
-$ n = 2k $
-#pagebreak()
-$ n+1 $
-#pagebreak()
-$ n+1 = 2k+2 = 2(k+1) $
 #pagebreak()
 $ 2k $
 #pagebreak()
@@ -655,25 +655,21 @@ $ n = 2a $
 #pagebreak()
 $ n = 2b+1 $
 #pagebreak()
+$ n = 2a $
+#pagebreak()
+$ n = 2b + 1 $
+#pagebreak()
 $ a * b $
 #pagebreak()
 $ 2a = 2b + 1 $
 #pagebreak()
 $ n $
 #pagebreak()
+$ n $
+#pagebreak()
 $ 2k $
 #pagebreak()
 $ 2k+1 $
-#pagebreak()
-$ n = 2a $
-#pagebreak()
-$ n = 2b + 1 $
-#pagebreak()
-$ n $
-#pagebreak()
-$ a $
-#pagebreak()
-$ b $
 #pagebreak()
 $ n = 2k $
 #pagebreak()
@@ -693,7 +689,17 @@ $ n $
 #pagebreak()
 $ 2k $
 #pagebreak()
+$ n = 2k $
+#pagebreak()
+$ 4k^2 $
+#pagebreak()
+$ n $
+#pagebreak()
+$ 2k $
+#pagebreak()
 $ (2k+1)^2 = 4k^2 + 4k + 1 = 2(2k^2 + 2k) + 1 $
+#pagebreak()
+$ (2k+1)(2k+1) $
 #pagebreak()
 $ (2k+1)(2k+1) $
 #pagebreak()
@@ -705,23 +711,13 @@ $ 2("something") + 1 $
 #pagebreak()
 $ 2k^2 + 2k $
 #pagebreak()
+$ 2k^2 + 2k $
+#pagebreak()
 $ p $
 #pagebreak()
 $ p^2 $
 #pagebreak()
 $ p^2 $
-#pagebreak()
-$ n = 2k $
-#pagebreak()
-$ 4k^2 $
-#pagebreak()
-$ n $
-#pagebreak()
-$ 2k $
-#pagebreak()
-$ (2k+1)(2k+1) $
-#pagebreak()
-$ 2k^2 + 2k $
 #pagebreak()
 $ p $
 #pagebreak()
@@ -741,6 +737,12 @@ $ n^2 $
 #pagebreak()
 $ n^2 $
 #pagebreak()
+$ n^2 $
+#pagebreak()
+$ n $
+#pagebreak()
+$ n^2 $
+#pagebreak()
 $ n $
 #pagebreak()
 $ n $
@@ -748,18 +750,12 @@ $ n $
 $ n^2 $
 #pagebreak()
 $ n^2 $
+#pagebreak()
+$ n $
 #pagebreak()
 $ p^2 $
 #pagebreak()
 $ p $
-#pagebreak()
-$ n $
-#pagebreak()
-$ n^2 $
-#pagebreak()
-$ n $
-#pagebreak()
-$ n^2 $
 #pagebreak()
 $ p, q $
 #pagebreak()
@@ -779,6 +775,10 @@ $ m < q $
 #pagebreak()
 $ q - 1 $
 #pagebreak()
+$ m < q $
+#pagebreak()
+$ q - 1 $
+#pagebreak()
 $ (p,q) $
 #pagebreak()
 $ p = 2a $
@@ -792,6 +792,10 @@ $ a^2 = 2b^2 $
 $ (a, b) $
 #pagebreak()
 $ b < q $
+#pagebreak()
+$ p $
+#pagebreak()
+$ b $
 #pagebreak()
 $ p $
 #pagebreak()
@@ -845,27 +849,19 @@ $ b != 0 $
 #pagebreak()
 $ b = 0 $
 #pagebreak()
-$ 2 != 0 $
-#pagebreak()
-$ a(2a) = 2a^2 $
-#pagebreak()
-$ 2 $
-#pagebreak()
-$ 2 $
-#pagebreak()
-$ m < q $
-#pagebreak()
-$ q - 1 $
-#pagebreak()
-$ p $
-#pagebreak()
 $ q = 0 $
 #pagebreak()
 $ q != 0 $
 #pagebreak()
 $ 2 != 0 $
 #pagebreak()
-$ b $
+$ a(2a) = 2a^2 $
+#pagebreak()
+$ 2 != 0 $
+#pagebreak()
+$ 2 $
+#pagebreak()
+$ 2 $
 #pagebreak()
 $ sqrt(2) $
 #pagebreak()
@@ -874,6 +870,10 @@ $ A -> B $
 $ B $
 #pagebreak()
 $ A $
+#pagebreak()
+$ q = 0 $
+#pagebreak()
+$ q = 0 $
 #pagebreak()
 $ q = 0 $
 #pagebreak()
@@ -893,21 +893,17 @@ $ p^2 = 2q^2 $
 #pagebreak()
 $ sqrt(2) $
 #pagebreak()
-$ (p/q)^2 = 2 $
-#pagebreak()
-$ p^2 = 2q^2 $
-#pagebreak()
-$ q^2 $
-#pagebreak()
 $ sqrt(2) $
 #pagebreak()
 $ p \/ q $
 #pagebreak()
 $ p^2 = 2 q^2 $
 #pagebreak()
-$ q = 0 $
+$ (p/q)^2 = 2 $
 #pagebreak()
-$ q = 0 $
+$ p^2 = 2q^2 $
+#pagebreak()
+$ q^2 $
 #pagebreak()
 $ p^2 = 2q^2 $
 #pagebreak()
@@ -963,6 +959,12 @@ $ b < q $
 #pagebreak()
 $ q-1 $
 #pagebreak()
+$ q = 0 $
+#pagebreak()
+$ q - 1 $
+#pagebreak()
+$ b < q $
+#pagebreak()
 $ r $
 #pagebreak()
 $ r^2 = 2 $
@@ -976,9 +978,3 @@ $ p $
 $ sqrt(2) $
 #pagebreak()
 $ 2 $
-#pagebreak()
-$ q = 0 $
-#pagebreak()
-$ q - 1 $
-#pagebreak()
-$ b < q $
