@@ -6,7 +6,7 @@
 <title>路线图：先看整条链 · √2 是无理数</title>
 <meta name="description" content="用 Lean 4 逐步证明 √2 不是有理数的中文教程。">
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
-<meta name="build" content="1798466003">
+<meta name="build" content="1798467471">
 <link rel="stylesheet" href="assets/site.css?v=20261226d">
 </head>
 <body>
@@ -33,7 +33,7 @@
 <h2 id="s1">依赖全景</h2>
 <figure><img src="assets/fig-15.svg" alt="引理依赖全景：从上到下是依赖方向，粉红节点是主定理" loading="lazy"><figcaption>引理依赖全景：从上到下是依赖方向，粉红节点是主定理</figcaption></figure>
 <ul>
-<li>箭头 <img class="eqi" src="assets/eqi-244.svg" alt="公式"> 表示「<img class="eqi" src="assets/eqi-245.svg" alt="公式"> 的证明引用了 <img class="eqi" src="assets/eqi-246.svg" alt="公式">」，所以<span class="hi">自上而下读就是自底向上建</span>。</li>
+<li>箭头 <img class="eqi" src="assets/eqi-287.svg" alt="公式"> 表示「<img class="eqi" src="assets/eqi-288.svg" alt="公式"> 的证明引用了 <img class="eqi" src="assets/eqi-289.svg" alt="公式">」，所以<span class="hi">自上而下读就是自底向上建</span>。</li>
 <li>两条 <code>def</code> 是公共底座：<code>Even</code> 被 6 处引用、<code>Odd</code> 被 5 处引用。</li>
 <li><code>even_of_mul_self_even</code> 汇聚三条上游（非奇即偶、互斥、奇² 仍奇），是整个奇偶层的枢纽。</li>
 <li><code>even_mul_self</code> 那条支线<span class="hi">主定理并没有用到</span>，它是为完整性补的。</li>
@@ -42,12 +42,12 @@
 <li>纸面上说「平方是偶数，底数就是偶数」；Lean 里就是 <code>even_of_mul_self_even</code>——汇聚三条上游，是整个奇偶层的枢纽。</li>
 </ul>
 <h2 id="s2">每一层对应哪一章</h2>
-<table><thead><tr><th>层</th><th>产出</th><th>所在章</th></tr></thead><tbody><tr><td>记号</td><td><code>ℕ</code> 缩写</td><td><a href="04-notation.html">04 构造子与记号</a></td></tr><tr><td>定义</td><td><code>Even</code>、<code>Odd</code></td><td><a href="14-def.html">14 用「存在」工作：构造与解构</a></td></tr><tr><td>基元引理</td><td>非奇即偶、奇偶互斥、奇² 仍奇</td><td><a href="15-parity.html">15</a>、<a href="16-exclusive.html">16</a>、<a href="17-square.html">17</a></td></tr><tr><td>平方守恒</td><td><img class="eqi" src="assets/eqi-247.svg" alt="公式"> 与 <img class="eqi" src="assets/eqi-248.svg" alt="公式"> 同奇偶</td><td><a href="17-square.html">17 平方不改变奇偶</a></td></tr><tr><td>关键引理</td><td>平方偶 ⇒ 根偶</td><td><a href="18-key.html">18 关键的一步</a></td></tr><tr><td>核心事实</td><td>既约分数的平方 <img class="eqi" src="assets/eqi-249.svg" alt="公式"></td><td><a href="19-descent.html">19 无限递降</a></td></tr><tr><td>主定理</td><td><img class="eqi" src="assets/eqi-250.svg" alt="公式"> 不是分数</td><td><a href="20-theorem.html">20 主定理</a></td></tr></tbody></table>
+<table><thead><tr><th>层</th><th>产出</th><th>所在章</th></tr></thead><tbody><tr><td>记号</td><td><code>ℕ</code> 缩写</td><td><a href="04-notation.html">04 构造子与记号</a></td></tr><tr><td>定义</td><td><code>Even</code>、<code>Odd</code></td><td><a href="14-def.html">14 用「存在」工作：构造与解构</a></td></tr><tr><td>基元引理</td><td>非奇即偶、奇偶互斥、奇² 仍奇</td><td><a href="15-parity.html">15</a>、<a href="16-exclusive.html">16</a>、<a href="17-square.html">17</a></td></tr><tr><td>平方守恒</td><td><img class="eqi" src="assets/eqi-290.svg" alt="公式"> 与 <img class="eqi" src="assets/eqi-291.svg" alt="公式"> 同奇偶</td><td><a href="17-square.html">17 平方不改变奇偶</a></td></tr><tr><td>关键引理</td><td>平方偶 ⇒ 根偶</td><td><a href="18-key.html">18 关键的一步</a></td></tr><tr><td>核心事实</td><td>既约分数的平方 <img class="eqi" src="assets/eqi-292.svg" alt="公式"></td><td><a href="19-descent.html">19 无限递降</a></td></tr><tr><td>主定理</td><td><img class="eqi" src="assets/eqi-293.svg" alt="公式"> 不是分数</td><td><a href="20-theorem.html">20 主定理</a></td></tr></tbody></table>
 <ul>
 <li>前两层是<strong>准备工作</strong>，中间三层是<strong>奇偶机器</strong>，后两层是<strong>收尾</strong>。</li>
 <li><span class="hi">这张表就是阅读顺序</span>：想跳到某一章，先确认它上面的行你都过了。</li>
-<li>纸面上说「既约分数的平方不等于 <img class="eqi" src="assets/eqi-251.svg" alt="公式">」；Lean 里就是 <code>no_square_is_twice_square</code>——无限递降把「更小的解」接到矛盾上。</li>
-<li>纸面上说「<img class="eqi" src="assets/eqi-252.svg" alt="公式"> 不是分数」；Lean 里就是 <code>sqrt_two_irrational</code>——主定理，只依赖三条标准公理。</li>
+<li>纸面上说「既约分数的平方不等于 <img class="eqi" src="assets/eqi-294.svg" alt="公式">」；Lean 里就是 <code>no_square_is_twice_square</code>——无限递降把「更小的解」接到矛盾上。</li>
+<li>纸面上说「<img class="eqi" src="assets/eqi-295.svg" alt="公式"> 不是分数」；Lean 里就是 <code>sqrt_two_irrational</code>——主定理，只依赖三条标准公理。</li>
 </ul>
 <h2 id="s3">三种读法</h2>
 <p><strong>顺序读</strong>（推荐给第一次接触形式化的人）。逐章走，每章的产出都是<a href="13-goal.html">下一章</a>的原料。</p>

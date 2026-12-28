@@ -6,7 +6,7 @@
 <title>用「存在」工作：构造与解构 · √2 是无理数</title>
 <meta name="description" content="用 Lean 4 逐步证明 √2 不是有理数的中文教程。">
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
-<meta name="build" content="1798466003">
+<meta name="build" content="1798467471">
 <link rel="stylesheet" href="assets/site.css?v=20261226d">
 </head>
 <body>
@@ -31,7 +31,7 @@
 <h1>用「存在」工作：构造与解构</h1>
 <p class="lede">奇偶性的定义用了存在量词。用它的方式只有两种：造一个出来，或者拆一个开来。学会这两招，一半的引理都能写。</p>
 <h2 id="s1">造一个：给见证</h2>
-<p>要证 <code>∃ k, n = 2 * k</code>，你得<span class="hi">亲手交出一个 <img class="eqi" src="assets/eqi-268.svg" alt="公式"></span>，再证明它确实让等式成立。这个 <img class="eqi" src="assets/eqi-269.svg" alt="公式"> 叫<strong>见证</strong>。</p>
+<p>要证 <code>∃ k, n = 2 * k</code>，你得<span class="hi">亲手交出一个 <img class="eqi" src="assets/eqi-311.svg" alt="公式"></span>，再证明它确实让等式成立。这个 <img class="eqi" src="assets/eqi-312.svg" alt="公式"> 叫<strong>见证</strong>。</p>
 <pre data-lang="lean"><code><span class="k">theorem</span> even_zero : <span class="t">Even</span> <span class="n">0</span> := ⟨<span class="n">0</span>, <span class="k">rfl</span>⟩
 
 <span class="k">theorem</span> even_two_mul (k : <span class="t">Nat</span>) : <span class="t">Even</span> (<span class="n">2</span> * k) := ⟨k, <span class="k">rfl</span>⟩</code></pre>
@@ -39,7 +39,7 @@
 <li>第一条：见证是 <code>0</code>，等式 <code>0 = 2 * 0</code> 由 <code>rfl</code> 自动完成，因为右边算出来就是 <code>0</code>。</li>
 <li>第二条：见证是参数 <code>k</code> 本身，等式 <code>2 * k = 2 * k</code> 同样由 <code>rfl</code> 完成。</li>
 <li>尖括号里的顺序<span class="hi">永远是先见证、后证据</span>。反了会直接报类型不匹配。</li>
-<li>纸面上说「存在一个 <img class="eqi" src="assets/eqi-270.svg" alt="公式"> 使 <img class="eqi" src="assets/eqi-271.svg" alt="公式">，就取 <img class="eqi" src="assets/eqi-272.svg" alt="公式">」；Lean 里就是 <code>⟨0, rfl⟩</code>——尖括号打包见证与证据，先见证后证据。</li>
+<li>纸面上说「存在一个 <img class="eqi" src="assets/eqi-313.svg" alt="公式"> 使 <img class="eqi" src="assets/eqi-314.svg" alt="公式">，就取 <img class="eqi" src="assets/eqi-315.svg" alt="公式">」；Lean 里就是 <code>⟨0, rfl⟩</code>——尖括号打包见证与证据，先见证后证据。</li>
 </ul>
 <aside class="note"><b>⟨ ⟩ 是什么</b><p><code>⟨a, b⟩</code> 是匿名构造子，读作「把这两个东西打包」。用在存在量词上，它就是「存在」的引入规则；用在「且」上，它就是序对。同一套语法，因为底层是同一套类型构造。</p></aside>
 <h2 id="s2">拆一个：取回见证和证据</h2>
@@ -47,9 +47,9 @@
 <pre data-lang="lean"><code><span class="k">obtain</span> ⟨k, hk⟩ := h</code></pre>
 <ul>
 <li>拆完之后，你手上多两样东西：一个具体的 <code>k</code>，以及一条等式 <code>hk : n = 2 * k</code>。</li>
-<li><span class="hi">这一步就是「设 <img class="eqi" src="assets/eqi-273.svg" alt="公式">」</span>。纸笔证明里一句话，在 Lean 里是一条命令。</li>
+<li><span class="hi">这一步就是「设 <img class="eqi" src="assets/eqi-316.svg" alt="公式">」</span>。纸笔证明里一句话，在 Lean 里是一条命令。</li>
 <li>名字可以随便取，但建议 <code>k</code> 配 <code>hk</code>、<code>a</code> 配 <code>ha</code>，读起来不费劲。</li>
-<li>纸面上说「设 <img class="eqi" src="assets/eqi-274.svg" alt="公式">」；Lean 里就是 <code>obtain ⟨k, hk⟩ := h</code>——解构存在量词，拿到一个具体的 <code>k</code> 和一条 <code>hk : n = 2 * k</code>。</li>
+<li>纸面上说「设 <img class="eqi" src="assets/eqi-317.svg" alt="公式">」；Lean 里就是 <code>obtain ⟨k, hk⟩ := h</code>——解构存在量词，拿到一个具体的 <code>k</code> 和一条 <code>hk : n = 2 * k</code>。</li>
 <li>纸面上说「这个假设后面还要用」；Lean 里就是提前 <code>have</code> 复制一份，别急着 <code>obtain</code>——<code>obtain</code> 会用掉原假设，之后同名的 <code>h</code> 就没了。</li>
 </ul>
 <figure><img src="assets/d14-exists.svg" alt="存在量词的两招：尖括号打包，obtain 拆回见证与证据" loading="lazy"><figcaption>存在量词的两招：尖括号打包，obtain 拆回见证与证据</figcaption></figure>
@@ -66,20 +66,20 @@
   <span class="k">obtain</span> ⟨b, hb⟩ := hn
   <span class="k">exact</span> ⟨a + b, <span class="k">by</span> <span class="k">rw</span> [ha, hb]; <span class="k">omega</span>⟩</code></pre>
 <ul>
-<li>前两行<span class="hi">各拆一个存在</span>，得到 <img class="eqi" src="assets/eqi-275.svg" alt="公式"> 和 <img class="eqi" src="assets/eqi-276.svg" alt="公式">。</li>
-<li>第三行<span class="hi">造一个新的存在</span>：见证取 <code>a + b</code>，因为 <img class="eqi" src="assets/eqi-277.svg" alt="公式">。</li>
-<li><code>rw [ha, hb]</code> 把目标里的 <img class="eqi" src="assets/eqi-278.svg" alt="公式"> 换成 <img class="eqi" src="assets/eqi-279.svg" alt="公式">；剩下 <code>2 * a + 2 * b = 2 * (a + b)</code> 交给 <code>omega</code>。</li>
+<li>前两行<span class="hi">各拆一个存在</span>，得到 <img class="eqi" src="assets/eqi-318.svg" alt="公式"> 和 <img class="eqi" src="assets/eqi-319.svg" alt="公式">。</li>
+<li>第三行<span class="hi">造一个新的存在</span>：见证取 <code>a + b</code>，因为 <img class="eqi" src="assets/eqi-320.svg" alt="公式">。</li>
+<li><code>rw [ha, hb]</code> 把目标里的 <img class="eqi" src="assets/eqi-321.svg" alt="公式"> 换成 <img class="eqi" src="assets/eqi-322.svg" alt="公式">；剩下 <code>2 * a + 2 * b = 2 * (a + b)</code> 交给 <code>omega</code>。</li>
 <li>读法上，这就是「偶 + 偶 = 偶」，<span class="hi">一行不多一行不少</span>。</li>
-<li>纸面上说「见证取 <img class="eqi" src="assets/eqi-280.svg" alt="公式">，剩下算一下」；Lean 里就是 <code>exact ⟨a + b, by rw [ha, hb]; omega⟩</code>——先构造，再让 <code>rw</code> 代入、<code>omega</code> 收掉线性等式。</li>
+<li>纸面上说「见证取 <img class="eqi" src="assets/eqi-323.svg" alt="公式">，剩下算一下」；Lean 里就是 <code>exact ⟨a + b, by rw [ha, hb]; omega⟩</code>——先构造，再让 <code>rw</code> 代入、<code>omega</code> 收掉线性等式。</li>
 </ul>
 <aside class="note warn"><b>拆开之后别丢</b><p><code>obtain</code> 会用掉原来的 <code>h</code>。如果后面还需要它，提前用 <code>have</code> 复制一份，或者别急着 <code>obtain</code>。</p></aside>
 <h2 id="s4">为什么这个定义好用</h2>
-<p>回头看这条定义的价值：它把「能被 2 整除」这个<strong>性质</strong>，变成了「长成 <img class="eqi" src="assets/eqi-281.svg" alt="公式"> 这个<strong>形状</strong>」。</p>
+<p>回头看这条定义的价值：它把「能被 2 整除」这个<strong>性质</strong>，变成了「长成 <img class="eqi" src="assets/eqi-324.svg" alt="公式"> 这个<strong>形状</strong>」。</p>
 <ul>
 <li>性质只能用整除的引理去推，牵扯一堆额外概念；</li>
 <li>形状可以直接拆、直接代、直接算。</li>
 <li>纸面上说「偶数就是两倍某个数」；Lean 里就是 <code>def Even (n : Nat) : Prop := ∃ k, n = 2 * k</code>——把性质固定成一种能拆开的形状，拆出来就是一条等式。</li>
-<p>形式化里有个经验：<span class="hi">定义要选「能拆出具体对象」的那种</span>。<code>∃ k, n = 2k</code> 能拆出一个 <img class="eqi" src="assets/eqi-282.svg" alt="公式">，所以每一步都能落到具体的数和等式上。</p>
+<p>形式化里有个经验：<span class="hi">定义要选「能拆出具体对象」的那种</span>。<code>∃ k, n = 2k</code> 能拆出一个 <img class="eqi" src="assets/eqi-325.svg" alt="公式">，所以每一步都能落到具体的数和等式上。</p>
 </ul>
 <a href="15-parity.html">下一章</a>开始证第一条真正的引理：每个自然数，非偶即奇。
 </article>

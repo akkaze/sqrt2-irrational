@@ -84,7 +84,7 @@ Pi 说的是「给一个输入，返回一个值」；它的对偶叫 **Sigma �
 Lean 里 Sigma 的官方定义只有一行：
 
 ```lean
-#check Sigma  -- (α : Sort u) → (α → Sort v) → Sort (max 1 u v)
+#check Sigma  -- {α : Type u} → (α → Type v) → Type (max u v)
 ```
 
 - 第一个分量是数据，类型为 `α`；
@@ -195,6 +195,14 @@ def halfOfEven (n : Nat) (h : Even n) : Nat :=
 
 - `Sort` 不是 Pi 的对偶，而是它站的地面：==Pi 与 Sigma 是对偶关系，Sort 与它们是层级关系==。
 - 三个词各管一件事：`∀`/`∃` 管逻辑，Π/Σ 管构造，`Sort` 管层级。
+
+![Sort 是宇宙层级：Prop 在底层，Pi 与 Sigma 的层号由参数决定](assets/d02-sort.svg)
+
+- 左栏：`Sort 0` 就是 `Prop`，`Sort 1` 是 `Type 0`，`Sort 2` 是 `Type 1`；箭头 `∈` 表示==下层住在上层里==。
+- 右上：`α : Sort u` 与 `β a : Sort v` 是 Pi/Sigma 的原料，`u`、`v` 是两个宇宙层号。
+- `Π` 的层号写成 `imax u v`，`Σ` 的层号写成 `max u v`；`max` 取较大者，`imax` 也取较大者，但当右边是 `0`（即 `Prop`）时结果塌回 `0`。
+- 右栏的 `Σ` 指 `Sigma`：它的两个参数都在 `Type` 层，所以 `u`、`v` 至少是 `1`；允许 `Prop` 参数的变体 `PSigma` 才会多一个 `max 1`。
+- 所以命题上的 `∀` 仍然住在 `Prop`；==Pi 与 Sigma 对偶，Sort 是它们共同的地面==。
 
 ## 类型一览：从数字到命题
 

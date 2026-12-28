@@ -6,7 +6,7 @@
 <title>拆与收：七个基本招式 · √2 是无理数</title>
 <meta name="description" content="用 Lean 4 逐步证明 √2 不是有理数的中文教程。">
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
-<meta name="build" content="1798466003">
+<meta name="build" content="1798467471">
 <link rel="stylesheet" href="assets/site.css?v=20261226d">
 </head>
 <body>
@@ -29,12 +29,21 @@
 <main>
 <article>
 <h1>拆与收：七个基本招式</h1>
-<p class="lede">证明里八成的时间只用这七个动作：三个负责拆，三个负责收，一个负责归纳。</p>
-<a href="05-tactics.html">上一章</a>画了地图，这一章先看最常用的七个。每个招式都按同一个套路：<strong>它干什么、怎么用、在本项目哪里出场、写错了会怎样</strong>。
+<p class="lede">证明里八成的时间只用这七个动作：三个负责拆，两个负责收，一个负责改写，一个负责归纳。</p>
+<a href="05-tactics.html">上一章</a>画了地图，这一章先看最常用的七个。每个招式都按同一个套路：<strong>它干什么、怎么用、一个最小例子、在本项目哪里出场、纸面上怎么说</strong>。
 <h2 id="s1">rw：重写</h2>
 <p><strong>一句话</strong>：把目标（或假设）里的某个式子，按一条等式换成另一个式子。</p>
 <p><strong>用法</strong>：<code>rw [l₁, l₂, …, lₙ]</code>，依次用这些引理改写；默认改目标，加 <code>at h</code> 改假设。</p>
+<p>先看一个不依赖本项目的例子：</p>
+<pre data-lang="lean"><code><span class="k">example</span> (a b c : <span class="t">Nat</span>) (h : a = b) : a + c = b + c := <span class="k">by</span>
+  <span class="k">rw</span> [h]</code></pre>
+<ul>
+<li>一开始目标是 <code>a + c = b + c</code>，<code>rw [h]</code> 把左边的 <code>a</code> 换成 <code>b</code>。</li>
+<li>换完目标变成 <code>b + c = b + c</code>；<code>rw</code> 结束时会自动试一次 <code>rfl</code>，直接闭合。</li>
+<li>纸面上这就是<span class="hi">「由 <img class="eqi" src="assets/eqi-194.svg" alt="公式">，两边同加 <img class="eqi" src="assets/eqi-195.svg" alt="公式">」</span>；Lean 里只写 <code>rw [h]</code>，不需要再写「同加 <img class="eqi" src="assets/eqi-196.svg" alt="公式">」。</li>
+<li>注意 <code>rw</code> 只认<strong>匹配到的子项</strong>，不做数学联想：它不会自己想到「两边同加」，只负责把 <code>a</code> 换掉。</li>
 <p><strong>机制</strong>是四步：</p>
+</ul>
 <figure><img src="assets/fig-10.svg" alt="rw 的四步：找匹配、替换、自动收尾、失败报错" loading="lazy"><figcaption>rw 的四步：找匹配、替换、自动收尾、失败报错</figcaption></figure>
 <ol>
 <li>在目标里找<strong>第一个</strong>与引理左端匹配的子项；</li>
@@ -54,18 +63,12 @@
 <figure><img src="assets/fig-23.svg" alt="奇偶交替链：每加一次 1，奇偶互换，等式见证同步更新" loading="lazy"><figcaption>奇偶交替链：每加一次 1，奇偶互换，等式见证同步更新</figcaption></figure>
 <ul>
 <li>竖着读这条链：<strong>每加一次 1，奇偶就换一次</strong>，而每一步的等式见证都重新算过。</li>
-<li>链上的变形全部由 <code>rw</code> 完成：先 <code>rw</code> 把 <img class="eqi" src="assets/eqi-174.svg" alt="公式"> 里的 <img class="eqi" src="assets/eqi-175.svg" alt="公式"> 换成 <img class="eqi" src="assets/eqi-176.svg" alt="公式">，再整理成 <img class="eqi" src="assets/eqi-177.svg" alt="公式">。</li>
+<li>链上的变形全部由 <code>rw</code> 完成：先 <code>rw</code> 把 <img class="eqi" src="assets/eqi-197.svg" alt="公式"> 里的 <img class="eqi" src="assets/eqi-198.svg" alt="公式"> 换成 <img class="eqi" src="assets/eqi-199.svg" alt="公式">，再整理成 <img class="eqi" src="assets/eqi-200.svg" alt="公式">。</li>
 <li>这张图也解释了为什么 <code>even_or_odd</code> 的归纳只要处理「加一」这一种情况——<span class="hi">链的下一格完全由上一格决定</span>。</li>
 <p><strong>三个变体</strong>：</p>
 <li><code>rw [← l]</code>：反向。提公因子、把乘开的形式收回去，都靠它。</li>
 <li><code>rw [l] at h</code>：改假设。本项目里 <code>h3</code>、<code>h4</code> 都改过假设。</li>
 <li><code>rw [Nat.mul_comm k (2 * k)]</code>：<span class="hi">给引理补上参数，把模式钉死</span>。不给参数时它抓目标里第一个乘法，很容易改错地方。</li>
-</ul>
-<figure><img src="assets/07-exact-chain.svg" alt="exact 的三步：三个实参喂给引理，吐出 q = 0，再被 hq 变成 False" loading="lazy"><figcaption>exact 的三步：三个实参喂给引理，吐出 q = 0，再被 hq 变成 False</figcaption></figure>
-<ul>
-<li>三个实参按顺序喂进去：<code>q</code>、<code>p</code>、<code>hp</code>，引理吐出 <code>q = 0</code>。</li>
-<li>再把它交给 <code>hq</code>（<code>q ≠ 0</code>），得到 <code>False</code>——<span class="hi">目标消失，证明结束</span>。</li>
-<li>图里没有一步「猜」：每个箭头都是把已有的东西放到需要的位置上。</li>
 </ul>
 <aside class="note warn"><b>常见坑</b><p>交换律、结合律不给参数是最常见的错误来源。另一种是忘了 <code>at h</code>——想改假设却一直在改目标，然后报「找不到模式」。</p></aside>
 <p><strong>纸面说法</strong>：每一次 <code>rw</code> 对应一句「代入」「由…改写」「即」；一串 <code>rw</code> 就是一行等式变形链。</p>
@@ -87,6 +90,13 @@
 <li><strong>定义展开</strong>：把 <code>Even 0</code> 展开成 <code>∃ k, 0 = 2 * k</code>；</li>
 <li><strong>计算</strong>：<code>2 * 0</code> 算出 <code>0</code>，<code>2 * k + 1</code> 与 <code>succ (2 * k)</code> 算出同一项。</li>
 <p>所以 <code>rfl</code> 比「字面相同」强一点，它允许<span class="hi">先算再比</span>。</p>
+<p>最小例子：</p>
+</ul>
+<pre data-lang="lean"><code><span class="k">example</span> : <span class="n">2</span> + <span class="n">2</span> = <span class="n">4</span> := <span class="k">rfl</span></code></pre>
+<ul>
+<li>目标两边字面并不相同，但左边算出来就是 <code>4</code>，所以 <code>rfl</code> 接受。</li>
+<li>反过来，<code>example (n : Nat) : 0 + n = n := rfl</code> 不行——<code>0 + n</code> 要对 <code>n</code> 做归纳才能算到底，必须用下一节的 <code>induction</code>。</li>
+<li>纸面上说「左边算一下就是右边」；Lean 里就是 <code>rfl</code>，它只做定义展开与计算，不做归纳。</li>
 <p><strong>本项目的实例</strong>：</p>
 </ul>
 <pre data-lang="lean"><code><span class="k">theorem</span> even_zero : <span class="t">Even</span> <span class="n">0</span> := ⟨<span class="n">0</span>, <span class="k">rfl</span>⟩
@@ -114,6 +124,25 @@
 <li><code>¬ A</code> 定义为 <code>A → False</code>，所以证 <code>¬ A</code> 就是「设 A，导出矛盾」。<code>intro h</code> 之后目标正好是 <code>False</code>。</li>
 <li>支持<strong>嵌套模式</strong>：<code>intro ⟨p, q, _, hcop, hsq⟩</code> 可以一次拆开多层存在与合取。</li>
 <li>下划线开头（<code>_hq</code>）表示<span class="hi">故意不用这个绑定</span>。</li>
+<p>最小例子——只关心「前提怎么搬」：</p>
+</ul>
+<pre data-lang="lean"><code><span class="k">example</span> (<span class="t">A</span> <span class="t">B</span> : <span class="t">Prop</span>) (ha : <span class="t">A</span>) : <span class="t">B</span> → <span class="t">A</span> := <span class="k">by</span>
+  <span class="k">intro</span> _hb
+  <span class="k">exact</span> ha</code></pre>
+<ul>
+<li>初始目标：<code>B → A</code>，假设区里只有 <code>ha : A</code>。</li>
+<li><code>intro _hb</code> 之后：目标变成 <code>A</code>，假设区多出 <code>_hb : B</code>。</li>
+<li>因为根本用不到 <code>_hb</code>，名字以下划线开头；<span class="hi">引入一个前提，不等于必须使用它</span>。</li>
+<li>纸面上说「任取 <img class="eqi" src="assets/eqi-201.svg" alt="公式"> 的证明（虽然用不上），把 <img class="eqi" src="assets/eqi-202.svg" alt="公式"> 的证明交出去」；Lean 里就是 <code>intro _hb</code> 加 <code>exact ha</code>。</li>
+<p>要证否定时，<code>intro</code> 搬的是「反证假设」：</p>
+</ul>
+<pre data-lang="lean"><code><span class="k">example</span> (<span class="t">A</span> : <span class="t">Prop</span>) (h : <span class="t">A</span> → <span class="t">False</span>) : ¬ <span class="t">A</span> := <span class="k">by</span>
+  <span class="k">intro</span> ha
+  <span class="k">exact</span> h ha</code></pre>
+<ul>
+<li><code>¬ A</code> 就是 <code>A → False</code>，所以 <code>intro ha</code> 把「<img class="eqi" src="assets/eqi-203.svg" alt="公式"> 成立」搬进假设区，目标变成 <code>False</code>。</li>
+<li>搬完只剩一件事：用 <code>ha</code> 和 <code>h</code> 把矛盾造出来。</li>
+<li>纸面上说「反证：设 <img class="eqi" src="assets/eqi-204.svg" alt="公式"> 成立」；Lean 里就是 <code>intro ha</code>——先假设，再导出 <code>False</code>。</li>
 <p><strong>本项目的实例</strong>：</p>
 </ul>
 <pre data-lang="lean"><code><span class="k">theorem</span> no_square_is_twice_square (q : <span class="t">Nat</span>) : ∀ p : <span class="t">Nat</span>, p * p = <span class="n">2</span> * (q * q) → q = <span class="n">0</span> := <span class="k">by</span>
@@ -126,20 +155,24 @@
 </ul>
 <figure><img src="assets/fig-25.svg" alt="intro 逐层拆开五个绑定：两个数据、三个证据" loading="lazy"><figcaption>intro 逐层拆开五个绑定：两个数据、三个证据</figcaption></figure>
 <ul>
-<li>①②③ 是<strong>数据</strong>：分子、分母；④⑤⑥ 是<strong>证据</strong>：非零、互质、平方等式。</li>
-<li><span class="hi">一个模式 <code>⟨p, q, hq, hcop, hsq⟩</code> 就能一次拿下全部六行</span>，不必写六次 <code>intro</code>。</li>
+<li>①② 是<strong>数据</strong>：分子、分母；③④⑤ 是<strong>证据</strong>：非零、互质、平方等式。</li>
+<li><span class="hi">一个模式 <code>⟨p, q, hq, hcop, hsq⟩</code> 就能一次拿下全部五行</span>，不必写五次 <code>intro</code>。</li>
 <li>顺序必须与 <code>∃ p, ∃ q, A₀ ∧ A₁ ∧ A₂</code> 的分量顺序严格一致。</li>
-<li>目标看着是「不等于」，其实是一条蕴含：<span class="hi"><img class="eqi" src="assets/eqi-178.svg" alt="公式"> 就是 <img class="eqi" src="assets/eqi-179.svg" alt="公式"></span>。</li>
-<li><code>intro p hp</code> 一口气搬进两个前提：一个数 <code>p</code>、一条等式 <code>hp</code>；搬完后目标只剩 <code>False</code>。</li>
-<li>剩下的事只有一件：用这些前提把矛盾找出来。</li>
-<li>纸面上说「任取 <img class="eqi" src="assets/eqi-180.svg" alt="公式">」「反证：设 <img class="eqi" src="assets/eqi-181.svg" alt="公式">」；Lean 里就是 <code>intro p hp</code>——<code>¬</code> 就是 <code>→ False</code>，前提是函数参数。</li>
 <p><strong>纸面说法</strong>：「反证：设……」「任取……」</p>
 </ul>
 <h2 id="s4">exact：直接交卷</h2>
 <p><strong>一句话</strong>：手上正好有一份目标的证明，原样交出去。</p>
 <p><strong>用法</strong>：<code>exact e</code>，<code>e</code> 的类型必须<strong>恰好</strong>是目标。</p>
 <p><strong>机制</strong>：<code>e</code> 可以是引理名（可以部分应用）、之前证过的 <code>have</code>、匿名构造子、函数应用。它与 <code>refine</code> 的分界线就在于：<span class="hi"><code>exact</code> 不留残差，<code>refine</code> 允许留洞</span>。</p>
+<p>最小例子——假言推理：</p>
+<pre data-lang="lean"><code><span class="k">example</span> (<span class="t">A</span> <span class="t">B</span> : <span class="t">Prop</span>) (h : <span class="t">A</span> → <span class="t">B</span>) (ha : <span class="t">A</span>) : <span class="t">B</span> := <span class="k">by</span>
+  <span class="k">exact</span> h ha</code></pre>
+<ul>
+<li>目标 <code>B</code>；<code>h ha</code> 的类型正好是 <code>B</code>，所以 <code>exact</code> 一步交卷。</li>
+<li>纸面上说「由 <img class="eqi" src="assets/eqi-205.svg" alt="公式"> 可推出 <img class="eqi" src="assets/eqi-206.svg" alt="公式">，且 <img class="eqi" src="assets/eqi-207.svg" alt="公式"> 成立，所以 <img class="eqi" src="assets/eqi-208.svg" alt="公式">」；Lean 里就是 <code>exact h ha</code>。</li>
+<li>若写成 <code>exact ha</code>，类型是 <code>A</code> 而不是 <code>B</code>，会报类型不匹配——<span class="hi"><code>exact</code> 只核对，不做自动推理</span>。</li>
 <p><strong>本项目的实例</strong>：</p>
+</ul>
 <pre data-lang="lean"><code><span class="k">theorem</span> sqrt_two_irrational (p q : <span class="t">Nat</span>) (hq : q ≠ <span class="n">0</span>) : p * p ≠ <span class="n">2</span> * (q * q) := <span class="k">by</span>
   <span class="k">intro</span> hp
   <span class="k">exact</span> hq (no_square_is_twice_square q p hp)</code></pre>
@@ -148,15 +181,15 @@
 <li><code>hq</code> 的类型是 <code>q ≠ 0</code>，也就是 <code>q = 0 → False</code>。</li>
 <li>把它作用上去，得到 <code>False</code>，恰好是目标。</li>
 </ul>
+<figure><img src="assets/07-exact-chain.svg" alt="exact 的三步：三个实参喂给引理，吐出 q = 0，再被 hq 变成 False" loading="lazy"><figcaption>exact 的三步：三个实参喂给引理，吐出 q = 0，再被 hq 变成 False</figcaption></figure>
+<ul>
+<li>三个实参按顺序喂进去：<code>q</code>、<code>p</code>、<code>hp</code>，引理吐出 <code>q = 0</code>。</li>
+<li>再把它交给 <code>hq</code>（<code>q ≠ 0</code>），得到 <code>False</code>——<span class="hi">目标消失，证明结束</span>。</li>
+<li>纸面上说「把 <img class="eqi" src="assets/eqi-209.svg" alt="公式">、<img class="eqi" src="assets/eqi-210.svg" alt="公式"> 和平方等式交给核心引理，得到 <img class="eqi" src="assets/eqi-211.svg" alt="公式">；这与 <img class="eqi" src="assets/eqi-212.svg" alt="公式"> 矛盾」；Lean 里就是一条 <code>exact</code>，把三层应用一次写完。</li>
+<li>图里没有一步「猜」：每个箭头都是把已有的东西放到需要的位置上。</li>
+</ul>
 <aside class="note warn"><b>常见坑</b><p>最常见的报错是「差一层包装」：目标是 <code>Even 1</code>，手头是 <code>∃ k, 1 = 2 * k</code> 的证明。这时用类型标注 <code>(⟨c, hc⟩ : Even 1)</code> 或先 <code>show</code> 对齐，而不是反复改表达式。</p></aside>
 <p><strong>纸面说法</strong>：「由……即得」「正是所证」。</p>
-<figure><img src="assets/fig-26.svg" alt="四个实参汇入核心事实，返回值恰好是目标 114" loading="lazy"><figcaption>四个实参汇入核心事实，返回值恰好是目标 114</figcaption></figure>
-<ul>
-<li>前两个实参是<strong>数据</strong>（<code>p</code>、<code>q</code>），后两个是<strong>证据</strong>（互质、平方等式）——注意顺序与类型签名严格一致。</li>
-<li>引理的返回值就是 <code>False</code>，而当前目标也正是 <code>False</code>，所以 <code>exact</code> 一步闭合，不需要额外动作。</li>
-<li><span class="hi"><code>exact</code> 只做一件事：核对类型是否完全相同</span>；不做搜索、不做变形、不做猜测。</li>
-<li>若类型差一点点（例如目标写成 <code>¬ (p * p = 2 * (q * q))</code>），Lean 会自动展开 <code>Not</code> 的定义，仍然匹配。</li>
-</ul>
 <h2 id="s5">cases：按构造子分情形</h2>
 <p><strong>一句话</strong>：把一个假设按构造子拆成若干情形，逐个处理。</p>
 <p><strong>用法</strong>：<code>cases h with | inl h =&gt; … | inr h =&gt; …</code>。</p>
@@ -164,13 +197,24 @@
 <ul>
 <li>分支数由构造子决定：<code>∨</code> 两支（<code>Or.inl</code> / <code>Or.inr</code>），<code>∧</code> 一支两分量，<code>False</code> 零支（自动闭合）。</li>
 <li>进入分支后，<span class="hi">目标会被「特化」</span>：原来笼统的命题变成这一支具体的命题。</li>
+<p>最小例子——交换析取的两边：</p>
+</ul>
+<pre data-lang="lean"><code><span class="k">example</span> (<span class="t">A</span> <span class="t">B</span> : <span class="t">Prop</span>) (h : <span class="t">A</span> ∨ <span class="t">B</span>) : <span class="t">B</span> ∨ <span class="t">A</span> := <span class="k">by</span>
+  <span class="k">cases</span> h <span class="k">with</span>
+  | inl ha =&gt; <span class="k">exact</span> <span class="t">Or</span>.inr ha
+  | inr hb =&gt; <span class="k">exact</span> <span class="t">Or</span>.inl hb</code></pre>
+<ul>
+<li><code>h : A ∨ B</code> 只有两个构造子，所以正好分成两支。</li>
+<li><code>inl ha</code> 支拿到 <code>ha : A</code>，要证 <code>B ∨ A</code>，于是用 <code>Or.inr ha</code> 让右边成立。</li>
+<li><code>inr hb</code> 支拿到 <code>hb : B</code>，于是用 <code>Or.inl hb</code> 让左边成立。</li>
+<li>纸面上说「分两种情形：若 <img class="eqi" src="assets/eqi-213.svg" alt="公式"> 成立，则 <img class="eqi" src="assets/eqi-214.svg" alt="公式"> 的右边成立；若 <img class="eqi" src="assets/eqi-215.svg" alt="公式"> 成立，则左边成立」；Lean 里就是两个 <code>|</code> 分支，<span class="hi">一支都不能漏</span>。</li>
 <p><strong>本项目的实例</strong>：非奇即偶的两个分支——</p>
 </ul>
 <pre data-lang="lean"><code><span class="k">cases</span> even_or_odd n <span class="k">with</span>
 | inl hn =&gt; <span class="k">exact</span> hn
 | inr hn =&gt; <span class="k">exact</span> (even_ne_odd h (odd_mul_self hn)).elim</code></pre>
 <ul>
-<li><code>inl</code> 那一支拿到「<img class="eqi" src="assets/eqi-182.svg" alt="公式"> 是偶数」，直接交差；<code>inr</code> 那一支拿到「<img class="eqi" src="assets/eqi-183.svg" alt="公式"> 是奇数」，与已知矛盾。</li>
+<li><code>inl</code> 那一支拿到「<img class="eqi" src="assets/eqi-216.svg" alt="公式"> 是偶数」，直接交差；<code>inr</code> 那一支拿到「<img class="eqi" src="assets/eqi-217.svg" alt="公式"> 是奇数」，与已知矛盾。</li>
 <li><span class="hi">两支都处理完，目标才算闭合</span>；漏一支会报 <code>unsolved goals</code>。</li>
 <li>纸面上说「分两种情形讨论」；Lean 里就是 <code>cases h with</code> 后分出 <code>inl hn</code> 与 <code>inr hn</code> 两支——分支数等于构造子数，所以两支都得写到。</li>
 <p><strong>纸面说法</strong>：「分两种情形讨论」。</p>
@@ -180,36 +224,57 @@
 <p><strong>用法</strong>：<code>obtain ⟨a, ha⟩ := h</code>。</p>
 <p><strong>机制</strong>：</p>
 <ul>
-<li>一个 <code>∃ k, P k</code> 的证明，结构上就是一个依赖对：第一个分量是<strong>见证</strong>（那个具体的 <img class="eqi" src="assets/eqi-184.svg" alt="公式">），第二个分量是「这个 <img class="eqi" src="assets/eqi-185.svg" alt="公式"> 满足 <img class="eqi" src="assets/eqi-186.svg" alt="公式">」的证明。</li>
+<li>一个 <code>∃ k, P k</code> 的证明，结构上就是一个依赖对：第一个分量是<strong>见证</strong>（那个具体的 <img class="eqi" src="assets/eqi-218.svg" alt="公式">），第二个分量是「这个 <img class="eqi" src="assets/eqi-219.svg" alt="公式"> 满足 <img class="eqi" src="assets/eqi-220.svg" alt="公式">」的证明。</li>
 <li><code>⟨a, ha⟩</code> 这种尖括号模式就是按分量拆：<code>a</code> 接住见证，<code>ha</code> 接住证据。</li>
 <li>它等价于 <code>cases h with | intro a ha =&gt; ...</code>，只是写起来更贴近纸面。</li>
+<p>最小例子——两个偶数相加还是偶数：</p>
+</ul>
+<pre data-lang="lean"><code><span class="k">example</span> (m n : <span class="t">Nat</span>) (hm : ∃ a, m = <span class="n">2</span> * a) (hn : ∃ b, n = <span class="n">2</span> * b) :
+    ∃ c, m + n = <span class="n">2</span> * c := <span class="k">by</span>
+  <span class="k">obtain</span> ⟨a, ha⟩ := hm
+  <span class="k">obtain</span> ⟨b, hb⟩ := hn
+  <span class="k">exact</span> ⟨a + b, <span class="k">by</span> <span class="k">rw</span> [ha, hb, <span class="t">Nat</span>.mul_add]⟩</code></pre>
+<ul>
+<li>第一条 <code>obtain</code> 从 <code>hm</code> 里取出见证 <code>a</code> 和等式 <code>ha : m = 2a</code>。</li>
+<li>第二条 <code>obtain</code> 从 <code>hn</code> 里取出 <code>b</code> 和 <code>hb : n = 2b</code>。</li>
+<li><code>exact ⟨a + b, …⟩</code> 又造一个新的存在：见证是 <code>a + b</code>，证据是 <code>m + n = 2(a + b)</code>。</li>
+<li>纸面上说「设 <img class="eqi" src="assets/eqi-221.svg" alt="公式">，设 <img class="eqi" src="assets/eqi-222.svg" alt="公式">，取 <img class="eqi" src="assets/eqi-223.svg" alt="公式">，则 <img class="eqi" src="assets/eqi-224.svg" alt="公式">」——<span class="hi">三句话正好对应三条命令</span>。</li>
 <p><strong>本项目的实例</strong>：</p>
 </ul>
 <pre data-lang="lean"><code><span class="k">obtain</span> ⟨a, ha⟩ := even_of_mul_self_even hsq</code></pre>
 <ul>
-<li>从「<img class="eqi" src="assets/eqi-187.svg" alt="公式"> 是偶数」里取出见证 <code>a</code> 和等式 <code>ha : p = 2 * a</code>。</li>
-<li>这一步就是纸面上的<span class="hi">「设 <img class="eqi" src="assets/eqi-188.svg" alt="公式">」</span>，一句话换一条命令。</li>
+<li>从「<img class="eqi" src="assets/eqi-225.svg" alt="公式"> 是偶数」里取出见证 <code>a</code> 和等式 <code>ha : p = 2 * a</code>。</li>
+<li>这一步就是纸面上的<span class="hi">「设 <img class="eqi" src="assets/eqi-226.svg" alt="公式">」</span>，一句话换一条命令。</li>
 <li>后面所有推导都建立在这个 <code>a</code> 上，<span class="hi">没见过 <code>a</code> 就无法往下算</span>——这正是「见证」的意思：它必须被真正取出来。</li>
 <p><strong>与 <code>cases</code> 的分工</strong>：</p>
 </ul>
-<table><thead><tr><th></th><th><code>cases</code></th><th><code>obtain</code></th></tr></thead><tbody><tr><td>面对</td><td><code>∨</code>、归纳类型的枚举</td><td><code>∃</code>（或 <code>Σ</code>）这种带数据的结构</td></tr><tr><td>产生</td><td>多个分支</td><td>一个分支、多个绑定</td></tr><tr><td>纸面</td><td>「分情形」</td><td>「设 <img class="eqi" src="assets/eqi-189.svg" alt="公式">」</td></tr></tbody></table>
-<p><strong>纸面说法</strong>：「设 <img class="eqi" src="assets/eqi-190.svg" alt="公式">」「取出它的商」「存在某个 <img class="eqi" src="assets/eqi-191.svg" alt="公式">，取它」。</p>
+<table><thead><tr><th></th><th><code>cases</code></th><th><code>obtain</code></th></tr></thead><tbody><tr><td>面对</td><td><code>∨</code>、归纳类型的枚举</td><td><code>∃</code>（或 <code>Σ</code>）这种带数据的结构</td></tr><tr><td>产生</td><td>多个分支</td><td>一个分支、多个绑定</td></tr><tr><td>纸面</td><td>「分情形」</td><td>「设 <img class="eqi" src="assets/eqi-227.svg" alt="公式">」</td></tr></tbody></table>
+<p><strong>纸面说法</strong>：「设 <img class="eqi" src="assets/eqi-228.svg" alt="公式">」「取出它的商」「存在某个 <img class="eqi" src="assets/eqi-229.svg" alt="公式">，取它」。</p>
 <ul>
-<li>纸面上说「设 <img class="eqi" src="assets/eqi-192.svg" alt="公式">」；Lean 里就是 <code>obtain ⟨a, ha⟩ := h</code>——存在是依赖对，拆开就是给见证与证据取名。</li>
+<li>纸面上说「设 <img class="eqi" src="assets/eqi-230.svg" alt="公式">」；Lean 里就是 <code>obtain ⟨a, ha⟩ := h</code>——存在是依赖对，拆开就是给见证与证据取名。</li>
 </ul>
 <h2 id="s7">induction：归纳</h2>
 <p><strong>一句话</strong>：对自然数按 <code>0</code> 与 <code>n + 1</code> 两个构造子分情形，归纳步额外得到归纳假设。</p>
 <p><strong>用法</strong>：<code>induction n with | zero =&gt; … | succ n ih =&gt; …</code>。</p>
 <p><strong>机制</strong>：产生两个子目标——基例把 <code>n</code> 换成 <code>0</code>；归纳步把 <code>n</code> 换成 <code>n + 1</code>，并附上 <code>ih</code>。<code>ih</code> 会自动对目标里其他自由变量做全称化。</p>
-<p><strong>本项目的两处归纳</strong>：</p>
+<p>最小例子——证明 <img class="eqi" src="assets/eqi-231.svg" alt="公式">：</p>
+<pre data-lang="lean"><code><span class="k">example</span> (n : <span class="t">Nat</span>) : <span class="n">0</span> + n = n := <span class="k">by</span>
+  <span class="k">induction</span> n <span class="k">with</span>
+  | zero =&gt; <span class="k">rfl</span>
+  | succ n ih =&gt; <span class="k">rw</span> [<span class="t">Nat</span>.add_succ, ih]</code></pre>
 <ul>
+<li>基例：目标变成 <code>0 + 0 = 0</code>，两边定义相等，<code>rfl</code> 闭合。</li>
+<li>归纳步：目标变成 <code>0 + (n + 1) = n + 1</code>；<code>Nat.add_succ</code> 把左边拆成 <code>(0 + n) + 1</code>，再用归纳假设 <code>ih : 0 + n = n</code> 改写，两边相同。</li>
+<li>纸面上说「对 <img class="eqi" src="assets/eqi-232.svg" alt="公式"> 归纳。<img class="eqi" src="assets/eqi-233.svg" alt="公式"> 时显然；设 <img class="eqi" src="assets/eqi-234.svg" alt="公式">，则 <img class="eqi" src="assets/eqi-235.svg" alt="公式">」；Lean 里就是 <code>zero</code> 与 <code>succ n ih</code> 两支。</li>
+<li><span class="hi">归纳步多出来的 <code>ih</code>，就是纸面上那句「设……成立」</span>。</li>
+<p><strong>本项目的两处归纳</strong>：</p>
 <li><code>even_or_odd</code> 用的是模式匹配形式的归纳，两个分支分别处理 <code>0</code> 与 <code>n + 1</code>；</li>
 <li>主证明用的是<strong>强归纳</strong>：<code>induction q using Nat.strongRecOn</code>，归纳假设变成「所有小于 <code>q</code> 的都成立」，因为解是<span class="hi">直接减半</span>而不是减一。</li>
 </ul>
 <aside class="note warn"><b>常见坑</b><p>归纳变量如果在目标里已经被别的假设「钉死」，归纳会失效或变得没用——需要先用 <code>revert</code> 把它放回目标。</p></aside>
-<p><strong>纸面说法</strong>：「对 <img class="eqi" src="assets/eqi-193.svg" alt="公式"> 归纳。基例……归纳步假设……」</p>
+<p><strong>纸面说法</strong>：「对 <img class="eqi" src="assets/eqi-236.svg" alt="公式"> 归纳。基例……归纳步假设……」</p>
 <ul>
-<li>纸面上说「对 <img class="eqi" src="assets/eqi-194.svg" alt="公式"> 归纳。基例……，归纳步假设……」；Lean 里就是 <code>induction n with</code> 的两个分支——归纳步比基例多给一条 <code>ih</code>。</li>
+<li>纸面上说「对 <img class="eqi" src="assets/eqi-237.svg" alt="公式"> 归纳。基例……，归纳步假设……」；Lean 里就是 <code>induction n with</code> 的两个分支——归纳步比基例多给一条 <code>ih</code>。</li>
 <p>这七个招式到这里。<a href="07-tactics-structure.html">下一章</a>看剩下八个：它们不直接推进数学，而是<span class="hi">把证明组织得更像一篇可以读的文章</span>。</p>
 </ul>
 </article>

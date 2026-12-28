@@ -24,4 +24,51 @@ theorem even_add {m n : Nat} (hm : Even m) (hn : Even n) : Even (m + n) := by
 theorem odd_not_even {n : Nat} (h : Odd n) : ¬ Even n :=
   fun he => even_ne_odd he h
 
+/-- rfl：两边算出来是同一个项。 -/
+example : 2 + 2 = 4 := rfl
+
+/-- 证明状态随命令变化：假设变多，目标变小。 -/
+example (p q r : Prop) (h : p → q) (g : q → r) : p → r := by
+  intro hp
+  apply g
+  apply h
+  exact hp
+
+/-- rw：按等式改写目标，结束时自动试 rfl。 -/
+example (a b c : Nat) (h : a = b) : a + c = b + c := by
+  rw [h]
+
+/-- intro：把「若 B 则 A」的前提搬进假设区，再原样交出 A。 -/
+example (A B : Prop) (ha : A) : B → A := by
+  intro _
+  exact ha
+
+/-- intro：要证 ¬A，先设 A，再导出 False。 -/
+example (A : Prop) (h : A → False) : ¬ A := by
+  intro ha
+  exact h ha
+
+/-- exact：手上正好是目标的证明，直接交卷。 -/
+example (A B : Prop) (h : A → B) (ha : A) : B := by
+  exact h ha
+
+/-- cases：析取的两个分支各处理一次。 -/
+example (A B : Prop) (h : A ∨ B) : B ∨ A := by
+  cases h with
+  | inl ha => exact Or.inr ha
+  | inr hb => exact Or.inl hb
+
+/-- obtain：拆开两个存在，合出一个新的见证。 -/
+example (m n : Nat) (hm : ∃ a, m = 2 * a) (hn : ∃ b, n = 2 * b) :
+    ∃ c, m + n = 2 * c := by
+  obtain ⟨a, ha⟩ := hm
+  obtain ⟨b, hb⟩ := hn
+  exact ⟨a + b, by rw [ha, hb, Nat.mul_add]⟩
+
+/-- induction：基例 rfl，归纳步用归纳假设改写。 -/
+example (n : Nat) : 0 + n = n := by
+  induction n with
+  | zero => rfl
+  | succ n ih => rw [Nat.add_succ, ih]
+
 end IrrationalTwo

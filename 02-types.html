@@ -6,7 +6,7 @@
 <title>类型的世界：依赖、层级与构造 · √2 是无理数</title>
 <meta name="description" content="用 Lean 4 逐步证明 √2 不是有理数的中文教程。">
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
-<meta name="build" content="1798466003">
+<meta name="build" content="1798467471">
 <link rel="stylesheet" href="assets/site.css?v=20261226d">
 </head>
 <body>
@@ -78,7 +78,7 @@
 <h2 id="s5">Sigma：依赖对，对应存在</h2>
 <p>Pi 说的是「给一个输入，返回一个值」；它的对偶叫 <strong>Sigma 类型</strong>（Σ-type，依赖对 / dependent pair），说的是「一个值，外加一个依赖它的东西」。两者一起撑起依赖类型论的两大绑定构造。</p>
 <p>Lean 里 Sigma 的官方定义只有一行：</p>
-<pre data-lang="lean"><code>#check <span class="t">Sigma</span>  <span class="c">-- (α : Sort u) → (α → Sort v) → Sort (max 1 u v)</span></code></pre>
+<pre data-lang="lean"><code>#check <span class="t">Sigma</span>  <span class="c">-- {α : Type u} → (α → Type v) → Type (max u v)</span></code></pre>
 <ul>
 <li>第一个分量是数据，类型为 <code>α</code>；</li>
 <li>第二个分量的类型 <code>β a</code> <span class="hi">依赖第一个分量的值</span>——这正是「依赖对」的含义；</li>
@@ -152,6 +152,14 @@
 <li>所以 Pi 类型<span class="hi">本身就活在 universe 里</span>，每个 universe 都包含依赖函数类型。</li>
 <li><code>Sort</code> 不是 Pi 的对偶，而是它站的地面：<span class="hi">Pi 与 Sigma 是对偶关系，Sort 与它们是层级关系</span>。</li>
 <li>三个词各管一件事：<code>∀</code>/<code>∃</code> 管逻辑，Π/Σ 管构造，<code>Sort</code> 管层级。</li>
+</ul>
+<figure><img src="assets/d02-sort.svg" alt="Sort 是宇宙层级：Prop 在底层，Pi 与 Sigma 的层号由参数决定" loading="lazy"><figcaption>Sort 是宇宙层级：Prop 在底层，Pi 与 Sigma 的层号由参数决定</figcaption></figure>
+<ul>
+<li>左栏：<code>Sort 0</code> 就是 <code>Prop</code>，<code>Sort 1</code> 是 <code>Type 0</code>，<code>Sort 2</code> 是 <code>Type 1</code>；箭头 <code>∈</code> 表示<span class="hi">下层住在上层里</span>。</li>
+<li>右上：<code>α : Sort u</code> 与 <code>β a : Sort v</code> 是 Pi/Sigma 的原料，<code>u</code>、<code>v</code> 是两个宇宙层号。</li>
+<li><code>Π</code> 的层号写成 <code>imax u v</code>，<code>Σ</code> 的层号写成 <code>max u v</code>；<code>max</code> 取较大者，<code>imax</code> 也取较大者，但当右边是 <code>0</code>（即 <code>Prop</code>）时结果塌回 <code>0</code>。</li>
+<li>右栏的 <code>Σ</code> 指 <code>Sigma</code>：它的两个参数都在 <code>Type</code> 层，所以 <code>u</code>、<code>v</code> 至少是 <code>1</code>；允许 <code>Prop</code> 参数的变体 <code>PSigma</code> 才会多一个 <code>max 1</code>。</li>
+<li>所以命题上的 <code>∀</code> 仍然住在 <code>Prop</code>；<span class="hi">Pi 与 Sigma 对偶，Sort 是它们共同的地面</span>。</li>
 </ul>
 <h2 id="s11">类型一览：从数字到命题</h2>
 <p>先看 Lean 里最常用的一批类型，以及它们在数学里对应什么：</p>
