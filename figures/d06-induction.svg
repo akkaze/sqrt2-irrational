@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
+     width="420" height="302" viewBox="0 0 420 302">
+<defs>
+</defs>
+<rect x="120.0" y="10" width="180" height="44" rx="6" fill="#e8f1fb" stroke="#8fb6dd" stroke-width="1.15" />
+<text x="210" y="36.42" font-size="13" font-family="'Noto Serif CJK SC', 'Source Han Serif SC', FangSong, STFangsong, 'FangSong_GB2312', serif" font-weight="600" fill="#24303d" text-anchor="middle">0 + n = n</text>
+<path d="M210,54 L210,74" stroke="#8a99a8" stroke-width="1.25" />
+<path d="M110,74 L310,74" stroke="#8a99a8" stroke-width="1.25" />
+<path d="M110,74 L110,98" stroke="#8a99a8" stroke-width="1.25" />
+<path d="M 110.00 98.00 L 107.50 90.32 L 112.50 90.32 Z" fill="#8a99a8" />
+<path d="M310,74 L310,98" stroke="#8a99a8" stroke-width="1.25" />
+<path d="M 310.00 98.00 L 307.50 90.32 L 312.50 90.32 Z" fill="#8a99a8" />
+<rect x="218" y="62.975" width="58.1640625" height="12.5" rx="2" fill="#ffffff" stroke="none" />
+<text x="220" y="72" font-size="9.5" font-family="'Noto Serif CJK SC', 'Source Han Serif SC', FangSong, STFangsong, 'FangSong_GB2312', serif" font-weight="400" fill="#24303d" text-anchor="start">induction n</text>
+<rect x="20" y="98" width="180" height="124" rx="6" fill="#f4f5f7" stroke="#c6d0db" stroke-width="1.15" />
+<path d="M32,134 L188,134" stroke="#dde4eb" stroke-width="1" />
+<rect x="220" y="98" width="180" height="124" rx="6" fill="#f4f5f7" stroke="#c6d0db" stroke-width="1.15" />
+<path d="M232,134 L388,134" stroke="#dde4eb" stroke-width="1" />
+<text x="110" y="122" font-size="11.5" font-family="'Noto Serif CJK SC', 'Source Han Serif SC', FangSong, STFangsong, 'FangSong_GB2312', serif" font-weight="600" fill="#24303d" text-anchor="middle">n = 0</text>
+<text x="110" y="152" font-size="8" font-family="'Noto Serif CJK SC', 'Source Han Serif SC', FangSong, STFangsong, 'FangSong_GB2312', serif" font-weight="400" fill="#5b6b7c" text-anchor="middle">目标</text>
+<text x="110" y="172" font-size="10.5" font-family="'Noto Serif CJK SC', 'Source Han Serif SC', FangSong, STFangsong, 'FangSong_GB2312', serif" font-weight="400" fill="#24303d" text-anchor="middle">0 + 0 = 0</text>
+<text x="110" y="202" font-size="9" font-family="'Noto Sans Mono CJK SC', Consolas, monospace" font-weight="400" fill="#2f6b45" text-anchor="middle">rfl</text>
+<text x="310" y="122" font-size="11.5" font-family="'Noto Serif CJK SC', 'Source Han Serif SC', FangSong, STFangsong, 'FangSong_GB2312', serif" font-weight="600" fill="#24303d" text-anchor="middle">n → n + 1</text>
+<text x="310" y="148" font-size="9" font-family="'Noto Serif CJK SC', 'Source Han Serif SC', FangSong, STFangsong, 'FangSong_GB2312', serif" font-weight="400" fill="#2f7d4f" text-anchor="middle">ih : 0 + n = n</text>
+<text x="310" y="168" font-size="8" font-family="'Noto Serif CJK SC', 'Source Han Serif SC', FangSong, STFangsong, 'FangSong_GB2312', serif" font-weight="400" fill="#5b6b7c" text-anchor="middle">目标</text>
+<text x="310" y="186" font-size="9.5" font-family="'Noto Serif CJK SC', 'Source Han Serif SC', FangSong, STFangsong, 'FangSong_GB2312', serif" font-weight="400" fill="#24303d" text-anchor="middle">0 + (n + 1) = n + 1</text>
+<text x="310" y="208" font-size="8" font-family="'Noto Sans Mono CJK SC', Consolas, monospace" font-weight="400" fill="#2f6b45" text-anchor="middle">rw [Nat.add_succ, ih]</text>
+<path d="M110,222 L110,238" stroke="#8a99a8" stroke-width="1.25" />
+<path d="M 110.00 238.00 L 107.50 230.32 L 112.50 230.32 Z" fill="#8a99a8" />
+<path d="M310,222 L310,238" stroke="#8a99a8" stroke-width="1.25" />
+<path d="M 310.00 238.00 L 307.50 230.32 L 312.50 230.32 Z" fill="#8a99a8" />
+<rect x="20" y="238" width="180" height="36" rx="6" fill="#e9f7ee" stroke="#8bca9c" stroke-width="1.15" />
+<rect x="220" y="238" width="180" height="36" rx="6" fill="#e9f7ee" stroke="#8bca9c" stroke-width="1.15" />
+<text x="110" y="261" font-size="10.5" font-family="'Noto Serif CJK SC', 'Source Han Serif SC', FangSong, STFangsong, 'FangSong_GB2312', serif" font-weight="400" fill="#2f6b45" text-anchor="middle">✓ 基例关闭</text>
+<text x="310" y="261" font-size="10.5" font-family="'Noto Serif CJK SC', 'Source Han Serif SC', FangSong, STFangsong, 'FangSong_GB2312', serif" font-weight="400" fill="#2f6b45" text-anchor="middle">✓ 归纳步关闭</text>
+<text x="210" y="292" font-size="10.5" font-family="'Noto Serif CJK SC', 'Source Han Serif SC', FangSong, STFangsong, 'FangSong_GB2312', serif" font-weight="400" fill="#5b6b7c" text-anchor="middle">两支都关闭，0 + n = n 成立</text>
+</svg>

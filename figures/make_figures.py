@@ -1,5 +1,5 @@
 #!/usr/bin/env python3.10
-"""用 drawsvg 生成教程里 7 张章节插图。
+"""用 drawsvg 生成教程里的章节插图。
 
 出口：figures/*.svg，由 tools/build_site.py 复制进站点 assets/。
 风格对齐现有 fletcher 图：圆角浅色块、细边框、仿宋/思源宋体、无背景。
@@ -358,6 +358,99 @@ def fig_split():
     emit("d05-split", d)
 
 
+# ---------------------------------------------------------------- 06 cases
+def fig_cases():
+    d = dw.Drawing(420, 286)
+    box(d, 210, 10, 180, 44, "h : A ∨ B", None, BLUE_F, BLUE_S, tsize=13)
+
+    d.append(dw.Line(210, 54, 210, 74, stroke=LINE, stroke_width=1.25))
+    d.append(dw.Line(110, 74, 310, 74, stroke=LINE, stroke_width=1.25))
+    arrow(d, 110, 74, 110, 98)
+    arrow(d, 310, 74, 310, 98)
+    label(d, 220, 72, "cases h", 9.5, INK, anchor="start")
+
+    for x, assum, cmd in [(110, "ha : A", "Or.inr ha"), (310, "hb : B", "Or.inl hb")]:
+        d.append(dw.Rectangle(x - 90, 98, 180, 84, rx=6, fill=GRAY_F,
+                              stroke=GRAY_S, stroke_width=1.15))
+        text(d, x, 124, assum, 12, "#2f7d4f")
+        text(d, x, 146, "目标", 8, MUTED)
+        text(d, x, 168, "B ∨ A", 12.5, INK)
+        arrow(d, x, 182, x, 208)
+        label(d, x + 10, 200, cmd, 9, INK, anchor="start")
+        d.append(dw.Rectangle(x - 90, 208, 180, 38, rx=6, fill=GREEN_F,
+                              stroke=GREEN_S, stroke_width=1.15))
+        text(d, x, 232, "✓ 该支关闭", 10.5, "#2f6b45")
+
+    text(d, 210, 270, "两支都关闭，B ∨ A 成立", 10.5, MUTED)
+    emit("d06-cases", d)
+
+
+# ---------------------------------------------------------------- 06 obtain
+def fig_obtain():
+    d = dw.Drawing(420, 252)
+    box(d, 110, 10, 180, 44, "hm : ∃ a, m = 2a", None, BLUE_F, BLUE_S, tsize=11.5)
+    box(d, 310, 10, 180, 44, "hn : ∃ b, n = 2b", None, BLUE_F, BLUE_S, tsize=11.5)
+
+    arrow(d, 110, 54, 110, 88)
+    arrow(d, 310, 54, 310, 88)
+    label(d, 118, 72, "obtain：取出 a、ha", 8.8, INK, anchor="start")
+    label(d, 318, 72, "obtain：取出 b、hb", 8.8, INK, anchor="start")
+
+    box(d, 110, 88, 180, 58, "a : Nat", ["ha : m = 2a"],
+        GRAY_F, GRAY_S, tsize=11, ssize=9.5)
+    box(d, 310, 88, 180, 58, "b : Nat", ["hb : n = 2b"],
+        GRAY_F, GRAY_S, tsize=11, ssize=9.5)
+
+    d.append(dw.Line(110, 146, 110, 166, stroke=LINE, stroke_width=1.25))
+    d.append(dw.Line(310, 146, 310, 166, stroke=LINE, stroke_width=1.25))
+    d.append(dw.Line(110, 166, 310, 166, stroke=LINE, stroke_width=1.25))
+    arrow(d, 210, 166, 210, 182)
+    label(d, 220, 164, "exact：用 a + b 作见证", 8.8, INK, anchor="start")
+
+    box(d, 210, 182, 300, 52, "∃ c, m + n = 2c", ["见证 c = a + b"],
+        GREEN_F, GREEN_S, tsize=12.5, ssize=9.5)
+    emit("d06-obtain", d)
+
+
+# ---------------------------------------------------------------- 06 induction
+def fig_induction():
+    d = dw.Drawing(420, 302)
+    box(d, 210, 10, 180, 44, "0 + n = n", None, BLUE_F, BLUE_S, tsize=13)
+
+    d.append(dw.Line(210, 54, 210, 74, stroke=LINE, stroke_width=1.25))
+    d.append(dw.Line(110, 74, 310, 74, stroke=LINE, stroke_width=1.25))
+    arrow(d, 110, 74, 110, 98)
+    arrow(d, 310, 74, 310, 98)
+    label(d, 220, 72, "induction n", 9.5, INK, anchor="start")
+
+    for x in (110, 310):
+        d.append(dw.Rectangle(x - 90, 98, 180, 124, rx=6, fill=GRAY_F,
+                              stroke=GRAY_S, stroke_width=1.15))
+        d.append(dw.Line(x - 78, 134, x + 78, 134, stroke="#dde4eb", stroke_width=1))
+
+    text(d, 110, 122, "n = 0", 11.5, INK, bold=True)
+    text(d, 110, 152, "目标", 8, MUTED)
+    text(d, 110, 172, "0 + 0 = 0", 10.5, INK)
+    text(d, 110, 202, "rfl", 9, "#2f6b45", family=MONO)
+
+    text(d, 310, 122, "n → n + 1", 11.5, INK, bold=True)
+    text(d, 310, 148, "ih : 0 + n = n", 9, "#2f7d4f")
+    text(d, 310, 168, "目标", 8, MUTED)
+    text(d, 310, 186, "0 + (n + 1) = n + 1", 9.5, INK)
+    text(d, 310, 208, "rw [Nat.add_succ, ih]", 8, "#2f6b45", family=MONO)
+
+    arrow(d, 110, 222, 110, 238)
+    arrow(d, 310, 222, 310, 238)
+    d.append(dw.Rectangle(20, 238, 180, 36, rx=6, fill=GREEN_F,
+                          stroke=GREEN_S, stroke_width=1.15))
+    d.append(dw.Rectangle(220, 238, 180, 36, rx=6, fill=GREEN_F,
+                          stroke=GREEN_S, stroke_width=1.15))
+    text(d, 110, 261, "✓ 基例关闭", 10.5, "#2f6b45")
+    text(d, 310, 261, "✓ 归纳步关闭", 10.5, "#2f6b45")
+    text(d, 210, 292, "两支都关闭，0 + n = n 成立", 10.5, MUTED)
+    emit("d06-induction", d)
+
+
 if __name__ == "__main__":
     fig_inductive()
     fig_rcases()
@@ -369,3 +462,6 @@ if __name__ == "__main__":
     fig_sort()
     fig_states()
     fig_split()
+    fig_cases()
+    fig_obtain()
+    fig_induction()
