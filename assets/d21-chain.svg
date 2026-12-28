@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
+     width="380" height="430" viewBox="0 0 380 430">
+<defs>
+</defs>
+<rect x="137.5" y="6.5" width="105.0" height="13" rx="2" fill="#ffffff" stroke="none" />
+<text x="190" y="16" font-size="10" font-family="'Noto Serif CJK SC', 'Source Han Serif SC', FangSong, STFangsong, 'FangSong_GB2312', serif" font-weight="400" fill="#5b6b7c" text-anchor="middle">读法：上层只依赖下层</text>
+<rect x="40" y="34" width="300" height="42" rx="6" fill="#fdecec" stroke="#e3a1a1" stroke-width="1.15" />
+<text x="54" y="60" font-size="11.5" font-family="'Noto Serif CJK SC', 'Source Han Serif SC', FangSong, STFangsong, 'FangSong_GB2312', serif" font-weight="400" fill="#24303d" text-anchor="start">主定理：√2 不是有理数</text>
+<text x="326" y="60" font-size="9.5" font-family="'Noto Serif CJK SC', 'Source Han Serif SC', FangSong, STFangsong, 'FangSong_GB2312', serif" font-weight="400" fill="#5b6b7c" text-anchor="end">20</text>
+<path d="M190,76 L190,88" stroke="#8a99a8" stroke-width="1.25" />
+<path d="M 190.00 88.00 L 187.50 80.32 L 192.50 80.32 Z" fill="#8a99a8" />
+<rect x="40" y="92" width="300" height="42" rx="6" fill="#e8f1fb" stroke="#8fb6dd" stroke-width="1.15" />
+<text x="54" y="118" font-size="11.5" font-family="'Noto Serif CJK SC', 'Source Han Serif SC', FangSong, STFangsong, 'FangSong_GB2312', serif" font-weight="400" fill="#24303d" text-anchor="start">核心：p² = 2q² 只有平凡解</text>
+<text x="326" y="118" font-size="9.5" font-family="'Noto Serif CJK SC', 'Source Han Serif SC', FangSong, STFangsong, 'FangSong_GB2312', serif" font-weight="400" fill="#5b6b7c" text-anchor="end">19</text>
+<path d="M190,134 L190,146" stroke="#8a99a8" stroke-width="1.25" />
+<path d="M 190.00 146.00 L 187.50 138.32 L 192.50 138.32 Z" fill="#8a99a8" />
+<rect x="40" y="150" width="300" height="42" rx="6" fill="#e8f1fb" stroke="#8fb6dd" stroke-width="1.15" />
+<text x="54" y="176" font-size="11.5" font-family="'Noto Serif CJK SC', 'Source Han Serif SC', FangSong, STFangsong, 'FangSong_GB2312', serif" font-weight="400" fill="#24303d" text-anchor="start">关键：平方偶 ⇒ 底数偶</text>
+<text x="326" y="176" font-size="9.5" font-family="'Noto Serif CJK SC', 'Source Han Serif SC', FangSong, STFangsong, 'FangSong_GB2312', serif" font-weight="400" fill="#5b6b7c" text-anchor="end">18</text>
+<path d="M190,192 L190,204" stroke="#8a99a8" stroke-width="1.25" />
+<path d="M 190.00 204.00 L 187.50 196.32 L 192.50 196.32 Z" fill="#8a99a8" />
+<rect x="40" y="208" width="300" height="42" rx="6" fill="#f4f5f7" stroke="#c6d0db" stroke-width="1.15" />
+<text x="54" y="234" font-size="11.5" font-family="'Noto Serif CJK SC', 'Source Han Serif SC', FangSong, STFangsong, 'FangSong_GB2312', serif" font-weight="400" fill="#24303d" text-anchor="start">守恒：奇数的平方仍奇</text>
+<text x="326" y="234" font-size="9.5" font-family="'Noto Serif CJK SC', 'Source Han Serif SC', FangSong, STFangsong, 'FangSong_GB2312', serif" font-weight="400" fill="#5b6b7c" text-anchor="end">17</text>
+<path d="M190,250 L190,262" stroke="#8a99a8" stroke-width="1.25" />
+<path d="M 190.00 262.00 L 187.50 254.32 L 192.50 254.32 Z" fill="#8a99a8" />
+<rect x="40" y="266" width="300" height="42" rx="6" fill="#f4f5f7" stroke="#c6d0db" stroke-width="1.15" />
+<text x="54" y="292" font-size="11.5" font-family="'Noto Serif CJK SC', 'Source Han Serif SC', FangSong, STFangsong, 'FangSong_GB2312', serif" font-weight="400" fill="#24303d" text-anchor="start">互斥：不能既偶又奇</text>
+<text x="326" y="292" font-size="9.5" font-family="'Noto Serif CJK SC', 'Source Han Serif SC', FangSong, STFangsong, 'FangSong_GB2312', serif" font-weight="400" fill="#5b6b7c" text-anchor="end">16</text>
+<path d="M190,308 L190,320" stroke="#8a99a8" stroke-width="1.25" />
+<path d="M 190.00 320.00 L 187.50 312.32 L 192.50 312.32 Z" fill="#8a99a8" />
+<rect x="40" y="324" width="300" height="42" rx="6" fill="#f4f5f7" stroke="#c6d0db" stroke-width="1.15" />
+<text x="54" y="350" font-size="11.5" font-family="'Noto Serif CJK SC', 'Source Han Serif SC', FangSong, STFangsong, 'FangSong_GB2312', serif" font-weight="400" fill="#24303d" text-anchor="start">分类：任何自然数非偶即奇</text>
+<text x="326" y="350" font-size="9.5" font-family="'Noto Serif CJK SC', 'Source Han Serif SC', FangSong, STFangsong, 'FangSong_GB2312', serif" font-weight="400" fill="#5b6b7c" text-anchor="end">15</text>
+<path d="M190,366 L190,378" stroke="#8a99a8" stroke-width="1.25" />
+<path d="M 190.00 378.00 L 187.50 370.32 L 192.50 370.32 Z" fill="#8a99a8" />
+<rect x="40" y="382" width="300" height="42" rx="6" fill="#e9f7ee" stroke="#8bca9c" stroke-width="1.15" />
+<text x="54" y="408" font-size="11.5" font-family="'Noto Serif CJK SC', 'Source Han Serif SC', FangSong, STFangsong, 'FangSong_GB2312', serif" font-weight="400" fill="#24303d" text-anchor="start">定义：Even / Odd 写成存在量词</text>
+<text x="326" y="408" font-size="9.5" font-family="'Noto Serif CJK SC', 'Source Han Serif SC', FangSong, STFangsong, 'FangSong_GB2312', serif" font-weight="400" fill="#5b6b7c" text-anchor="end">14</text>
+</svg>

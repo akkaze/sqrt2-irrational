@@ -90,6 +90,13 @@ theorem zero_or_succ (n : Nat) : n = 0 ∨ ∃ k, n = k + 1 := by
 - 这也解释了为什么 `induction` 只在归纳类型上有意义：对 `Prop` 里靠公理得来的东西，没有构造子可列举。
 - 纸面上说「对 $n$ 归纳：基例……，归纳步设……成立」；Lean 里就是 `induction n with` 的 `zero` 与 `succ k ih` 两支——归纳就是递归函数，`ih` 是更小参数上的命题。
 
+![一个归纳类型的三副面孔：造值、定义函数、证明命题](assets/d03-inductive.svg)
+
+- 上层是唯一入口：`Nat` 只有 `zero` 和 `succ` 两种造法，没有第三条来源。
+- 左下 `match` 按构造子分派：`zero` 一支，`succ k` 一支。
+- 右下 `induction` 是同一件事的证明版：`succ` 分支多一个归纳假设 `ih`。
+- 底部是共同规则：==分支数等于构造子数==；`False` 零支，所以自动闭合。
+
 ## 小结
 
 - 定义类型：列举构造子。

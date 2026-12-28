@@ -33,6 +33,13 @@ sqrt2-irrational/
 - 这样分的好处是改一处只重编下游：改 `Basic` 要全编，改 `Tutorial` 只编它自己。
 - 平时会说「新建一个文件，把定义和最基础的引理放一起」；工程里就是 `Basic.lean`，下游写 `import IrrationalTwo.Basic`——依赖是一条直线，Lean 不允许循环 `import`。
 
+![四个文件按 import 排成一条向下的链](assets/d10-layers.svg)
+
+- 箭头方向就是 `import` 方向：下层文件不知道上层存在。
+- `Basic.lean` 只放定义，是整条链的地基。
+- `SqrtTwo.lean` 汇合全部前置引理，`Tutorial.lean` 再引用全部示例。
+- 改一个文件，只需要重编它和它的下游。
+
 ## import 与命名空间
 
 每个文件开头两行：

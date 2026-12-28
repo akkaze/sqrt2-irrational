@@ -14,6 +14,13 @@ Lean 4 自带的内核很小，`intro`、`cases`、`rw` 这些都在里面。而
 `rcases` = `obtain` + `cases` 的合体增强版；`rintro` = `intro` + `rcases` 的合体。它们都是**语法糖**，不是新能力。
 :::
 
+![rcases 与 rintro 各自把两步合成一条命令](assets/d08-rcases.svg)
+
+- 上半：`obtain` 拆存在、`cases` 分情况，两步合成一条 `rcases`。
+- 下半：`intro` 搬前提、`rcases` 拆结构，两步合成一条 `rintro`。
+- 右边的新名字只是语法糖，能力与左边两步完全等价。
+- 读别人代码时认得出来，需要时拆回两行 core 写法即可。
+
 ## rcases：一次拆到底
 
 **一句话**：`obtain` 的增强版，一次拆开多层存在、合取与析取，还能按分支写。

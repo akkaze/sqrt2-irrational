@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
+     width="420" height="300" viewBox="0 0 420 300">
+<defs>
+</defs>
+<rect x="85.0" y="6" width="250" height="62" rx="6" fill="#e8f1fb" stroke="#8fb6dd" stroke-width="1.15" />
+<text x="210" y="26.0" font-size="12.5" font-family="'Noto Sans Mono CJK SC', Consolas, monospace" font-weight="600" fill="#24303d" text-anchor="middle">inductive Nat where</text>
+<text x="210" y="35.75" font-size="10.5" font-family="'Noto Sans Mono CJK SC', Consolas, monospace" font-weight="400" fill="#5b6b7c" text-anchor="middle">zero : Nat</text>
+<text x="210" y="48.75" font-size="10.5" font-family="'Noto Sans Mono CJK SC', Consolas, monospace" font-weight="400" fill="#5b6b7c" text-anchor="middle">succ : Nat → Nat</text>
+<rect x="174.25" y="86.975" width="71.5" height="12.5" rx="2" fill="#ffffff" stroke="none" />
+<text x="210" y="96" font-size="9.5" font-family="'Noto Serif CJK SC', 'Source Han Serif SC', FangSong, STFangsong, 'FangSong_GB2312', serif" font-weight="400" fill="#5b6b7c" text-anchor="middle">没有第三条来源</text>
+<path d="M210,68 L116,112" stroke="#8a99a8" stroke-width="1.25" />
+<path d="M 116.00 112.00 L 121.90 106.48 L 124.01 111.00 Z" fill="#8a99a8" />
+<path d="M210,68 L304,112" stroke="#8a99a8" stroke-width="1.25" />
+<path d="M 304.00 112.00 L 295.99 111.00 L 298.10 106.48 Z" fill="#8a99a8" />
+<rect x="21.0" y="112" width="190" height="90" rx="6" fill="#f4f5f7" stroke="#c6d0db" stroke-width="1.15" />
+<text x="116" y="146.0" font-size="12.5" font-family="'Noto Serif CJK SC', 'Source Han Serif SC', FangSong, STFangsong, 'FangSong_GB2312', serif" font-weight="600" fill="#24303d" text-anchor="middle">match：定义函数</text>
+<text x="116" y="155.75" font-size="10.5" font-family="'Noto Sans Mono CJK SC', Consolas, monospace" font-weight="400" fill="#5b6b7c" text-anchor="middle">| zero =&gt; 0</text>
+<text x="116" y="168.75" font-size="10.5" font-family="'Noto Sans Mono CJK SC', Consolas, monospace" font-weight="400" fill="#5b6b7c" text-anchor="middle">| succ k =&gt; ...</text>
+<rect x="209.0" y="112" width="190" height="90" rx="6" fill="#f4f5f7" stroke="#c6d0db" stroke-width="1.15" />
+<text x="304" y="146.0" font-size="12.5" font-family="'Noto Serif CJK SC', 'Source Han Serif SC', FangSong, STFangsong, 'FangSong_GB2312', serif" font-weight="600" fill="#24303d" text-anchor="middle">induction：证明命题</text>
+<text x="304" y="155.75" font-size="10.5" font-family="'Noto Sans Mono CJK SC', Consolas, monospace" font-weight="400" fill="#5b6b7c" text-anchor="middle">| zero =&gt; 基例</text>
+<text x="304" y="168.75" font-size="10.5" font-family="'Noto Sans Mono CJK SC', Consolas, monospace" font-weight="400" fill="#5b6b7c" text-anchor="middle">| succ k ih =&gt; 归纳步</text>
+<path d="M116,202 L168,238" stroke="#8a99a8" stroke-width="1.25" />
+<path d="M 168.00 238.00 L 160.26 235.68 L 163.11 231.58 Z" fill="#8a99a8" />
+<path d="M304,202 L252,238" stroke="#8a99a8" stroke-width="1.25" />
+<path d="M 252.00 238.00 L 256.89 231.58 L 259.74 235.68 Z" fill="#8a99a8" />
+<rect x="32.0" y="238" width="356" height="52" rx="6" fill="#fdf4e4" stroke="#dfb877" stroke-width="1.15" />
+<text x="210" y="259.5" font-size="12.5" font-family="'Noto Serif CJK SC', 'Source Han Serif SC', FangSong, STFangsong, 'FangSong_GB2312', serif" font-weight="600" fill="#24303d" text-anchor="middle">分支数 = 构造子数</text>
+<text x="210" y="269.25" font-size="10.5" font-family="'Noto Serif CJK SC', 'Source Han Serif SC', FangSong, STFangsong, 'FangSong_GB2312', serif" font-weight="400" fill="#5b6b7c" text-anchor="middle">Or 两支，False 零支，自动闭合</text>
+</svg>

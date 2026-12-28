@@ -16,6 +16,7 @@ description: Edit, build and publish the sqrt2-irrational Lean 4 tutorial site. 
 | 正文、小节、表格、链接 | `sqrt2-irrational/content/*.md` |
 | 插图（fletcher） | 缓存库 `src/figures.typ` |
 | 插图（d2） | 缓存库 `diagrams/*.d2` |
+| 插图（drawsvg） | 缓存库 `figures/make_figures.py`，用 `python3.10` 跑一次重新出 `figures/*.svg` |
 | 侧栏、锚点、模板、代码高亮 | 缓存库 `tools/build_site.py` |
 | 颜色、字号、响应式 | `sqrt2-irrational/assets/site.css` |
 | 抽屉、展开收起、版本自检 | `sqrt2-irrational/assets/site.js` |
@@ -28,7 +29,7 @@ description: Edit, build and publish the sqrt2-irrational Lean 4 tutorial site. 
 python3 /home/zhengankun/.cache/sqrt2-irrational/tools/build_site.py
 ```
 
-正常输出 `pages=23 block=11 inline=… figs=26 d2=8`。数字异常（pages 不是 23、figs 掉到 20 以下、inline 大幅减少）说明有页面没进来或公式没渲染，先查再发布。
+正常输出 `pages=23 block=11 inline=… figs=26 d2=8 draw=7`。数字异常（pages 不是 23、figs 掉到 20 以下、draw 不是 7、inline 大幅减少）说明有页面没进来或公式没渲染，先查再发布。
 
 改过 `site.css` 或 `site.js` 时，必须同步升级 `build_site.py` 模板里的 `?v=` 版本号，否则用户拿到旧缓存。
 

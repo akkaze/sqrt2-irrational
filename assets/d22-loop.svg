@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
+     width="400" height="246" viewBox="0 0 400 246">
+<defs>
+</defs>
+<rect x="10.0" y="22" width="104" height="58" rx="6" fill="#e8f1fb" stroke="#8fb6dd" stroke-width="1.15" />
+<text x="62" y="46.5" font-size="12.5" font-family="'Noto Serif CJK SC', 'Source Han Serif SC', FangSong, STFangsong, 'FangSong_GB2312', serif" font-weight="600" fill="#24303d" text-anchor="middle">写证明</text>
+<text x="62" y="56.25" font-size="10.5" font-family="'Noto Serif CJK SC', 'Source Han Serif SC', FangSong, STFangsong, 'FangSong_GB2312', serif" font-weight="400" fill="#5b6b7c" text-anchor="middle">改一条策略</text>
+<rect x="148.0" y="22" width="104" height="58" rx="6" fill="#f4f5f7" stroke="#c6d0db" stroke-width="1.15" />
+<text x="200" y="46.14" font-size="11.5" font-family="'Noto Sans Mono CJK SC', Consolas, monospace" font-weight="600" fill="#24303d" text-anchor="middle">lake build</text>
+<text x="200" y="55.75" font-size="10.5" font-family="'Noto Serif CJK SC', 'Source Han Serif SC', FangSong, STFangsong, 'FangSong_GB2312', serif" font-weight="400" fill="#5b6b7c" text-anchor="middle">逐文件编译</text>
+<rect x="286.0" y="22" width="104" height="58" rx="6" fill="#f4f5f7" stroke="#c6d0db" stroke-width="1.15" />
+<text x="338" y="46.14" font-size="11.5" font-family="'Noto Sans Mono CJK SC', Consolas, monospace" font-weight="600" fill="#24303d" text-anchor="middle">#print axioms</text>
+<text x="338" y="55.75" font-size="10.5" font-family="'Noto Serif CJK SC', 'Source Han Serif SC', FangSong, STFangsong, 'FangSong_GB2312', serif" font-weight="400" fill="#5b6b7c" text-anchor="middle">列出依赖公理</text>
+<rect x="286.0" y="156" width="104" height="58" rx="6" fill="#fdecec" stroke="#e3a1a1" stroke-width="1.15" />
+<text x="338" y="180.5" font-size="12.5" font-family="'Noto Serif CJK SC', 'Source Han Serif SC', FangSong, STFangsong, 'FangSong_GB2312', serif" font-weight="600" fill="#24303d" text-anchor="middle">改坏一处</text>
+<text x="338" y="190.25" font-size="10.5" font-family="'Noto Serif CJK SC', 'Source Han Serif SC', FangSong, STFangsong, 'FangSong_GB2312', serif" font-weight="400" fill="#5b6b7c" text-anchor="middle">删前提 / 改见证</text>
+<rect x="148.0" y="156" width="104" height="58" rx="6" fill="#fdf4e4" stroke="#dfb877" stroke-width="1.15" />
+<text x="200" y="180.5" font-size="12.5" font-family="'Noto Serif CJK SC', 'Source Han Serif SC', FangSong, STFangsong, 'FangSong_GB2312', serif" font-weight="600" fill="#24303d" text-anchor="middle">读报错</text>
+<text x="200" y="190.25" font-size="10.5" font-family="'Noto Serif CJK SC', 'Source Han Serif SC', FangSong, STFangsong, 'FangSong_GB2312', serif" font-weight="400" fill="#5b6b7c" text-anchor="middle">定位未闭合目标</text>
+<rect x="10.0" y="156" width="104" height="58" rx="6" fill="#e9f7ee" stroke="#8bca9c" stroke-width="1.15" />
+<text x="62" y="180.5" font-size="12.5" font-family="'Noto Serif CJK SC', 'Source Han Serif SC', FangSong, STFangsong, 'FangSong_GB2312', serif" font-weight="600" fill="#24303d" text-anchor="middle">改回</text>
+<text x="62" y="190.25" font-size="10.5" font-family="'Noto Serif CJK SC', 'Source Han Serif SC', FangSong, STFangsong, 'FangSong_GB2312', serif" font-weight="400" fill="#5b6b7c" text-anchor="middle">恢复并重跑</text>
+<path d="M114,51 L148,51" stroke="#8a99a8" stroke-width="1.25" />
+<path d="M 148.00 51.00 L 140.32 53.50 L 140.32 48.50 Z" fill="#8a99a8" />
+<rect x="119.5" y="34.45" width="23.0" height="12" rx="2" fill="#ffffff" stroke="none" />
+<text x="131" y="43" font-size="9" font-family="'Noto Serif CJK SC', 'Source Han Serif SC', FangSong, STFangsong, 'FangSong_GB2312', serif" font-weight="400" fill="#5b6b7c" text-anchor="middle">编译</text>
+<path d="M252,51 L286,51" stroke="#8a99a8" stroke-width="1.25" />
+<path d="M 286.00 51.00 L 278.32 53.50 L 278.32 48.50 Z" fill="#8a99a8" />
+<rect x="253.0" y="34.45" width="32.0" height="12" rx="2" fill="#ffffff" stroke="none" />
+<text x="269" y="43" font-size="9" font-family="'Noto Serif CJK SC', 'Source Han Serif SC', FangSong, STFangsong, 'FangSong_GB2312', serif" font-weight="400" fill="#5b6b7c" text-anchor="middle">查公理</text>
+<path d="M338,80 L338,156" stroke="#8a99a8" stroke-width="1.25" />
+<path d="M 338.00 156.00 L 335.50 148.32 L 340.50 148.32 Z" fill="#8a99a8" />
+<rect x="348" y="113.45" width="23.0" height="12" rx="2" fill="#ffffff" stroke="none" />
+<text x="350" y="122" font-size="9" font-family="'Noto Serif CJK SC', 'Source Han Serif SC', FangSong, STFangsong, 'FangSong_GB2312', serif" font-weight="400" fill="#5b6b7c" text-anchor="start">故意</text>
+<path d="M286,185 L252,185" stroke="#8a99a8" stroke-width="1.25" />
+<path d="M 252.00 185.00 L 259.68 182.50 L 259.68 187.50 Z" fill="#8a99a8" />
+<rect x="257.5" y="167.45" width="23.0" height="12" rx="2" fill="#ffffff" stroke="none" />
+<text x="269" y="176" font-size="9" font-family="'Noto Serif CJK SC', 'Source Han Serif SC', FangSong, STFangsong, 'FangSong_GB2312', serif" font-weight="400" fill="#5b6b7c" text-anchor="middle">报错</text>
+<path d="M148,185 L114,185" stroke="#8a99a8" stroke-width="1.25" />
+<path d="M 114.00 185.00 L 121.68 182.50 L 121.68 187.50 Z" fill="#8a99a8" />
+<rect x="119.5" y="167.45" width="23.0" height="12" rx="2" fill="#ffffff" stroke="none" />
+<text x="131" y="176" font-size="9" font-family="'Noto Serif CJK SC', 'Source Han Serif SC', FangSong, STFangsong, 'FangSong_GB2312', serif" font-weight="400" fill="#5b6b7c" text-anchor="middle">定位</text>
+<path d="M62,156 L62,80" stroke="#8a99a8" stroke-width="1.25" />
+<path d="M 62.00 80.00 L 64.50 87.68 L 59.50 87.68 Z" fill="#8a99a8" />
+<rect x="72" y="113.45" width="23.0" height="12" rx="2" fill="#ffffff" stroke="none" />
+<text x="74" y="122" font-size="9" font-family="'Noto Serif CJK SC', 'Source Han Serif SC', FangSong, STFangsong, 'FangSong_GB2312', serif" font-weight="400" fill="#5b6b7c" text-anchor="start">修好</text>
+<rect x="176.5" y="112.025" width="47.0" height="13.5" rx="2" fill="#ffffff" stroke="none" />
+<text x="200" y="122" font-size="10.5" font-family="'Noto Serif CJK SC', 'Source Han Serif SC', FangSong, STFangsong, 'FangSong_GB2312', serif" font-weight="400" fill="#5b6b7c" text-anchor="middle">一轮验证</text>
+</svg>

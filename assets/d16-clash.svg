@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
+     width="420" height="306" viewBox="0 0 420 306">
+<defs>
+</defs>
+<rect x="150.0" y="6" width="120" height="42" rx="6" fill="#f4f5f7" stroke="#c6d0db" stroke-width="1.15" />
+<text x="210" y="31.25" font-size="12.5" font-family="'Noto Serif CJK SC', 'Source Han Serif SC', FangSong, STFangsong, 'FangSong_GB2312', serif" font-weight="600" fill="#24303d" text-anchor="middle">n : Nat</text>
+<path d="M210,48 L112,80" stroke="#8a99a8" stroke-width="1.25" />
+<path d="M 112.00 80.00 L 118.53 75.24 L 120.08 79.99 Z" fill="#8a99a8" />
+<path d="M210,48 L308,80" stroke="#8a99a8" stroke-width="1.25" />
+<path d="M 308.00 80.00 L 299.92 79.99 L 301.47 75.24 Z" fill="#8a99a8" />
+<rect x="25.0" y="80" width="174" height="52" rx="6" fill="#f4f5f7" stroke="#c6d0db" stroke-width="1.15" />
+<text x="112" y="101.5" font-size="12.5" font-family="'Noto Serif CJK SC', 'Source Han Serif SC', FangSong, STFangsong, 'FangSong_GB2312', serif" font-weight="600" fill="#24303d" text-anchor="middle">n = 2a</text>
+<text x="112" y="111.25" font-size="10.5" font-family="'Noto Serif CJK SC', 'Source Han Serif SC', FangSong, STFangsong, 'FangSong_GB2312', serif" font-weight="400" fill="#5b6b7c" text-anchor="middle">偶数的写法</text>
+<rect x="221.0" y="80" width="174" height="52" rx="6" fill="#f4f5f7" stroke="#c6d0db" stroke-width="1.15" />
+<text x="308" y="101.5" font-size="12.5" font-family="'Noto Serif CJK SC', 'Source Han Serif SC', FangSong, STFangsong, 'FangSong_GB2312', serif" font-weight="600" fill="#24303d" text-anchor="middle">n = 2b + 1</text>
+<text x="308" y="111.25" font-size="10.5" font-family="'Noto Serif CJK SC', 'Source Han Serif SC', FangSong, STFangsong, 'FangSong_GB2312', serif" font-weight="400" fill="#5b6b7c" text-anchor="middle">奇数的写法</text>
+<path d="M112,132 L160,178" stroke="#8a99a8" stroke-width="1.25" />
+<path d="M 160.00 178.00 L 152.73 174.49 L 156.18 170.88 Z" fill="#8a99a8" />
+<path d="M308,132 L260,178" stroke="#8a99a8" stroke-width="1.25" />
+<path d="M 260.00 178.00 L 263.82 170.88 L 267.27 174.49 Z" fill="#8a99a8" />
+<rect x="32.0" y="178" width="356" height="72" rx="6" fill="#fdecec" stroke="#e3a1a1" stroke-width="1.15" />
+<text x="210" y="209.5" font-size="12.5" font-family="'Noto Serif CJK SC', 'Source Han Serif SC', FangSong, STFangsong, 'FangSong_GB2312', serif" font-weight="600" fill="#24303d" text-anchor="middle">2a = 2b + 1</text>
+<text x="210" y="219.25" font-size="10.5" font-family="'Noto Serif CJK SC', 'Source Han Serif SC', FangSong, STFangsong, 'FangSong_GB2312', serif" font-weight="400" fill="#5b6b7c" text-anchor="middle">左边是偶数，右边是奇数：无解</text>
+<path d="M210,250 L210,264" stroke="#8a99a8" stroke-width="1.25" />
+<path d="M 210.00 264.00 L 207.50 256.32 L 212.50 256.32 Z" fill="#8a99a8" />
+<rect x="60.0" y="264" width="300" height="32" rx="6" fill="#fdf4e4" stroke="#dfb877" stroke-width="1.15" />
+<text x="210" y="283.91" font-size="11.5" font-family="'Noto Serif CJK SC', 'Source Han Serif SC', FangSong, STFangsong, 'FangSong_GB2312', serif" font-weight="600" fill="#24303d" text-anchor="middle">omega 判定：此路不通</text>
+</svg>
