@@ -321,6 +321,10 @@ $ exists x, P x $
 #pagebreak()
 $ a $
 #pagebreak()
+$ A $
+#pagebreak()
+$ B $
+#pagebreak()
 $ n $
 #pagebreak()
 $ a : "Nat" $
@@ -542,6 +546,8 @@ $ p $
 $ p $
 #pagebreak()
 $ p = a $
+#pagebreak()
+$ n $
 #pagebreak()
 $ k $
 #pagebreak()

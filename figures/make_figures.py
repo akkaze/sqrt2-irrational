@@ -451,6 +451,88 @@ def fig_induction():
     emit("d06-induction", d)
 
 
+# ---------------------------------------------------------------- 04 and swap
+def fig_and_swap():
+    d = dw.Drawing(420, 205)
+    for x, head, rows, fill, stroke in [
+        (40, "h : A ∧ B", ["h.1 : A", "h.2 : B"], BLUE_F, BLUE_S),
+        (240, "B ∧ A", ["B", "A"], GREEN_F, GREEN_S),
+    ]:
+        d.append(dw.Rectangle(x, 50, 140, 110, rx=6, fill=fill,
+                              stroke=stroke, stroke_width=1.15))
+        text(d, x + 70, 72, head, 12, INK, bold=True)
+        d.append(dw.Line(x + 10, 82, x + 130, 82, stroke="#dde4eb", stroke_width=1))
+        text(d, x + 70, 106, rows[0], 10.5, INK)
+        text(d, x + 70, 142, rows[1], 10.5, INK)
+
+    arrow(d, 180, 106, 240, 142)
+    arrow(d, 180, 142, 240, 106)
+    label(d, 198, 118, "h.1", 9, INK)
+    label(d, 222, 132, "h.2", 9, INK)
+    text(d, 210, 190, "拆开，再按相反顺序打包", 10.5, MUTED)
+    emit("d04-and", d)
+
+
+# ---------------------------------------------------------------- 08 rintro
+def fig_rintro():
+    d = dw.Drawing(420, 220)
+    box(d, 210, 12, 260, 46, "¬ ∃ n, Even n ∧ Odd n", None, BLUE_F, BLUE_S, tsize=13)
+
+    arrow(d, 210, 58, 145, 100)
+    arrow(d, 210, 58, 335, 100)
+    label(d, 220, 78, "rintro：一次拆三层", 9.5, INK, anchor="start")
+
+    d.append(dw.Rectangle(30, 100, 230, 86, rx=6, fill=GRAY_F,
+                          stroke=GRAY_S, stroke_width=1.15))
+    text(d, 44, 124, "n : Nat", 10.5, INK, anchor="start")
+    text(d, 44, 146, "hn : Even n", 10.5, INK, anchor="start")
+    text(d, 44, 168, "ho : Odd n", 10.5, INK, anchor="start")
+
+    d.append(dw.Rectangle(280, 100, 110, 86, rx=6, fill=BLUE_F,
+                          stroke=BLUE_S, stroke_width=1.15))
+    text(d, 335, 124, "目标", 8, MUTED)
+    text(d, 335, 154, "False", 13, INK)
+    text(d, 210, 210, "等价于先 intro，再 obtain 拆三层", 10, MUTED)
+    emit("d08-rintro", d)
+
+
+# ---------------------------------------------------------------- 10 names
+def fig_names():
+    d = dw.Drawing(420, 210)
+    d.append(dw.Rectangle(30, 30, 220, 110, rx=8, fill="#fafbfc",
+                          stroke="#b9c6d4", stroke_width=1.2, stroke_dasharray="5,4"))
+    text(d, 44, 50, "namespace IrrationalTwo", 9, MUTED, anchor="start")
+    box(d, 140, 68, 160, 44, "even_or_odd", None, GREEN_F, GREEN_S, tsize=12)
+
+    box(d, 345, 68, 130, 44, "IrrationalTwo.", ["even_or_odd"],
+        BLUE_F, BLUE_S, tsize=9.5, ssize=9.5)
+
+    arrow(d, 220, 90, 280, 90)
+    label(d, 250, 82, "补前缀", 9, INK)
+    text(d, 210, 178, "命名空间内写短名，外面写全名", 10.5, MUTED)
+    text(d, 210, 196, "open 之后可以在外面继续写短名", 9.5, MUTED)
+    emit("d10-names", d)
+
+
+# ---------------------------------------------------------------- 11 axioms
+def fig_axioms():
+    d = dw.Drawing(440, 236)
+    cols = [
+        (70, "干净证明", ["propext", "Classical.choice", "Quot.sound"], "3 条", GREEN_F, GREEN_S),
+        (220, "sorry", ["sorryAx", "…"], "多一条", RED_F, RED_S),
+        (370, "native_decide", ["Lean.ofReduceBool", "Lean.trustCompiler", "…"], "多两条", AMBER_F, AMBER_S),
+    ]
+    for x, head, rows, foot, fill, stroke in cols:
+        text(d, x, 28, head, 11, INK, bold=True)
+        d.append(dw.Rectangle(x - 65, 40, 130, 150, rx=6, fill=fill,
+                              stroke=stroke, stroke_width=1.15))
+        for i, s in enumerate(rows):
+            text(d, x, 70 + i * 26, s, 8.8, INK)
+        text(d, x, 168, foot, 9.5, MUTED)
+    text(d, 220, 216, "清单越短，信任越少；多一个名字就多一份假设", 10, MUTED)
+    emit("d11-axioms", d)
+
+
 if __name__ == "__main__":
     fig_inductive()
     fig_rcases()
@@ -465,3 +547,7 @@ if __name__ == "__main__":
     fig_cases()
     fig_obtain()
     fig_induction()
+    fig_and_swap()
+    fig_rintro()
+    fig_names()
+    fig_axioms()

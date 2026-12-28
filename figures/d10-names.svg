@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
+     width="420" height="210" viewBox="0 0 420 210">
+<defs>
+</defs>
+<rect x="30" y="30" width="220" height="110" rx="8" fill="#fafbfc" stroke="#b9c6d4" stroke-width="1.2" stroke-dasharray="5,4" />
+<text x="44" y="50" font-size="9" font-family="'Noto Serif CJK SC', 'Source Han Serif SC', FangSong, STFangsong, 'FangSong_GB2312', serif" font-weight="400" fill="#5b6b7c" text-anchor="start">namespace IrrationalTwo</text>
+<rect x="60.0" y="68" width="160" height="44" rx="6" fill="#e9f7ee" stroke="#8bca9c" stroke-width="1.15" />
+<text x="140" y="94.08" font-size="12" font-family="'Noto Serif CJK SC', 'Source Han Serif SC', FangSong, STFangsong, 'FangSong_GB2312', serif" font-weight="600" fill="#24303d" text-anchor="middle">even_or_odd</text>
+<rect x="280.0" y="68" width="130" height="44" rx="6" fill="#e8f1fb" stroke="#8fb6dd" stroke-width="1.15" />
+<text x="345" y="84.42" font-size="9.5" font-family="'Noto Serif CJK SC', 'Source Han Serif SC', FangSong, STFangsong, 'FangSong_GB2312', serif" font-weight="600" fill="#24303d" text-anchor="middle">IrrationalTwo.</text>
+<text x="345" y="93.75" font-size="9.5" font-family="'Noto Serif CJK SC', 'Source Han Serif SC', FangSong, STFangsong, 'FangSong_GB2312', serif" font-weight="400" fill="#5b6b7c" text-anchor="middle">even_or_odd</text>
+<path d="M220,90 L280,90" stroke="#8a99a8" stroke-width="1.25" />
+<path d="M 280.00 90.00 L 272.32 92.50 L 272.32 87.50 Z" fill="#8a99a8" />
+<rect x="234.0" y="73.45" width="32.0" height="12" rx="2" fill="#ffffff" stroke="none" />
+<text x="250" y="82" font-size="9" font-family="'Noto Serif CJK SC', 'Source Han Serif SC', FangSong, STFangsong, 'FangSong_GB2312', serif" font-weight="400" fill="#24303d" text-anchor="middle">补前缀</text>
+<text x="210" y="178" font-size="10.5" font-family="'Noto Serif CJK SC', 'Source Han Serif SC', FangSong, STFangsong, 'FangSong_GB2312', serif" font-weight="400" fill="#5b6b7c" text-anchor="middle">命名空间内写短名，外面写全名</text>
+<text x="210" y="196" font-size="9.5" font-family="'Noto Serif CJK SC', 'Source Han Serif SC', FangSong, STFangsong, 'FangSong_GB2312', serif" font-weight="400" fill="#5b6b7c" text-anchor="middle">open 之后可以在外面继续写短名</text>
+</svg>
