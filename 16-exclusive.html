@@ -6,7 +6,7 @@
 <title>奇偶互斥：一条不等式就够 · √2 是无理数</title>
 <meta name="description" content="用 Lean 4 逐步证明 √2 不是有理数的中文教程。">
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
-<meta name="build" content="1798467471">
+<meta name="build" content="1798467967">
 <link rel="stylesheet" href="assets/site.css?v=20261226d">
 </head>
 <body>
@@ -29,12 +29,12 @@
 <main>
 <article>
 <h1>奇偶互斥：一条不等式就够</h1>
-<p class="lede">一个数不可能既是 <img class="eqi" src="assets/eqi-353.svg" alt="公式"> 又是 <img class="eqi" src="assets/eqi-354.svg" alt="公式">。看上去要用很多话说明，实际只要一条算术判定。</p>
+<p class="lede">一个数不可能既是 <img class="eqi" src="assets/eqi-357.svg" alt="公式"> 又是 <img class="eqi" src="assets/eqi-358.svg" alt="公式">。看上去要用很多话说明，实际只要一条算术判定。</p>
 <h2 id="s1">命题</h2>
 <p><div class="eqb"><img src="assets/eqb-5.svg" alt="公式"></div></p>
 <ul>
-<li>换成熟悉的写法：<img class="eqi" src="assets/eqi-355.svg" alt="公式">。</li>
-<li>等价于「若 <img class="eqi" src="assets/eqi-356.svg" alt="公式"> 且 <img class="eqi" src="assets/eqi-357.svg" alt="公式">，则矛盾」。</li>
+<li>换成熟悉的写法：<img class="eqi" src="assets/eqi-359.svg" alt="公式">。</li>
+<li>等价于「若 <img class="eqi" src="assets/eqi-360.svg" alt="公式"> 且 <img class="eqi" src="assets/eqi-361.svg" alt="公式">，则矛盾」。</li>
 <li><span class="hi">这条引理的作用是给「分类讨论」上锁</span>：保证两支不重叠，分完就穷尽了。</li>
 <li>纸面上说「先给偶、后给奇」；Lean 里就是 <code>even_ne_odd he ho</code>——参数顺序由定理签名固定，反了就是类型不匹配。</li>
 </ul>
@@ -44,10 +44,10 @@
   <span class="k">obtain</span> ⟨b, hb⟩ := ho
   <span class="k">omega</span></code></pre>
 <ul>
-<li>前两行把两个存在拆开，得到 <img class="eqi" src="assets/eqi-358.svg" alt="公式"> 和 <img class="eqi" src="assets/eqi-359.svg" alt="公式">。</li>
+<li>前两行把两个存在拆开，得到 <img class="eqi" src="assets/eqi-362.svg" alt="公式"> 和 <img class="eqi" src="assets/eqi-363.svg" alt="公式">。</li>
 <li>第三行 <code>omega</code> 处理剩下的算术矛盾。</li>
 <li><span class="hi">整条证明就是「拆开 + 判死」两步</span>，没有第三个动作。</li>
-<li>纸面上说「设 <img class="eqi" src="assets/eqi-360.svg" alt="公式">，又设 <img class="eqi" src="assets/eqi-361.svg" alt="公式">」；Lean 里就是 <code>obtain ⟨a, ha⟩ := he</code> 与 <code>obtain ⟨b, hb⟩ := ho</code>——<code>Even</code>、<code>Odd</code> 的定义就是存在量词，<code>obtain</code> 把它拆成见证加等式。</li>
+<li>纸面上说「设 <img class="eqi" src="assets/eqi-364.svg" alt="公式">，又设 <img class="eqi" src="assets/eqi-365.svg" alt="公式">」；Lean 里就是 <code>obtain ⟨a, ha⟩ := he</code> 与 <code>obtain ⟨b, hb⟩ := ho</code>——<code>Even</code>、<code>Odd</code> 的定义就是存在量词，<code>obtain</code> 把它拆成见证加等式。</li>
 <li>纸面上说「两式相减，得到偶数等于奇数，不可能」；Lean 里就是一句 <code>omega</code>——线性整数算术判定器把这两式化成无解的约束。</li>
 </ul>
 <figure><img src="assets/d16-clash.svg" alt="同一个 n 的两种形状在等式处撞车" loading="lazy"><figcaption>同一个 n 的两种形状在等式处撞车</figcaption></figure>
@@ -61,9 +61,9 @@
 <p><code>omega</code> 是 Lean 自带的<strong>线性整数算术判定器</strong>。你给它一堆「整数之间的加减与不等关系」，它要么找到一个矛盾，要么给出一个满足所有条件的赋值。</p>
 <ul>
 <li>它能处理：加法、减法、乘常数、比较、等式、整除的简单情形。</li>
-<li>它不能处理：变量乘变量（比如 <img class="eqi" src="assets/eqi-362.svg" alt="公式">）、除法、复杂的非线性关系。</li>
+<li>它不能处理：变量乘变量（比如 <img class="eqi" src="assets/eqi-366.svg" alt="公式">）、除法、复杂的非线性关系。</li>
 <li>输出只有两种：<span class="hi">证完，或者明确告诉你「搞不定」</span>，不会瞎猜。</li>
-<p>在这里，两式相减得到 <img class="eqi" src="assets/eqi-363.svg" alt="公式">，即「偶数等于奇数」，<code>omega</code> 一眼看出无解。</p>
+<p>在这里，两式相减得到 <img class="eqi" src="assets/eqi-367.svg" alt="公式">，即「偶数等于奇数」，<code>omega</code> 一眼看出无解。</p>
 </ul>
 <aside class="note"><b>为什么它不需要额外假设</b><p><code>2a = 2b + 1</code> 在整数上无解，这是纯算术事实，不依赖任何数学库。<code>omega</code> 内部把等式化成线性约束求解，所以这类「差一个 1」的矛盾是它的主场。</p></aside>
 <h2 id="s4">把它接进证明里</h2>
@@ -72,9 +72,9 @@
   <span class="k">fun</span> he =&gt; even_ne_odd he h</code></pre>
 <ul>
 <li><code>¬ Even n</code> 的定义就是 <code>Even n → False</code>。</li>
-<li>所以证明它只需要一个函数：<span class="hi">给一个「<img class="eqi" src="assets/eqi-364.svg" alt="公式"> 偶」的证明，我就能造出矛盾</span>。</li>
+<li>所以证明它只需要一个函数：<span class="hi">给一个「<img class="eqi" src="assets/eqi-368.svg" alt="公式"> 偶」的证明，我就能造出矛盾</span>。</li>
 <li><code>fun he =&gt; even_ne_odd he h</code> 正是这个函数：把两个相反的证明喂给互斥引理。</li>
-<li>纸面上说「<img class="eqi" src="assets/eqi-365.svg" alt="公式"> 是奇数，所以它不是偶数」；Lean 里就是 <code>fun he =&gt; even_ne_odd he h</code>——<code>¬ Even n</code> 展开就是 <code>Even n → False</code>，证它等于造一个「给偶性的证明就还你矛盾」的函数。</li>
+<li>纸面上说「<img class="eqi" src="assets/eqi-369.svg" alt="公式"> 是奇数，所以它不是偶数」；Lean 里就是 <code>fun he =&gt; even_ne_odd he h</code>——<code>¬ Even n</code> 展开就是 <code>Even n → False</code>，证它等于造一个「给偶性的证明就还你矛盾」的函数。</li>
 <li>纸面上说「两份证明撞在一起，此路不通」；Lean 里就是 <code>(even_ne_odd he ho).elim</code>——<code>False</code> 是空类型，从它出发任何目标都能闭合。</li>
 </ul>
 <aside class="note warn"><b>顺序要对</b><p><code>even_ne_odd</code> 的参数顺序是「先偶、后奇」。写成 <code>even_ne_odd h he</code> 会报类型不匹配。这类错误很常见，读错误信息里两边的类型就行。</p></aside>
@@ -83,7 +83,7 @@
 <ol>
 <li><strong>分类</strong>：任何自然数非偶即奇。</li>
 <li><strong>互斥</strong>：不可能同时是两种。</li>
-<li><strong>定义</strong>：偶是 <img class="eqi" src="assets/eqi-366.svg" alt="公式">，奇是 <img class="eqi" src="assets/eqi-367.svg" alt="公式">。</li>
+<li><strong>定义</strong>：偶是 <img class="eqi" src="assets/eqi-370.svg" alt="公式">，奇是 <img class="eqi" src="assets/eqi-371.svg" alt="公式">。</li>
 <p>还差一件事：平方之后，奇偶性会不会变。<a href="17-square.html">下一章</a>就来处理它——那是唯一需要真正做代数的地方。</p>
 </ol>
 </article>

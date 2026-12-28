@@ -6,7 +6,7 @@
 <title>Mathlib 生态写法：rcases 与 rintro · √2 是无理数</title>
 <meta name="description" content="用 Lean 4 逐步证明 √2 不是有理数的中文教程。">
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
-<meta name="build" content="1798467471">
+<meta name="build" content="1798467967">
 <link rel="stylesheet" href="assets/site.css?v=20261226d">
 </head>
 <body>
@@ -86,10 +86,10 @@
 <span class="c">-- 本项目写法</span>
 <span class="k">obtain</span> ⟨p, hp⟩ := h</code></pre>
 <ul>
-<li>当结论是「存在某个 <img class="eqi" src="assets/eqi-265.svg" alt="公式">，使得……」的否定形式时，两者结构一样，只是名字不同。</li>
+<li>当结论是「存在某个 <img class="eqi" src="assets/eqi-269.svg" alt="公式">，使得……」的否定形式时，两者结构一样，只是名字不同。</li>
 <li>本项目用 <code>obtain</code>，因为它属于 core，且在 <code>have</code> 内部同样能用。</li>
-<li>纸面上说「任取 <img class="eqi" src="assets/eqi-266.svg" alt="公式">，再设它满足……」；Lean 里就是 <code>rintro p hp</code>，等于两步 <code>intro</code>——引入与解构做成了一条命令。</li>
-<li>纸面上说「设 <img class="eqi" src="assets/eqi-267.svg" alt="公式">，直接代进去」；Lean 里就是 <code>rintro rfl</code>，core 里要一次 <code>subst</code>——等式模式顺便完成代入。</li>
+<li>纸面上说「任取 <img class="eqi" src="assets/eqi-270.svg" alt="公式">，再设它满足……」；Lean 里就是 <code>rintro p hp</code>，等于两步 <code>intro</code>——引入与解构做成了一条命令。</li>
+<li>纸面上说「设 <img class="eqi" src="assets/eqi-271.svg" alt="公式">，直接代进去」；Lean 里就是 <code>rintro rfl</code>，core 里要一次 <code>subst</code>——等式模式顺便完成代入。</li>
 </ul>
 <h2 id="s4">常用 Mathlib 策略与 core 对照</h2>
 <p>读别人代码时，这张表最实用：</p>

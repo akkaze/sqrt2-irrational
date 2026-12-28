@@ -6,7 +6,7 @@
 <title>形式化证明与策略：把大目标拆成小目标 · √2 是无理数</title>
 <meta name="description" content="用 Lean 4 逐步证明 √2 不是有理数的中文教程。">
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
-<meta name="build" content="1798467471">
+<meta name="build" content="1798467967">
 <link rel="stylesheet" href="assets/site.css?v=20261226d">
 </head>
 <body>
@@ -94,8 +94,19 @@
 <h2 id="s5">一个反直觉的点：策略是倒着走的</h2>
 <p>很多人第一次写形式化证明会不习惯：数学课上我们从条件往结论推，而策略常常是<span class="hi">从结论往条件退</span>。</p>
 <p>比如要证 <img class="eqi" src="assets/eqi-187.svg" alt="公式">，<code>constructor</code> 会把目标拆成两个子目标：先证 <img class="eqi" src="assets/eqi-188.svg" alt="公式">，再证 <img class="eqi" src="assets/eqi-189.svg" alt="公式">。你不是先有 <img class="eqi" src="assets/eqi-190.svg" alt="公式"> 再有 <img class="eqi" src="assets/eqi-191.svg" alt="公式">，而是先要求自己分别拿到两块，然后拼起来。</p>
+<pre data-lang="lean"><code><span class="k">example</span> (<span class="t">A</span> <span class="t">B</span> : <span class="t">Prop</span>) (ha : <span class="t">A</span>) (hb : <span class="t">B</span>) : <span class="t">A</span> ∧ <span class="t">B</span> := <span class="k">by</span>
+  <span class="k">constructor</span>
+  · <span class="k">exact</span> ha
+  · <span class="k">exact</span> hb</code></pre>
+<figure><img src="assets/d05-split.svg" alt="constructor 把 A ∧ B 拆成 A 与 B 两个子目标，分别关闭后原目标成立" loading="lazy"><figcaption>constructor 把 A ∧ B 拆成 A 与 B 两个子目标，分别关闭后原目标成立</figcaption></figure>
+<ul>
+<li><code>constructor</code> 看的是目标 <code>A ∧ B</code> 的最外层构造子 <code>∧</code>；它按 <code>And.intro</code> 的形状把目标拆成 <code>A</code>、<code>B</code> 两个子目标。</li>
+<li>两个子目标的顺序与 <code>And.intro</code> 的参数顺序一致：先 <code>A</code>，后 <code>B</code>；<code>·</code> 用来进入当前子目标。</li>
+<li><code>exact ha</code> 关闭 <code>A</code>，<code>exact hb</code> 关闭 <code>B</code>；两份证明都到手后，<code>And.intro</code> 自动把它们拼成 <code>A ∧ B</code>。</li>
+<li>这不是「先有 <img class="eqi" src="assets/eqi-192.svg" alt="公式"> 和 <img class="eqi" src="assets/eqi-193.svg" alt="公式"> 再拼」，而是<span class="hi">先承诺分别证 <img class="eqi" src="assets/eqi-194.svg" alt="公式">、证 <img class="eqi" src="assets/eqi-195.svg" alt="公式">，再拼</span>——这就是策略倒着走。</li>
+<li>纸面上说「要证 <img class="eqi" src="assets/eqi-196.svg" alt="公式"> 且 <img class="eqi" src="assets/eqi-197.svg" alt="公式">，就分头证」；Lean 里就是 <code>constructor</code>，<span class="hi">一条命令可以产生多个子目标</span>。</li>
 <p>这个方向差异不影响正确性，但影响写作顺序。<strong>推论时往前推，写证明时往后拆</strong>——习惯这一点，速度会快很多。</p>
-<p>纸面上说「要证 <img class="eqi" src="assets/eqi-192.svg" alt="公式"> 且 <img class="eqi" src="assets/eqi-193.svg" alt="公式">，就分头证」；Lean 里就是 <code>constructor</code>——一条命令把目标拆成两个子目标。</p>
+</ul>
 <h2 id="s6">一条命令一个子目标</h2>
 <p>策略的粒度就是你思考的粒度。目标太大时，先 <code>intro</code> 把前提摆出来；目标太抽象时，先 <code>apply</code> 一个已知引理；剩下纯粹算术的部分，交给 <code>omega</code>。</p>
 <aside class="note warn"><b>一个常见卡点</b><p>如果 <code>exact</code> 报错说「类型不匹配」，八成不是你想错，而是某处定义还没展开，或者参数顺序反了。读错误信息里冒号左右两边的类型，比反复猜有效得多。</p></aside>

@@ -34,6 +34,12 @@ example (p q r : Prop) (h : p → q) (g : q → r) : p → r := by
   apply h
   exact hp
 
+/-- constructor：把合取目标拆成两个子目标。 -/
+example (A B : Prop) (ha : A) (hb : B) : A ∧ B := by
+  constructor
+  · exact ha
+  · exact hb
+
 /-- rw：按等式改写目标，结束时自动试 rfl。 -/
 example (a b c : Nat) (h : a = b) : a + c = b + c := by
   rw [h]
