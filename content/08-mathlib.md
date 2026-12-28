@@ -79,6 +79,30 @@ obtain ⟨p, hp⟩ := h
 - 纸面上说「任取 $p$，再设它满足……」；Lean 里就是 `rintro p hp`，等于两步 `intro`——引入与解构做成了一条命令。
 - 纸面上说「设 $p = a$，直接代进去」；Lean 里就是 `rintro rfl`，core 里要一次 `subst`——等式模式顺便完成代入。
 
+最小例子——证明不存在既偶又奇的数：
+
+```lean
+-- Mathlib 写法：rintro 一次完成 intro + obtain
+example : ¬ (∃ n, Even n ∧ Odd n) := by
+  rintro ⟨n, hn, ho⟩
+  exact odd_not_even ho hn
+```
+
+```lean
+-- 本项目 core 写法
+example : ¬ (∃ n, Even n ∧ Odd n) := by
+  intro h
+  obtain ⟨n, hn, ho⟩ := h
+  exact odd_not_even ho hn
+```
+
+![rintro 把「引入存在假设」和「拆三层」压成一条命令](assets/d08-rintro.svg)
+
+- 目标 `¬ ∃ n, …` 就是 `(∃ n, …) → False`；`rintro` 先把存在假设搬进来，再立刻拆成 `n`、`hn`、`ho`。
+- 等价的三步是 `intro h`、`obtain ⟨n, hn, ho⟩ := h`、`exact …`。
+- 名字 `hn`、`ho` 由你起；模式顺序必须与 `∃ n, Even n ∧ Odd n` 的分量顺序一致。
+- 纸面上说「反设存在这样的 $n$，设它既偶又奇」；Lean 里就是 `rintro ⟨n, hn, ho⟩`。
+
 ## 常用 Mathlib 策略与 core 对照
 
 读别人代码时，这张表最实用：

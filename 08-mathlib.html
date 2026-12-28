@@ -6,7 +6,7 @@
 <title>Mathlib 生态写法：rcases 与 rintro · √2 是无理数</title>
 <meta name="description" content="用 Lean 4 逐步证明 √2 不是有理数的中文教程。">
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
-<meta name="build" content="1798491213">
+<meta name="build" content="1798492610">
 <link rel="stylesheet" href="assets/site.css?v=20261226d">
 </head>
 <body>
@@ -86,10 +86,27 @@
 <span class="c">-- 本项目写法</span>
 <span class="k">obtain</span> ⟨p, hp⟩ := h</code></pre>
 <ul>
-<li>当结论是「存在某个 <img class="eqi" src="assets/eqi-269.svg" alt="公式">，使得……」的否定形式时，两者结构一样，只是名字不同。</li>
+<li>当结论是「存在某个 <img class="eqi" src="assets/eqi-271.svg" alt="公式">，使得……」的否定形式时，两者结构一样，只是名字不同。</li>
 <li>本项目用 <code>obtain</code>，因为它属于 core，且在 <code>have</code> 内部同样能用。</li>
-<li>纸面上说「任取 <img class="eqi" src="assets/eqi-270.svg" alt="公式">，再设它满足……」；Lean 里就是 <code>rintro p hp</code>，等于两步 <code>intro</code>——引入与解构做成了一条命令。</li>
-<li>纸面上说「设 <img class="eqi" src="assets/eqi-271.svg" alt="公式">，直接代进去」；Lean 里就是 <code>rintro rfl</code>，core 里要一次 <code>subst</code>——等式模式顺便完成代入。</li>
+<li>纸面上说「任取 <img class="eqi" src="assets/eqi-272.svg" alt="公式">，再设它满足……」；Lean 里就是 <code>rintro p hp</code>，等于两步 <code>intro</code>——引入与解构做成了一条命令。</li>
+<li>纸面上说「设 <img class="eqi" src="assets/eqi-273.svg" alt="公式">，直接代进去」；Lean 里就是 <code>rintro rfl</code>，core 里要一次 <code>subst</code>——等式模式顺便完成代入。</li>
+<p>最小例子——证明不存在既偶又奇的数：</p>
+</ul>
+<pre data-lang="lean"><code><span class="c">-- Mathlib 写法：rintro 一次完成 intro + obtain</span>
+<span class="k">example</span> : ¬ (∃ n, <span class="t">Even</span> n ∧ <span class="t">Odd</span> n) := <span class="k">by</span>
+  <span class="k">rintro</span> ⟨n, hn, ho⟩
+  <span class="k">exact</span> odd_not_even ho hn</code></pre>
+<pre data-lang="lean"><code><span class="c">-- 本项目 core 写法</span>
+<span class="k">example</span> : ¬ (∃ n, <span class="t">Even</span> n ∧ <span class="t">Odd</span> n) := <span class="k">by</span>
+  <span class="k">intro</span> h
+  <span class="k">obtain</span> ⟨n, hn, ho⟩ := h
+  <span class="k">exact</span> odd_not_even ho hn</code></pre>
+<figure><img src="assets/d08-rintro.svg" alt="rintro 把「引入存在假设」和「拆三层」压成一条命令" loading="lazy"><figcaption>rintro 把「引入存在假设」和「拆三层」压成一条命令</figcaption></figure>
+<ul>
+<li>目标 <code>¬ ∃ n, …</code> 就是 <code>(∃ n, …) → False</code>；<code>rintro</code> 先把存在假设搬进来，再立刻拆成 <code>n</code>、<code>hn</code>、<code>ho</code>。</li>
+<li>等价的三步是 <code>intro h</code>、<code>obtain ⟨n, hn, ho⟩ := h</code>、<code>exact …</code>。</li>
+<li>名字 <code>hn</code>、<code>ho</code> 由你起；模式顺序必须与 <code>∃ n, Even n ∧ Odd n</code> 的分量顺序一致。</li>
+<li>纸面上说「反设存在这样的 <img class="eqi" src="assets/eqi-274.svg" alt="公式">，设它既偶又奇」；Lean 里就是 <code>rintro ⟨n, hn, ho⟩</code>。</li>
 </ul>
 <h2 id="s4">常用 Mathlib 策略与 core 对照</h2>
 <p>读别人代码时，这张表最实用：</p>

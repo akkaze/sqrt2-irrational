@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
+     width="420" height="205" viewBox="0 0 420 205">
+<defs>
+</defs>
+<rect x="40" y="50" width="140" height="110" rx="6" fill="#e8f1fb" stroke="#8fb6dd" stroke-width="1.15" />
+<text x="110" y="72" font-size="12" font-family="'Noto Serif CJK SC', 'Source Han Serif SC', FangSong, STFangsong, 'FangSong_GB2312', serif" font-weight="600" fill="#24303d" text-anchor="middle">h : A ∧ B</text>
+<path d="M50,82 L170,82" stroke="#dde4eb" stroke-width="1" />
+<text x="110" y="106" font-size="10.5" font-family="'Noto Serif CJK SC', 'Source Han Serif SC', FangSong, STFangsong, 'FangSong_GB2312', serif" font-weight="400" fill="#24303d" text-anchor="middle">h.1 : A</text>
+<text x="110" y="142" font-size="10.5" font-family="'Noto Serif CJK SC', 'Source Han Serif SC', FangSong, STFangsong, 'FangSong_GB2312', serif" font-weight="400" fill="#24303d" text-anchor="middle">h.2 : B</text>
+<rect x="240" y="50" width="140" height="110" rx="6" fill="#e9f7ee" stroke="#8bca9c" stroke-width="1.15" />
+<text x="310" y="72" font-size="12" font-family="'Noto Serif CJK SC', 'Source Han Serif SC', FangSong, STFangsong, 'FangSong_GB2312', serif" font-weight="600" fill="#24303d" text-anchor="middle">B ∧ A</text>
+<path d="M250,82 L370,82" stroke="#dde4eb" stroke-width="1" />
+<text x="310" y="106" font-size="10.5" font-family="'Noto Serif CJK SC', 'Source Han Serif SC', FangSong, STFangsong, 'FangSong_GB2312', serif" font-weight="400" fill="#24303d" text-anchor="middle">B</text>
+<text x="310" y="142" font-size="10.5" font-family="'Noto Serif CJK SC', 'Source Han Serif SC', FangSong, STFangsong, 'FangSong_GB2312', serif" font-weight="400" fill="#24303d" text-anchor="middle">A</text>
+<path d="M180,106 L240,142" stroke="#8a99a8" stroke-width="1.25" />
+<path d="M 240.00 142.00 L 232.13 140.19 L 234.70 135.91 Z" fill="#8a99a8" />
+<path d="M180,142 L240,106" stroke="#8a99a8" stroke-width="1.25" />
+<path d="M 240.00 106.00 L 234.70 112.09 L 232.13 107.81 Z" fill="#8a99a8" />
+<rect x="188.65625" y="109.45" width="18.6875" height="12" rx="2" fill="#ffffff" stroke="none" />
+<text x="198" y="118" font-size="9" font-family="'Noto Serif CJK SC', 'Source Han Serif SC', FangSong, STFangsong, 'FangSong_GB2312', serif" font-weight="400" fill="#24303d" text-anchor="middle">h.1</text>
+<rect x="212.65625" y="123.45" width="18.6875" height="12" rx="2" fill="#ffffff" stroke="none" />
+<text x="222" y="132" font-size="9" font-family="'Noto Serif CJK SC', 'Source Han Serif SC', FangSong, STFangsong, 'FangSong_GB2312', serif" font-weight="400" fill="#24303d" text-anchor="middle">h.2</text>
+<text x="210" y="190" font-size="10.5" font-family="'Noto Serif CJK SC', 'Source Han Serif SC', FangSong, STFangsong, 'FangSong_GB2312', serif" font-weight="400" fill="#5b6b7c" text-anchor="middle">拆开，再按相反顺序打包</text>
+</svg>

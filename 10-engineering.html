@@ -6,7 +6,7 @@
 <title>工程结构：lake、文件与命名 · √2 是无理数</title>
 <meta name="description" content="用 Lean 4 逐步证明 √2 不是有理数的中文教程。">
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
-<meta name="build" content="1798491213">
+<meta name="build" content="1798492610">
 <link rel="stylesheet" href="assets/site.css?v=20261226d">
 </head>
 <body>
@@ -69,6 +69,20 @@
 <li><code>namespace</code> 让名字自动加前缀：文件里写 <code>even_or_odd</code>，外部看到的是 <code>IrrationalTwo.even_or_odd</code>。</li>
 <li>同一命名空间下引用自家引理不用写前缀；跨文件引用要看是否 <code>open</code> 了该命名空间。</li>
 <li>平时会说「名字统一加前缀，免得和别人撞」；工程里就是 <code>namespace IrrationalTwo</code>——<code>namespace</code> 给名字自动补前缀，文件内部可以省写。</li>
+<p>最小例子：同一个引理，里面写短名，外面写全名。</p>
+</ul>
+<pre data-lang="lean"><code><span class="k">namespace</span> <span class="t">IrrationalTwo</span>
+
+#check even_or_odd          <span class="c">-- 短名：当前命名空间内</span>
+
+<span class="k">end</span> <span class="t">IrrationalTwo</span>
+
+#check <span class="t">IrrationalTwo</span>.even_or_odd  <span class="c">-- 全名：从外面看</span></code></pre>
+<figure><img src="assets/d10-names.svg" alt="命名空间给短名补上前缀，外面看到的是全名" loading="lazy"><figcaption>命名空间给短名补上前缀，外面看到的是全名</figcaption></figure>
+<ul>
+<li><code>namespace IrrationalTwo</code> 里的 <code>even_or_odd</code> 会自动带上 <code>IrrationalTwo.</code> 前缀。</li>
+<li>文件内部可以写短名；跨文件、跨命名空间引用要写全名，或者先 <code>open IrrationalTwo</code>。</li>
+<li>纸面上说「名字统一加前缀」；Lean 里就是 <code>namespace</code> 自动补前缀，<span class="hi">短名只是当前的省略写法</span>。</li>
 </ul>
 <aside class="note"><b>文件与命名空间可以不同名</b><p>目录 <code>IrrationalTwo/</code> 加文件名 <code>Basic.lean</code>，模块名是 <code>IrrationalTwo.Basic</code>，而 <code>namespace</code> 里写什么由人决定。本项目让两者一致，<span class="hi">因为不一致时读代码的负担全落在人身上</span>。</p></aside>
 <h2 id="s4">三个命令</h2>

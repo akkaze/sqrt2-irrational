@@ -77,4 +77,14 @@ example (n : Nat) : 0 + n = n := by
   | zero => rfl
   | succ n ih => rw [Nat.add_succ, ih]
 
+/-- 不存在既偶又奇的数：拆开存在，再交给互斥引理。 -/
+example : ¬ (∃ n, Even n ∧ Odd n) := by
+  intro h
+  obtain ⟨n, hn, ho⟩ := h
+  exact odd_not_even ho hn
+
+#check even_or_odd
+
 end IrrationalTwo
+
+#check IrrationalTwo.even_or_odd

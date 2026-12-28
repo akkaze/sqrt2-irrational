@@ -55,6 +55,24 @@ namespace IrrationalTwo
 - 同一命名空间下引用自家引理不用写前缀；跨文件引用要看是否 `open` 了该命名空间。
 - 平时会说「名字统一加前缀，免得和别人撞」；工程里就是 `namespace IrrationalTwo`——`namespace` 给名字自动补前缀，文件内部可以省写。
 
+最小例子：同一个引理，里面写短名，外面写全名。
+
+```lean
+namespace IrrationalTwo
+
+#check even_or_odd          -- 短名：当前命名空间内
+
+end IrrationalTwo
+
+#check IrrationalTwo.even_or_odd  -- 全名：从外面看
+```
+
+![命名空间给短名补上前缀，外面看到的是全名](assets/d10-names.svg)
+
+- `namespace IrrationalTwo` 里的 `even_or_odd` 会自动带上 `IrrationalTwo.` 前缀。
+- 文件内部可以写短名；跨文件、跨命名空间引用要写全名，或者先 `open IrrationalTwo`。
+- 纸面上说「名字统一加前缀」；Lean 里就是 `namespace` 自动补前缀，==短名只是当前的省略写法==。
+
 ::: note 文件与命名空间可以不同名
 目录 `IrrationalTwo/` 加文件名 `Basic.lean`，模块名是 `IrrationalTwo.Basic`，而 `namespace` 里写什么由人决定。本项目让两者一致，==因为不一致时读代码的负担全落在人身上==。
 :::

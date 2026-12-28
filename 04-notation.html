@@ -6,7 +6,7 @@
 <title>联结词、构造子与记号 · √2 是无理数</title>
 <meta name="description" content="用 Lean 4 逐步证明 √2 不是有理数的中文教程。">
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
-<meta name="build" content="1798491213">
+<meta name="build" content="1798492610">
 <link rel="stylesheet" href="assets/site.css?v=20261226d">
 </head>
 <body>
@@ -94,6 +94,16 @@
 <li>左右两列<span class="hi">严格对称</span>：每一行左边是造，右边是拆，没有例外。</li>
 <li><code>and</code> 与 <code>exists</code> 都要<strong>打包</strong>，<code>or</code> 与 <code>-&gt;</code> 都要<strong>引入</strong>，<code>not</code> 只是 <code>-&gt; &quot;False&quot;</code> 的写法。</li>
 <li>记住这条对称性，就不必背十二个策略——<span class="hi">只需要认命题的形状</span>。</li>
+<p><strong>最小例子：交换合取。</strong> 把 <code>A ∧ B</code> 的证明拆开，再按相反顺序装回去：</p>
+</ul>
+<pre data-lang="lean"><code><span class="k">theorem</span> and_swap (<span class="t">A</span> <span class="t">B</span> : <span class="t">Prop</span>) : <span class="t">A</span> ∧ <span class="t">B</span> → <span class="t">B</span> ∧ <span class="t">A</span> :=
+  <span class="k">fun</span> h =&gt; ⟨h.<span class="n">2</span>, h.<span class="n">1</span>⟩</code></pre>
+<figure><img src="assets/d04-and.svg" alt="交换合取：h.1 去下面，h.2 去上面，重新打包成 B ∧ A" loading="lazy"><figcaption>交换合取：h.1 去下面，h.2 去上面，重新打包成 B ∧ A</figcaption></figure>
+<ul>
+<li><code>h : A ∧ B</code> 是一个序对，<code>h.1 : A</code>、<code>h.2 : B</code> 是两个投影。</li>
+<li>目标 <code>B ∧ A</code> 要求先 <code>B</code> 后 <code>A</code>，所以 <code>⟨h.2, h.1⟩</code> 把两个分量换了位置。</li>
+<li>纸面上说「交换 <img class="eqi" src="assets/eqi-161.svg" alt="公式">、<img class="eqi" src="assets/eqi-162.svg" alt="公式"> 的顺序」；Lean 里就是<span class="hi">拆开再重装</span>，没有新的推理规则。</li>
+<li><code>⟨…⟩</code> 是匿名构造子，等价于 <code>And.intro h.2 h.1</code>。</li>
 </ul>
 </article>
 <nav class="pager"><a href="03-inductive.html">← 归纳类型与递归：类型是怎么被定义出来的</a><a href="05-tactics.html">形式化证明与策略：把大目标拆成小目标 →</a></nav>
