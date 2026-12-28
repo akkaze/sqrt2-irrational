@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
+     width="440" height="446" viewBox="0 0 440 446">
+<defs>
+</defs>
+<text x="161" y="20" font-size="11" font-family="'Noto Serif CJK SC', 'Source Han Serif SC', FangSong, STFangsong, 'FangSong_GB2312', serif" font-weight="600" fill="#5b6b7c" text-anchor="middle">假设区</text>
+<text x="363" y="20" font-size="11" font-family="'Noto Serif CJK SC', 'Source Han Serif SC', FangSong, STFangsong, 'FangSong_GB2312', serif" font-weight="600" fill="#5b6b7c" text-anchor="middle">目标</text>
+<path d="M18,40 L18,400" stroke="#d7e0e9" stroke-width="1.2" />
+<circle cx="18" cy="62" r="8" fill="#ffffff" stroke="#8fb6dd" stroke-width="1.4" />
+<text x="18" y="66" font-size="9" font-family="'Noto Serif CJK SC', 'Source Han Serif SC', FangSong, STFangsong, 'FangSong_GB2312', serif" font-weight="400" fill="#5b6b7c" text-anchor="middle">0</text>
+<path d="M18,40 L18,400" stroke="#d7e0e9" stroke-width="1.2" />
+<circle cx="18" cy="148" r="8" fill="#ffffff" stroke="#b9842f" stroke-width="1.4" />
+<text x="18" y="152" font-size="9" font-family="'Noto Serif CJK SC', 'Source Han Serif SC', FangSong, STFangsong, 'FangSong_GB2312', serif" font-weight="400" fill="#5b6b7c" text-anchor="middle">1</text>
+<path d="M18,40 L18,400" stroke="#d7e0e9" stroke-width="1.2" />
+<circle cx="18" cy="234" r="8" fill="#ffffff" stroke="#b9842f" stroke-width="1.4" />
+<text x="18" y="238" font-size="9" font-family="'Noto Serif CJK SC', 'Source Han Serif SC', FangSong, STFangsong, 'FangSong_GB2312', serif" font-weight="400" fill="#5b6b7c" text-anchor="middle">2</text>
+<path d="M18,40 L18,400" stroke="#d7e0e9" stroke-width="1.2" />
+<circle cx="18" cy="320" r="8" fill="#ffffff" stroke="#b9842f" stroke-width="1.4" />
+<text x="18" y="324" font-size="9" font-family="'Noto Serif CJK SC', 'Source Han Serif SC', FangSong, STFangsong, 'FangSong_GB2312', serif" font-weight="400" fill="#5b6b7c" text-anchor="middle">3</text>
+<path d="M18,40 L18,400" stroke="#d7e0e9" stroke-width="1.2" />
+<circle cx="18" cy="406" r="8" fill="#ffffff" stroke="#8bca9c" stroke-width="1.4" />
+<text x="18" y="410" font-size="9" font-family="'Noto Serif CJK SC', 'Source Han Serif SC', FangSong, STFangsong, 'FangSong_GB2312', serif" font-weight="400" fill="#5b6b7c" text-anchor="middle">4</text>
+<rect x="36" y="32" width="250" height="62" rx="6" fill="#f4f5f7" stroke="#c6d0db" stroke-width="1.15" />
+<text x="50" y="54" font-size="10.5" font-family="'Noto Serif CJK SC', 'Source Han Serif SC', FangSong, STFangsong, 'FangSong_GB2312', serif" font-weight="400" fill="#24303d" text-anchor="start">h : p → q</text>
+<text x="50" y="70" font-size="10.5" font-family="'Noto Serif CJK SC', 'Source Han Serif SC', FangSong, STFangsong, 'FangSong_GB2312', serif" font-weight="400" fill="#24303d" text-anchor="start">g : q → r</text>
+<rect x="296" y="32" width="134" height="62" rx="6" fill="#e8f1fb" stroke="#8fb6dd" stroke-width="1.15" />
+<text x="363" y="70" font-size="12.5" font-family="'Noto Serif CJK SC', 'Source Han Serif SC', FangSong, STFangsong, 'FangSong_GB2312', serif" font-weight="400" fill="#24303d" text-anchor="middle">p → r</text>
+<rect x="36" y="118" width="250" height="62" rx="6" fill="#f4f5f7" stroke="#c6d0db" stroke-width="1.15" />
+<text x="50" y="140" font-size="10.5" font-family="'Noto Serif CJK SC', 'Source Han Serif SC', FangSong, STFangsong, 'FangSong_GB2312', serif" font-weight="400" fill="#24303d" text-anchor="start">h : p → q</text>
+<text x="50" y="156" font-size="10.5" font-family="'Noto Serif CJK SC', 'Source Han Serif SC', FangSong, STFangsong, 'FangSong_GB2312', serif" font-weight="400" fill="#24303d" text-anchor="start">g : q → r</text>
+<text x="50" y="172" font-size="10.5" font-family="'Noto Serif CJK SC', 'Source Han Serif SC', FangSong, STFangsong, 'FangSong_GB2312', serif" font-weight="400" fill="#2f7d4f" text-anchor="start">hp : p</text>
+<text x="278" y="172" font-size="8.5" font-family="'Noto Serif CJK SC', 'Source Han Serif SC', FangSong, STFangsong, 'FangSong_GB2312', serif" font-weight="400" fill="#2f7d4f" text-anchor="end">新增</text>
+<rect x="296" y="118" width="134" height="62" rx="6" fill="#e8f1fb" stroke="#8fb6dd" stroke-width="1.15" />
+<text x="363" y="156" font-size="12.5" font-family="'Noto Serif CJK SC', 'Source Han Serif SC', FangSong, STFangsong, 'FangSong_GB2312', serif" font-weight="400" fill="#24303d" text-anchor="middle">r</text>
+<rect x="36" y="204" width="250" height="62" rx="6" fill="#f4f5f7" stroke="#c6d0db" stroke-width="1.15" />
+<text x="50" y="226" font-size="10.5" font-family="'Noto Serif CJK SC', 'Source Han Serif SC', FangSong, STFangsong, 'FangSong_GB2312', serif" font-weight="400" fill="#24303d" text-anchor="start">h : p → q</text>
+<text x="50" y="242" font-size="10.5" font-family="'Noto Serif CJK SC', 'Source Han Serif SC', FangSong, STFangsong, 'FangSong_GB2312', serif" font-weight="400" fill="#24303d" text-anchor="start">g : q → r</text>
+<text x="50" y="258" font-size="10.5" font-family="'Noto Serif CJK SC', 'Source Han Serif SC', FangSong, STFangsong, 'FangSong_GB2312', serif" font-weight="400" fill="#2f7d4f" text-anchor="start">hp : p</text>
+<rect x="296" y="204" width="134" height="62" rx="6" fill="#e8f1fb" stroke="#8fb6dd" stroke-width="1.15" />
+<text x="363" y="242" font-size="12.5" font-family="'Noto Serif CJK SC', 'Source Han Serif SC', FangSong, STFangsong, 'FangSong_GB2312', serif" font-weight="400" fill="#24303d" text-anchor="middle">q</text>
+<rect x="36" y="290" width="250" height="62" rx="6" fill="#f4f5f7" stroke="#c6d0db" stroke-width="1.15" />
+<text x="50" y="312" font-size="10.5" font-family="'Noto Serif CJK SC', 'Source Han Serif SC', FangSong, STFangsong, 'FangSong_GB2312', serif" font-weight="400" fill="#24303d" text-anchor="start">h : p → q</text>
+<text x="50" y="328" font-size="10.5" font-family="'Noto Serif CJK SC', 'Source Han Serif SC', FangSong, STFangsong, 'FangSong_GB2312', serif" font-weight="400" fill="#24303d" text-anchor="start">g : q → r</text>
+<text x="50" y="344" font-size="10.5" font-family="'Noto Serif CJK SC', 'Source Han Serif SC', FangSong, STFangsong, 'FangSong_GB2312', serif" font-weight="400" fill="#2f7d4f" text-anchor="start">hp : p</text>
+<rect x="296" y="290" width="134" height="62" rx="6" fill="#e8f1fb" stroke="#8fb6dd" stroke-width="1.15" />
+<text x="363" y="328" font-size="12.5" font-family="'Noto Serif CJK SC', 'Source Han Serif SC', FangSong, STFangsong, 'FangSong_GB2312', serif" font-weight="400" fill="#24303d" text-anchor="middle">p</text>
+<path d="M220,94 L220,118" stroke="#8a99a8" stroke-width="1.25" />
+<path d="M 220.00 118.00 L 217.50 110.32 L 222.50 110.32 Z" fill="#8a99a8" />
+<rect x="230" y="100.975" width="41.9921875" height="12.5" rx="2" fill="#ffffff" stroke="none" />
+<text x="232" y="110" font-size="9.5" font-family="'Noto Serif CJK SC', 'Source Han Serif SC', FangSong, STFangsong, 'FangSong_GB2312', serif" font-weight="400" fill="#24303d" text-anchor="start">intro hp</text>
+<path d="M220,180 L220,204" stroke="#8a99a8" stroke-width="1.25" />
+<path d="M 220.00 204.00 L 217.50 196.32 L 222.50 196.32 Z" fill="#8a99a8" />
+<rect x="230" y="186.975" width="37.875" height="12.5" rx="2" fill="#ffffff" stroke="none" />
+<text x="232" y="196" font-size="9.5" font-family="'Noto Serif CJK SC', 'Source Han Serif SC', FangSong, STFangsong, 'FangSong_GB2312', serif" font-weight="400" fill="#24303d" text-anchor="start">apply g</text>
+<path d="M220,266 L220,290" stroke="#8a99a8" stroke-width="1.25" />
+<path d="M 220.00 290.00 L 217.50 282.32 L 222.50 282.32 Z" fill="#8a99a8" />
+<rect x="230" y="272.975" width="38.7734375" height="12.5" rx="2" fill="#ffffff" stroke="none" />
+<text x="232" y="282" font-size="9.5" font-family="'Noto Serif CJK SC', 'Source Han Serif SC', FangSong, STFangsong, 'FangSong_GB2312', serif" font-weight="400" fill="#24303d" text-anchor="start">apply h</text>
+<path d="M220,352 L220,376" stroke="#8a99a8" stroke-width="1.25" />
+<path d="M 220.00 376.00 L 217.50 368.32 L 222.50 368.32 Z" fill="#8a99a8" />
+<rect x="230" y="358.975" width="43.6171875" height="12.5" rx="2" fill="#ffffff" stroke="none" />
+<text x="232" y="368" font-size="9.5" font-family="'Noto Serif CJK SC', 'Source Han Serif SC', FangSong, STFangsong, 'FangSong_GB2312', serif" font-weight="400" fill="#24303d" text-anchor="start">exact hp</text>
+<rect x="36" y="376" width="394" height="56" rx="6" fill="#e9f7ee" stroke="#8bca9c" stroke-width="1.15" />
+<text x="233" y="410" font-size="13" font-family="'Noto Serif CJK SC', 'Source Han Serif SC', FangSong, STFangsong, 'FangSong_GB2312', serif" font-weight="400" fill="#2f6b45" text-anchor="middle">✓  清单清空，证明完成</text>
+</svg>

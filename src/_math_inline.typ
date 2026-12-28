@@ -325,11 +325,51 @@ $ n $
 #pagebreak()
 $ a : "Nat" $
 #pagebreak()
-$ A -> A $
+$ p → q $
 #pagebreak()
-$ A $
+$ q → r $
 #pagebreak()
-$ A $
+$ p → r $
+#pagebreak()
+$ p $
+#pagebreak()
+$ r $
+#pagebreak()
+$ p $
+#pagebreak()
+$ r $
+#pagebreak()
+$ q $
+#pagebreak()
+$ r $
+#pagebreak()
+$ r $
+#pagebreak()
+$ q $
+#pagebreak()
+$ q $
+#pagebreak()
+$ r $
+#pagebreak()
+$ q $
+#pagebreak()
+$ h $
+#pagebreak()
+$ p $
+#pagebreak()
+$ p $
+#pagebreak()
+$ p $
+#pagebreak()
+$ q → r $
+#pagebreak()
+$ q $
+#pagebreak()
+$ p → q $
+#pagebreak()
+$ p $
+#pagebreak()
+$ p $
 #pagebreak()
 $ A $
 #pagebreak()
@@ -346,6 +386,12 @@ $ A and B $
 $ A $
 #pagebreak()
 $ B $
+#pagebreak()
+$ a = b $
+#pagebreak()
+$ c $
+#pagebreak()
+$ c $
 #pagebreak()
 $ n+1 $
 #pagebreak()
@@ -355,13 +401,35 @@ $ 2k $
 #pagebreak()
 $ 2k+1 $
 #pagebreak()
-$ a != b $
+$ B $
 #pagebreak()
-$ a = b -> "False" $
+$ A $
+#pagebreak()
+$ A $
+#pagebreak()
+$ A $
+#pagebreak()
+$ A $
+#pagebreak()
+$ B $
+#pagebreak()
+$ A $
+#pagebreak()
+$ B $
+#pagebreak()
+$ q $
 #pagebreak()
 $ p $
 #pagebreak()
 $ q = 0 $
+#pagebreak()
+$ q ≠ 0 $
+#pagebreak()
+$ A $
+#pagebreak()
+$ B ∨ A $
+#pagebreak()
+$ B $
 #pagebreak()
 $ n $
 #pagebreak()
@@ -372,6 +440,14 @@ $ k $
 $ k $
 #pagebreak()
 $ P $
+#pagebreak()
+$ m = 2a $
+#pagebreak()
+$ n = 2b $
+#pagebreak()
+$ c = a + b $
+#pagebreak()
+$ m + n = 2c $
 #pagebreak()
 $ p $
 #pagebreak()
@@ -384,6 +460,16 @@ $ n = 2a $
 $ k $
 #pagebreak()
 $ p = 2a $
+#pagebreak()
+$ 0 + n = n $
+#pagebreak()
+$ n $
+#pagebreak()
+$ n = 0 $
+#pagebreak()
+$ 0 + n = n $
+#pagebreak()
+$ 0 + (n+1) = (0+n)+1 = n+1 $
 #pagebreak()
 $ n $
 #pagebreak()

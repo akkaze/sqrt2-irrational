@@ -262,6 +262,77 @@ def fig_loop():
     emit("d22-loop", d)
 
 
+# ---------------------------------------------------------------- 02
+def fig_sort():
+    d = dw.Drawing(420, 260)
+
+    frame(d, 8, 8, 190, 240)
+    text(d, 103, 32, "宇宙层级", 11.5, INK, bold=True)
+    box(d, 103, 48, 150, 40, "Sort 2 = Type 1", None,
+        GRAY_F, GRAY_S, tsize=10.5, tmono=True)
+    box(d, 103, 100, 150, 40, "Sort 1 = Type 0", None,
+        BLUE_F, BLUE_S, tsize=10.5, tmono=True)
+    box(d, 103, 152, 150, 40, "Sort 0 = Prop", None,
+        GREEN_F, GREEN_S, tsize=10.5, tmono=True)
+    arrow(d, 103, 100, 103, 88)
+    arrow(d, 103, 152, 103, 140)
+    text(d, 120, 94, "∈", 10, MUTED)
+    text(d, 120, 146, "∈", 10, MUTED)
+    text(d, 103, 222, "每层都住在上层里", 9.5, MUTED)
+
+    frame(d, 212, 8, 200, 240)
+    text(d, 312, 32, "Π 与 Σ 的落点", 11.5, INK, bold=True)
+    box(d, 312, 48, 180, 40, "α : Sort u  ·  β a : Sort v", None, tsize=10)
+    arrow(d, 312, 88, 260, 118)
+    arrow(d, 312, 88, 364, 118)
+    box(d, 260, 118, 94, 72, "Π a : α, β a", ["Sort", "(imax u v)"],
+        BLUE_F, BLUE_S, tsize=10, ssize=9.5)
+    box(d, 364, 118, 94, 72, "Σ a : α, β a", ["Sort", "(max u v)"],
+        GREEN_F, GREEN_S, tsize=10, ssize=9.5)
+    text(d, 312, 222, "层号由 α、β 决定", 9.5, MUTED)
+    emit("d02-sort", d)
+
+
+# ---------------------------------------------------------------- 05
+def fig_states():
+    d = dw.Drawing(440, 446)
+    rows = [32, 118, 204, 290, 376]
+    text(d, 161, 20, "假设区", 11, MUTED, bold=True)
+    text(d, 363, 20, "目标", 11, MUTED, bold=True)
+
+    for i, y in enumerate(rows):
+        d.append(dw.Line(18, 40, 18, 400, stroke="#d7e0e9", stroke_width=1.2))
+        color = GREEN_S if i == 4 else (BLUE_S if i == 0 else "#b9842f")
+        d.append(dw.Circle(18, y + 30, 8, fill="#ffffff", stroke=color, stroke_width=1.4))
+        text(d, 18, y + 34, str(i), 9, MUTED)
+
+    def row(y, assumptions, goal, new=False):
+        d.append(dw.Rectangle(36, y, 250, 62, rx=6, fill=GRAY_F,
+                              stroke=GRAY_S, stroke_width=1.15))
+        for j, s in enumerate(assumptions):
+            fill = "#2f7d4f" if s.startswith("hp") else INK
+            text(d, 50, y + 22 + j * 16, s, 10.5, fill, anchor="start")
+        if new:
+            text(d, 278, y + 54, "新增", 8.5, "#2f7d4f", anchor="end")
+        d.append(dw.Rectangle(296, y, 134, 62, rx=6, fill=BLUE_F,
+                              stroke=BLUE_S, stroke_width=1.15))
+        text(d, 363, y + 38, goal, 12.5, INK)
+
+    row(rows[0], ["h : p → q", "g : q → r"], "p → r")
+    row(rows[1], ["h : p → q", "g : q → r", "hp : p"], "r", new=True)
+    row(rows[2], ["h : p → q", "g : q → r", "hp : p"], "q")
+    row(rows[3], ["h : p → q", "g : q → r", "hp : p"], "p")
+
+    for y, cmd in zip(rows[:-1], ["intro hp", "apply g", "apply h", "exact hp"]):
+        arrow(d, 220, y + 62, 220, y + 86)
+        label(d, 232, y + 78, cmd, 9.5, INK, anchor="start")
+
+    d.append(dw.Rectangle(36, rows[4], 394, 56, rx=6, fill=GREEN_F,
+                          stroke=GREEN_S, stroke_width=1.15))
+    text(d, 233, rows[4] + 34, "✓  清单清空，证明完成", 13, "#2f6b45")
+    emit("d05-states", d)
+
+
 if __name__ == "__main__":
     fig_inductive()
     fig_rcases()
@@ -270,3 +341,5 @@ if __name__ == "__main__":
     fig_clash()
     fig_chain()
     fig_loop()
+    fig_sort()
+    fig_states()
