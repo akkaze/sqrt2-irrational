@@ -333,6 +333,31 @@ def fig_states():
     emit("d05-states", d)
 
 
+# ---------------------------------------------------------------- 05 split
+def fig_split():
+    d = dw.Drawing(420, 250)
+    box(d, 210, 12, 200, 48, "A ∧ B", None, BLUE_F, BLUE_S, tsize=15)
+
+    d.append(dw.Line(210, 60, 210, 78, stroke=LINE, stroke_width=1.25))
+    d.append(dw.Line(105, 78, 315, 78, stroke=LINE, stroke_width=1.25))
+    arrow(d, 105, 78, 105, 104)
+    arrow(d, 315, 78, 315, 104)
+    label(d, 220, 76, "constructor", 9.5, INK, anchor="start")
+
+    box(d, 105, 104, 170, 50, "A", None, BLUE_F, BLUE_S, tsize=14)
+    box(d, 315, 104, 170, 50, "B", None, BLUE_F, BLUE_S, tsize=14)
+
+    arrow(d, 105, 154, 105, 180)
+    arrow(d, 315, 154, 315, 180)
+    label(d, 115, 172, "exact ha", 9.5, INK, anchor="start")
+    label(d, 325, 172, "exact hb", 9.5, INK, anchor="start")
+
+    d.append(dw.Rectangle(20, 190, 380, 46, rx=6, fill=GREEN_F,
+                          stroke=GREEN_S, stroke_width=1.15))
+    text(d, 210, 219, "两个子目标都关闭，原目标成立", 12.5, "#2f6b45")
+    emit("d05-split", d)
+
+
 if __name__ == "__main__":
     fig_inductive()
     fig_rcases()
@@ -343,3 +368,4 @@ if __name__ == "__main__":
     fig_loop()
     fig_sort()
     fig_states()
+    fig_split()

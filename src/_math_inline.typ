@@ -387,6 +387,14 @@ $ A $
 #pagebreak()
 $ B $
 #pagebreak()
+$ A $
+#pagebreak()
+$ B $
+#pagebreak()
+$ A $
+#pagebreak()
+$ B $
+#pagebreak()
 $ a = b $
 #pagebreak()
 $ c $
