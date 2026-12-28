@@ -8,7 +8,7 @@
 - 排版源不在站点仓库里，在缓存库 `/home/zhengankun/.cache/sqrt2-irrational`：
   - `src/figures.typ`（26 张 fletcher 图）、`src/_math_block.typ`、`src/_math_inline.typ`（构建时生成）
   - `diagrams/*.d2`（8 张 d2 图）
-  - `figures/make_figures.py` + `figures/*.svg`（10 张 drawsvg 图，构建时复制进 `assets/`）
+  - `figures/make_figures.py` + `figures/*.svg`（13 张 drawsvg 图，构建时复制进 `assets/`）
   - `tools/build_site.py`、`build.sh`
 - 站点仓库 `.gitignore` 忽略 `src/ tools/ diagrams/ build.sh`；仓库里只留构建产物（HTML + `assets/*.svg`）
 - 缓存库已挂远端，分支推送到站点仓库的 `sources` 分支：`git push origin master:sources`。要在别处取回源文件，用 `git fetch origin sources && git worktree add ../sqrt2-src sources`
@@ -21,7 +21,7 @@
 python3 /home/zhengankun/.cache/sqrt2-irrational/tools/build_site.py
 ```
 
-- 成功输出形如 `pages=23 block=11 inline=525 figs=26 d2=8 draw=10`；`pages=23` 表示 22 章 + 首页
+- 成功输出形如 `pages=23 block=11 inline=525 figs=26 d2=8 draw=13`；`pages=23` 表示 22 章 + 首页
 - 公式是 **Typst 数学语法**，不是 LaTeX（`$p^2 = 2 q^2$`、`$2 mid p$`）；多字母标识符会自动加引号
 - 公式与插图先由 Typst 渲染成 SVG 再引用，SVG 内文字已转路径，不依赖字体
 - 构建失败时先看 `typst` 报错；`figures.typ` 里 `nb`/`f-b`/`f-g`/`f-p` 辅助定义在文件前部，新增图沿用它们

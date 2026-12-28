@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
+     width="420" height="286" viewBox="0 0 420 286">
+<defs>
+</defs>
+<rect x="120.0" y="10" width="180" height="44" rx="6" fill="#e8f1fb" stroke="#8fb6dd" stroke-width="1.15" />
+<text x="210" y="36.42" font-size="13" font-family="'Noto Serif CJK SC', 'Source Han Serif SC', FangSong, STFangsong, 'FangSong_GB2312', serif" font-weight="600" fill="#24303d" text-anchor="middle">h : A ∨ B</text>
+<path d="M210,54 L210,74" stroke="#8a99a8" stroke-width="1.25" />
+<path d="M110,74 L310,74" stroke="#8a99a8" stroke-width="1.25" />
+<path d="M110,74 L110,98" stroke="#8a99a8" stroke-width="1.25" />
+<path d="M 110.00 98.00 L 107.50 90.32 L 112.50 90.32 Z" fill="#8a99a8" />
+<path d="M310,74 L310,98" stroke="#8a99a8" stroke-width="1.25" />
+<path d="M 310.00 98.00 L 307.50 90.32 L 312.50 90.32 Z" fill="#8a99a8" />
+<rect x="218" y="62.975" width="38.09375" height="12.5" rx="2" fill="#ffffff" stroke="none" />
+<text x="220" y="72" font-size="9.5" font-family="'Noto Serif CJK SC', 'Source Han Serif SC', FangSong, STFangsong, 'FangSong_GB2312', serif" font-weight="400" fill="#24303d" text-anchor="start">cases h</text>
+<rect x="20" y="98" width="180" height="84" rx="6" fill="#f4f5f7" stroke="#c6d0db" stroke-width="1.15" />
+<text x="110" y="124" font-size="12" font-family="'Noto Serif CJK SC', 'Source Han Serif SC', FangSong, STFangsong, 'FangSong_GB2312', serif" font-weight="400" fill="#2f7d4f" text-anchor="middle">ha : A</text>
+<text x="110" y="146" font-size="8" font-family="'Noto Serif CJK SC', 'Source Han Serif SC', FangSong, STFangsong, 'FangSong_GB2312', serif" font-weight="400" fill="#5b6b7c" text-anchor="middle">目标</text>
+<text x="110" y="168" font-size="12.5" font-family="'Noto Serif CJK SC', 'Source Han Serif SC', FangSong, STFangsong, 'FangSong_GB2312', serif" font-weight="400" fill="#24303d" text-anchor="middle">B ∨ A</text>
+<path d="M110,182 L110,208" stroke="#8a99a8" stroke-width="1.25" />
+<path d="M 110.00 208.00 L 107.50 200.32 L 112.50 200.32 Z" fill="#8a99a8" />
+<rect x="118" y="191.45" width="44.2265625" height="12" rx="2" fill="#ffffff" stroke="none" />
+<text x="120" y="200" font-size="9" font-family="'Noto Serif CJK SC', 'Source Han Serif SC', FangSong, STFangsong, 'FangSong_GB2312', serif" font-weight="400" fill="#24303d" text-anchor="start">Or.inr ha</text>
+<rect x="20" y="208" width="180" height="38" rx="6" fill="#e9f7ee" stroke="#8bca9c" stroke-width="1.15" />
+<text x="110" y="232" font-size="10.5" font-family="'Noto Serif CJK SC', 'Source Han Serif SC', FangSong, STFangsong, 'FangSong_GB2312', serif" font-weight="400" fill="#2f6b45" text-anchor="middle">✓ 该支关闭</text>
+<rect x="220" y="98" width="180" height="84" rx="6" fill="#f4f5f7" stroke="#c6d0db" stroke-width="1.15" />
+<text x="310" y="124" font-size="12" font-family="'Noto Serif CJK SC', 'Source Han Serif SC', FangSong, STFangsong, 'FangSong_GB2312', serif" font-weight="400" fill="#2f7d4f" text-anchor="middle">hb : B</text>
+<text x="310" y="146" font-size="8" font-family="'Noto Serif CJK SC', 'Source Han Serif SC', FangSong, STFangsong, 'FangSong_GB2312', serif" font-weight="400" fill="#5b6b7c" text-anchor="middle">目标</text>
+<text x="310" y="168" font-size="12.5" font-family="'Noto Serif CJK SC', 'Source Han Serif SC', FangSong, STFangsong, 'FangSong_GB2312', serif" font-weight="400" fill="#24303d" text-anchor="middle">B ∨ A</text>
+<path d="M310,182 L310,208" stroke="#8a99a8" stroke-width="1.25" />
+<path d="M 310.00 208.00 L 307.50 200.32 L 312.50 200.32 Z" fill="#8a99a8" />
+<rect x="318" y="191.45" width="43.7265625" height="12" rx="2" fill="#ffffff" stroke="none" />
+<text x="320" y="200" font-size="9" font-family="'Noto Serif CJK SC', 'Source Han Serif SC', FangSong, STFangsong, 'FangSong_GB2312', serif" font-weight="400" fill="#24303d" text-anchor="start">Or.inl hb</text>
+<rect x="220" y="208" width="180" height="38" rx="6" fill="#e9f7ee" stroke="#8bca9c" stroke-width="1.15" />
+<text x="310" y="232" font-size="10.5" font-family="'Noto Serif CJK SC', 'Source Han Serif SC', FangSong, STFangsong, 'FangSong_GB2312', serif" font-weight="400" fill="#2f6b45" text-anchor="middle">✓ 该支关闭</text>
+<text x="210" y="270" font-size="10.5" font-family="'Noto Serif CJK SC', 'Source Han Serif SC', FangSong, STFangsong, 'FangSong_GB2312', serif" font-weight="400" fill="#5b6b7c" text-anchor="middle">两支都关闭，B ∨ A 成立</text>
+</svg>

@@ -6,7 +6,7 @@
 <title>拆与收：七个基本招式 · √2 是无理数</title>
 <meta name="description" content="用 Lean 4 逐步证明 √2 不是有理数的中文教程。">
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
-<meta name="build" content="1798467967">
+<meta name="build" content="1798491213">
 <link rel="stylesheet" href="assets/site.css?v=20261226d">
 </head>
 <body>
@@ -208,6 +208,13 @@
 <li><code>inl ha</code> 支拿到 <code>ha : A</code>，要证 <code>B ∨ A</code>，于是用 <code>Or.inr ha</code> 让右边成立。</li>
 <li><code>inr hb</code> 支拿到 <code>hb : B</code>，于是用 <code>Or.inl hb</code> 让左边成立。</li>
 <li>纸面上说「分两种情形：若 <img class="eqi" src="assets/eqi-217.svg" alt="公式"> 成立，则 <img class="eqi" src="assets/eqi-218.svg" alt="公式"> 的右边成立；若 <img class="eqi" src="assets/eqi-219.svg" alt="公式"> 成立，则左边成立」；Lean 里就是两个 <code>|</code> 分支，<span class="hi">一支都不能漏</span>。</li>
+</ul>
+<figure><img src="assets/d06-cases.svg" alt="cases 把 A ∨ B 拆成 A 与 B 两支，分别用 Or.inr / Or.inl 关闭" loading="lazy"><figcaption>cases 把 A ∨ B 拆成 A 与 B 两支，分别用 Or.inr / Or.inl 关闭</figcaption></figure>
+<ul>
+<li>上图每一支都是一个独立的证明状态：假设不同，但目标仍然是同一个 <code>B ∨ A</code>。</li>
+<li><code>inl ha</code> 支手上是 <code>ha : A</code>，所以只能让 <code>B ∨ A</code> 的右边成立：<code>Or.inr ha</code>。</li>
+<li><code>inr hb</code> 支手上是 <code>hb : B</code>，所以让左边成立：<code>Or.inl hb</code>。</li>
+<li><span class="hi"><code>cases</code> 不改变目标，只是把「一个假设」换成「每支各一份假设」</span>；目标要在每支里分别证一次。</li>
 <p><strong>本项目的实例</strong>：非奇即偶的两个分支——</p>
 </ul>
 <pre data-lang="lean"><code><span class="k">cases</span> even_or_odd n <span class="k">with</span>
@@ -239,6 +246,13 @@
 <li>第二条 <code>obtain</code> 从 <code>hn</code> 里取出 <code>b</code> 和 <code>hb : n = 2b</code>。</li>
 <li><code>exact ⟨a + b, …⟩</code> 又造一个新的存在：见证是 <code>a + b</code>，证据是 <code>m + n = 2(a + b)</code>。</li>
 <li>纸面上说「设 <img class="eqi" src="assets/eqi-225.svg" alt="公式">，设 <img class="eqi" src="assets/eqi-226.svg" alt="公式">，取 <img class="eqi" src="assets/eqi-227.svg" alt="公式">，则 <img class="eqi" src="assets/eqi-228.svg" alt="公式">」——<span class="hi">三句话正好对应三条命令</span>。</li>
+</ul>
+<figure><img src="assets/d06-obtain.svg" alt="obtain 把两个存在拆成见证与等式，再用 a+b 合成新的存在" loading="lazy"><figcaption>obtain 把两个存在拆成见证与等式，再用 a+b 合成新的存在</figcaption></figure>
+<ul>
+<li>上半部分：<code>hm</code>、<code>hn</code> 是两个存在命题；<code>obtain</code> 把每个拆成「见证 + 等式」两行。</li>
+<li>拆完后，<code>a</code>、<code>b</code> 是可以直接计算的普通数，<code>ha</code>、<code>hb</code> 是可以 <code>rw</code> 的等式。</li>
+<li>下半部分：<code>exact ⟨a + b, …⟩</code> 把新见证 <code>a+b</code> 和「它确实满足等式」的证据重新打包成一个存在。</li>
+<li><span class="hi"><code>obtain</code> 是「拆」，<code>⟨…⟩</code> 是「装」；一个存在命题的证明就是这两步的来回</span>。</li>
 <p><strong>本项目的实例</strong>：</p>
 </ul>
 <pre data-lang="lean"><code><span class="k">obtain</span> ⟨a, ha⟩ := even_of_mul_self_even hsq</code></pre>
@@ -267,6 +281,13 @@
 <li>归纳步：目标变成 <code>0 + (n + 1) = n + 1</code>；<code>Nat.add_succ</code> 把左边拆成 <code>(0 + n) + 1</code>，再用归纳假设 <code>ih : 0 + n = n</code> 改写，两边相同。</li>
 <li>纸面上说「对 <img class="eqi" src="assets/eqi-236.svg" alt="公式"> 归纳。<img class="eqi" src="assets/eqi-237.svg" alt="公式"> 时显然；设 <img class="eqi" src="assets/eqi-238.svg" alt="公式">，则 <img class="eqi" src="assets/eqi-239.svg" alt="公式">」；Lean 里就是 <code>zero</code> 与 <code>succ n ih</code> 两支。</li>
 <li><span class="hi">归纳步多出来的 <code>ih</code>，就是纸面上那句「设……成立」</span>。</li>
+</ul>
+<figure><img src="assets/d06-induction.svg" alt="induction 把 0+n=n 拆成 n=0 与 n→n+1 两支，归纳步额外拿到 ih" loading="lazy"><figcaption>induction 把 0+n=n 拆成 n=0 与 n→n+1 两支，归纳步额外拿到 ih</figcaption></figure>
+<ul>
+<li>基例把 <code>n</code> 换成 <code>0</code>，目标变成 <code>0 + 0 = 0</code>，<code>rfl</code> 直接闭合。</li>
+<li>归纳步把 <code>n</code> 换成 <code>n + 1</code>，并额外得到 <code>ih : 0 + n = n</code>；这是基例没有的。</li>
+<li><code>rw [Nat.add_succ, ih]</code> 先用 <code>Nat.add_succ</code> 把 <code>0 + (n + 1)</code> 拆成 <code>(0 + n) + 1</code>，再用 <code>ih</code> 把 <code>0 + n</code> 换成 <code>n</code>。</li>
+<li><span class="hi">两支都关闭，原目标才成立</span>；归纳步比基例多出来的那条 <code>ih</code>，就是「设……成立」。</li>
 <p><strong>本项目的两处归纳</strong>：</p>
 <li><code>even_or_odd</code> 用的是模式匹配形式的归纳，两个分支分别处理 <code>0</code> 与 <code>n + 1</code>；</li>
 <li>主证明用的是<strong>强归纳</strong>：<code>induction q using Nat.strongRecOn</code>，归纳假设变成「所有小于 <code>q</code> 的都成立」，因为解是<span class="hi">直接减半</span>而不是减一。</li>
