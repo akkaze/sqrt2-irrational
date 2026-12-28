@@ -454,6 +454,11 @@ def main():
         inject_d2_font(out)
         d2s += 1
 
+    drawsvg_figs = 0
+    for src in sorted((CACHE / "figures").glob("*.svg")):
+        shutil.copyfile(src, ASSETS / src.name)
+        drawsvg_figs += 1
+
     total = len(pages)
     for idx, (slug, title, body, _heads) in enumerate(pages):
         body = fix_eq(body)
@@ -504,7 +509,8 @@ def main():
     import json as _json, time as _time
     (ROOT / "version.json").write_text(
         _json.dumps({"v": build_id}), encoding="utf-8")
-    print(f"pages={total} block={len(conv.blocks)} inline={len(conv.inlines)} figs={figs} d2={d2s}")
+    print(f"pages={total} block={len(conv.blocks)} inline={len(conv.inlines)} "
+          f"figs={figs} d2={d2s} draw={drawsvg_figs}")
 
 
 if __name__ == "__main__":

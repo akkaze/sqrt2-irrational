@@ -109,28 +109,6 @@ $ t = t $
 #pagebreak()
 $ A $
 #pagebreak()
-$ A $
-#pagebreak()
-$ A $
-#pagebreak()
-$ B $
-#pagebreak()
-$ A $
-#pagebreak()
-$ B $
-#pagebreak()
-$ A $
-#pagebreak()
-$ B $
-#pagebreak()
-$ n $
-#pagebreak()
-$ n $
-#pagebreak()
-$ P n $
-#pagebreak()
-$ A $
-#pagebreak()
 $ B $
 #pagebreak()
 $ A $

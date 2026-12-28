@@ -1,0 +1,272 @@
+#!/usr/bin/env python3.10
+"""用 drawsvg 生成教程里 7 张章节插图。
+
+出口：figures/*.svg，由 tools/build_site.py 复制进站点 assets/。
+风格对齐现有 fletcher 图：圆角浅色块、细边框、仿宋/思源宋体、无背景。
+"""
+
+import math
+from pathlib import Path
+
+import drawsvg as dw
+from PIL import ImageFont
+
+OUT = Path(__file__).resolve().parent
+REG = "/usr/share/fonts/opentype/noto/NotoSerifCJK-Regular.ttc"
+BOLD = "/usr/share/fonts/opentype/noto/NotoSerifCJK-Bold.ttc"
+
+SERIF = "'Noto Serif CJK SC', 'Source Han Serif SC', FangSong, STFangsong, 'FangSong_GB2312', serif"
+MONO = "'Noto Sans Mono CJK SC', Consolas, monospace"
+
+INK = "#24303d"
+MUTED = "#5b6b7c"
+LINE = "#8a99a8"
+PAPER = "#ffffff"
+
+BLUE_F, BLUE_S = "#e8f1fb", "#8fb6dd"
+GRAY_F, GRAY_S = "#f4f5f7", "#c6d0db"
+GREEN_F, GREEN_S = "#e9f7ee", "#8bca9c"
+RED_F, RED_S = "#fdecec", "#e3a1a1"
+AMBER_F, AMBER_S = "#fdf4e4", "#dfb877"
+
+_fonts = {}
+
+
+def tw(s, size, bold=False):
+    key = (round(size * 2), bold)
+    if key not in _fonts:
+        _fonts[key] = ImageFont.truetype(BOLD if bold else REG, key[0])
+    return _fonts[key].getlength(s) / 2.0
+
+
+def text(d, x, y, s, size=12.5, fill=INK, anchor="middle", bold=False, family=SERIF):
+    d.append(dw.Text(s, size, x=x, y=y, font_family=family,
+                     font_weight="600" if bold else "400",
+                     fill=fill, text_anchor=anchor))
+
+
+def label(d, x, y, s, size=10, fill=MUTED, anchor="middle", halo=True):
+    if halo:
+        w = tw(s, size) + 5
+        h = size + 3
+        if anchor == "middle":
+            x0 = x - w / 2
+        elif anchor == "end":
+            x0 = x - w + 2
+        else:
+            x0 = x - 2
+        d.append(dw.Rectangle(x0, y - size * 0.95, w, h, rx=2,
+                              fill=PAPER, stroke="none"))
+    text(d, x, y, s, size, fill, anchor)
+
+
+def box(d, cx, y, w, h, title, sub=None, fill=GRAY_F, stroke=GRAY_S,
+        tsize=12.5, ssize=10.5, tmono=False, tcolor=INK, tfamily=None,
+        smono=False):
+    d.append(dw.Rectangle(cx - w / 2, y, w, h, rx=6, fill=fill,
+                          stroke=stroke, stroke_width=1.15))
+    family = tfamily or (MONO if tmono else SERIF)
+    lines = [] if sub is None else ([sub] if isinstance(sub, str) else list(sub))
+    if not lines:
+        text(d, cx, y + h / 2 + tsize * 0.34, title, tsize, tcolor,
+             bold=True, family=family)
+        return
+    total = tsize + 5 + len(lines) * 13
+    top = y + (h - total) / 2
+    text(d, cx, top + tsize * 0.86, title, tsize, tcolor,
+         bold=True, family=family)
+    for i, line in enumerate(lines):
+        mono = smono or line.startswith("|") or line.startswith("lake") or line.startswith("#")
+        text(d, cx, top + tsize + 8 + i * 13, line, ssize, MUTED,
+             family=MONO if mono else SERIF)
+
+
+def arrow(d, x1, y1, x2, y2, color=LINE, width=1.25, head=4.8):
+    d.append(dw.Line(x1, y1, x2, y2, stroke=color, stroke_width=width))
+    ang = math.atan2(y2 - y1, x2 - x1)
+    ux, uy = math.cos(ang), math.sin(ang)
+    px, py = -uy, ux
+    bx, by = x2 - ux * head * 1.6, y2 - uy * head * 1.6
+    p = (f"M {x2:.2f} {y2:.2f} "
+         f"L {bx + px * head * 0.52:.2f} {by + py * head * 0.52:.2f} "
+         f"L {bx - px * head * 0.52:.2f} {by - py * head * 0.52:.2f} Z")
+    d.append(dw.Path(d=p, fill=color))
+
+
+def frame(d, x, y, w, h):
+    d.append(dw.Rectangle(x, y, w, h, rx=8, fill="none", stroke="#d7e0e9",
+                          stroke_width=1.1, stroke_dasharray="5 4"))
+
+
+def emit(name, d):
+    path = OUT / f"{name}.svg"
+    d.save_svg(str(path))
+    print(name, "ok")
+
+
+# ---------------------------------------------------------------- 03
+def fig_inductive():
+    d = dw.Drawing(420, 300)
+    box(d, 210, 6, 250, 62, "inductive Nat where",
+        ["zero : Nat", "succ : Nat → Nat"], BLUE_F, BLUE_S, tmono=True, smono=True)
+    label(d, 210, 96, "没有第三条来源", 9.5)
+    arrow(d, 210, 68, 116, 112)
+    arrow(d, 210, 68, 304, 112)
+    box(d, 116, 112, 190, 90, "match：定义函数",
+        ["| zero => 0", "| succ k => ..."])
+    box(d, 304, 112, 190, 90, "induction：证明命题",
+        ["| zero => 基例", "| succ k ih => 归纳步"])
+    arrow(d, 116, 202, 168, 238)
+    arrow(d, 304, 202, 252, 238)
+    box(d, 210, 238, 356, 52, "分支数 = 构造子数",
+        "Or 两支，False 零支，自动闭合", AMBER_F, AMBER_S)
+    emit("d03-inductive", d)
+
+
+# ---------------------------------------------------------------- 08
+def fig_rcases():
+    d = dw.Drawing(420, 296)
+    label(d, 300, 26, "语法糖", 9.5, BLUE_S)
+    box(d, 100, 14, 140, 44, "obtain", "拆存在", tmono=True)
+    box(d, 100, 66, 140, 44, "cases", "分情况", tmono=True)
+    arrow(d, 170, 36, 250, 62)
+    arrow(d, 170, 88, 250, 62)
+    box(d, 320, 38, 140, 52, "rcases", "= obtain + cases", BLUE_F, BLUE_S, tmono=True)
+
+    d.append(dw.Line(18, 130, 402, 130, stroke="#e2e8ef", stroke_width=1,
+                     stroke_dasharray="3 5"))
+    box(d, 100, 148, 140, 44, "intro", "搬前提", tmono=True)
+    box(d, 100, 200, 140, 44, "rcases", "拆结构", tmono=True)
+    arrow(d, 170, 170, 250, 194)
+    arrow(d, 170, 222, 250, 194)
+    box(d, 320, 170, 140, 52, "rintro", "= intro + rcases", BLUE_F, BLUE_S, tmono=True)
+
+    box(d, 210, 258, 384, 32, "共同点：能力不变，只把两步并成一条", None,
+        AMBER_F, AMBER_S, tsize=11.5)
+    emit("d08-rcases", d)
+
+
+# ---------------------------------------------------------------- 10
+def fig_layers():
+    d = dw.Drawing(400, 356)
+    box(d, 200, 10, 300, 52, "Basic.lean", "Even / Odd 的定义", tmono=True)
+    arrow(d, 200, 62, 200, 96)
+    label(d, 246, 84, "import", 9.5)
+    box(d, 200, 96, 300, 52, "Parity.lean", "非奇即偶 · 互斥 · 平方守恒", tmono=True)
+    arrow(d, 200, 148, 200, 182)
+    label(d, 246, 170, "import", 9.5)
+    box(d, 200, 182, 300, 52, "SqrtTwo.lean", "关键引理 · 无限递降 · 主定理",
+        BLUE_F, BLUE_S, tmono=True)
+    arrow(d, 200, 234, 200, 268)
+    label(d, 246, 256, "import", 9.5)
+    box(d, 200, 268, 300, 52, "Tutorial.lean", "教程里引用的全部示例",
+        GREEN_F, GREEN_S, tmono=True)
+    label(d, 200, 342, "依赖单向：下层不知道上层存在", 10)
+    emit("d10-layers", d)
+
+
+# ---------------------------------------------------------------- 14
+def fig_exists():
+    d = dw.Drawing(420, 288)
+    frame(d, 8, 6, 196, 226)
+    frame(d, 216, 6, 196, 226)
+    text(d, 106, 30, "造：Exists.intro", 12, INK, bold=True)
+    text(d, 314, 30, "拆：obtain", 12, INK, bold=True)
+
+    box(d, 106, 42, 160, 40, "见证 w")
+    box(d, 106, 94, 160, 40, "证据 h : P w")
+    arrow(d, 106, 82, 106, 94)
+    arrow(d, 106, 134, 106, 164)
+    box(d, 106, 164, 160, 56, "⟨w, h⟩", "∃ x, P x", GREEN_F, GREEN_S,
+        tfamily="'DejaVu Serif', serif")
+
+    box(d, 314, 42, 160, 40, "h : ∃ x, P x")
+    label(d, 314, 112, "拆成两样", 9.5)
+    arrow(d, 314, 82, 266, 148)
+    arrow(d, 314, 82, 362, 148)
+    box(d, 266, 148, 84, 56, "w", "见证", GREEN_F, GREEN_S)
+    box(d, 362, 148, 84, 56, "hw", "证据", GREEN_F, GREEN_S)
+
+    box(d, 210, 246, 384, 32, "造与拆互逆：尖括号里先见证、后证据", None,
+        AMBER_F, AMBER_S, tsize=11.5)
+    emit("d14-exists", d)
+
+
+# ---------------------------------------------------------------- 16
+def fig_clash():
+    d = dw.Drawing(420, 306)
+    box(d, 210, 6, 120, 42, "n : Nat")
+    arrow(d, 210, 48, 112, 80)
+    arrow(d, 210, 48, 308, 80)
+    box(d, 112, 80, 174, 52, "n = 2a", "偶数的写法")
+    box(d, 308, 80, 174, 52, "n = 2b + 1", "奇数的写法")
+    arrow(d, 112, 132, 160, 178)
+    arrow(d, 308, 132, 260, 178)
+    box(d, 210, 178, 356, 72, "2a = 2b + 1",
+        "左边是偶数，右边是奇数：无解", RED_F, RED_S)
+    arrow(d, 210, 250, 210, 264)
+    box(d, 210, 264, 300, 32, "omega 判定：此路不通", None,
+        AMBER_F, AMBER_S, tsize=11.5)
+    emit("d16-clash", d)
+
+
+# ---------------------------------------------------------------- 21
+def fig_chain():
+    d = dw.Drawing(380, 430)
+    label(d, 190, 16, "读法：上层只依赖下层", 10)
+    rows = [
+        ("主定理：√2 不是有理数", "20", RED_F, RED_S),
+        ("核心：p² = 2q² 只有平凡解", "19", BLUE_F, BLUE_S),
+        ("关键：平方偶 ⇒ 底数偶", "18", BLUE_F, BLUE_S),
+        ("守恒：奇数的平方仍奇", "17", GRAY_F, GRAY_S),
+        ("互斥：不能既偶又奇", "16", GRAY_F, GRAY_S),
+        ("分类：任何自然数非偶即奇", "15", GRAY_F, GRAY_S),
+        ("定义：Even / Odd 写成存在量词", "14", GREEN_F, GREEN_S),
+    ]
+    y = 34
+    for i, (title, chap, fill, stroke) in enumerate(rows):
+        d.append(dw.Rectangle(40, y, 300, 42, rx=6, fill=fill,
+                              stroke=stroke, stroke_width=1.15))
+        text(d, 54, y + 26, title, 11.5, INK, anchor="start")
+        text(d, 326, y + 26, chap, 9.5, MUTED, anchor="end")
+        if i < len(rows) - 1:
+            arrow(d, 190, y + 42, 190, y + 54)
+        y += 58
+    emit("d21-chain", d)
+
+
+# ---------------------------------------------------------------- 22
+def fig_loop():
+    d = dw.Drawing(400, 246)
+    box(d, 62, 22, 104, 58, "写证明", "改一条策略", BLUE_F, BLUE_S)
+    box(d, 200, 22, 104, 58, "lake build", "逐文件编译", tmono=True, tsize=11.5)
+    box(d, 338, 22, 104, 58, "#print axioms", "列出依赖公理", tmono=True, tsize=11.5)
+
+    box(d, 338, 156, 104, 58, "改坏一处", "删前提 / 改见证", RED_F, RED_S)
+    box(d, 200, 156, 104, 58, "读报错", "定位未闭合目标", AMBER_F, AMBER_S)
+    box(d, 62, 156, 104, 58, "改回", "恢复并重跑", GREEN_F, GREEN_S)
+
+    arrow(d, 114, 51, 148, 51)
+    label(d, 131, 43, "编译", 9)
+    arrow(d, 252, 51, 286, 51)
+    label(d, 269, 43, "查公理", 9)
+    arrow(d, 338, 80, 338, 156)
+    label(d, 350, 122, "故意", 9, anchor="start")
+    arrow(d, 286, 185, 252, 185)
+    label(d, 269, 176, "报错", 9)
+    arrow(d, 148, 185, 114, 185)
+    label(d, 131, 176, "定位", 9)
+    arrow(d, 62, 156, 62, 80)
+    label(d, 74, 122, "修好", 9, anchor="start")
+    label(d, 200, 122, "一轮验证", 10.5)
+    emit("d22-loop", d)
+
+
+if __name__ == "__main__":
+    fig_inductive()
+    fig_rcases()
+    fig_layers()
+    fig_exists()
+    fig_clash()
+    fig_chain()
+    fig_loop()
