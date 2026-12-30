@@ -96,11 +96,15 @@ example : ¬ (∃ n, Even n ∧ Odd n) := by
   exact odd_not_even ho hn
 ```
 
+- 上面是 Mathlib 写法，下面是 core 写法，两段证的是同一个命题。
+- `rintro ⟨n, hn, ho⟩` 一条命令做三件事：`intro` 搬进假设、`obtain` 拆存在、再拆合取。
+- core 里没有 `rintro`，只能拆成 `intro h` 与 `obtain ⟨n, hn, ho⟩ := h` 两步。
+- 两种写法最后的收尾相同，都是把 `hn : Even n` 与 `ho : Odd n` 交给 `odd_not_even`。
+
 ![rintro 把「引入存在假设」和「拆三层」压成一条命令](assets/d08-rintro.svg)
 
-- 目标 `¬ ∃ n, …` 就是 `(∃ n, …) → False`；`rintro` 先把存在假设搬进来，再立刻拆成 `n`、`hn`、`ho`。
-- 等价的三步是 `intro h`、`obtain ⟨n, hn, ho⟩ := h`、`exact …`。
-- 名字 `hn`、`ho` 由你起；模式顺序必须与 `∃ n, Even n ∧ Odd n` 的分量顺序一致。
+- 图里三个小框 `n`、`hn`、`ho` 就是模式拆出来的三个名字，名字由你起。
+- 模式顺序必须与 `∃ n, Even n ∧ Odd n` 的分量顺序一致，顺序错了会得到类型不匹配。
 - 纸面上说「反设存在这样的 $n$，设它既偶又奇」；Lean 里就是 `rintro ⟨n, hn, ho⟩`。
 
 ## 常用 Mathlib 策略与 core 对照
@@ -136,6 +140,10 @@ require mathlib from git
 -- 文件开头
 import Mathlib
 ```
+
+- 第一个块写进 `lakefile.toml`：`require` 声明依赖，`from git` 表示从仓库拉取。
+- 第二个块写进任何要用 Mathlib 的 `.lean` 文件开头：`import Mathlib` 一次性载入整库。
+- 两步缺一不可：只写 `require` 而忘了 `import`，文件里仍然找不到 Mathlib 的名字。
 
 代价也很明确：
 

@@ -2,6 +2,24 @@
 
 <p class="lede"><a href="01-curry-howard.html">上一章</a>说「命题即类型」。这一章回答更基础的问题：类型本身住在哪，函数类型为什么能表达「对所有」，命题和数据的层级差在哪里。</p>
 
+## 先分清 Prop 与 Type
+
+类型有两个最常用的大类：
+
+- `Prop`：**命题**的类型。`Even n : Prop`，它的值是一份证明。
+- `Type`：**数据类型**的类型。`Nat : Type`，它的值是自然数。
+
+```lean
+#check Nat        -- Nat : Type
+#check Even       -- Even : Nat → Prop
+#check Even 4     -- Even 4 : Prop
+```
+
+- `Nat` 住在一个叫 `Type` 的「大类型」里；`Even` 是一个返回 `Prop` 的函数。
+- `Even 4` 是一个命题，不是数据；它的值（如果有）是一份「4 是偶数」的证明。
+- `x : T` 统一读作「$x$ 是 $T$ 的一个值」：$T$ 是 `Nat` 时 $x$ 是数，$T$ 是 `Prop` 时 $x$ 是命题，$T$ 是 `Even 4` 时 $x$ 是证明。
+- 一句话：==`Prop` 管「要证什么」，`Type` 管「数据是什么」==。
+
 ## Pi：依赖函数，对应全称
 
 Lean 里所有的「对所有」都是**依赖函数类型**，写作 `∀ x : α, β x`：

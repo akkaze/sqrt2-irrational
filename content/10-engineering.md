@@ -67,6 +67,10 @@ end IrrationalTwo
 #check IrrationalTwo.even_or_odd  -- 全名：从外面看
 ```
 
+- `namespace … end` 之间是作用域，`#check` 在作用域内外看到的名字不一样。
+- `#check` 只打印类型，不做任何证明，放在文件的哪一行都能跑。
+- 行尾 `--` 起注释，标出这一行演示的是短名还是全名。
+
 ![命名空间给短名补上前缀，外面看到的是全名](assets/d10-names.svg)
 
 - `namespace IrrationalTwo` 里的 `even_or_odd` 会自动带上 `IrrationalTwo.` 前缀。

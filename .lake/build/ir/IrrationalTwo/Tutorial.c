@@ -13,6 +13,27 @@
 #ifdef __cplusplus
 extern "C" {
 #endif
+lean_object* lean_nat_mul(lean_object*, lean_object*);
+LEAN_EXPORT lean_object* lp_irrational__two_IrrationalTwo_double(lean_object*);
+LEAN_EXPORT lean_object* lp_irrational__two_IrrationalTwo_double___boxed(lean_object*);
+LEAN_EXPORT lean_object* lp_irrational__two_IrrationalTwo_double(lean_object* v_n_1_){
+_start:
+{
+lean_object* v___x_2_; lean_object* v___x_3_; 
+v___x_2_ = lean_unsigned_to_nat(2u);
+v___x_3_ = lean_nat_mul(v___x_2_, v_n_1_);
+return v___x_3_;
+}
+}
+LEAN_EXPORT lean_object* lp_irrational__two_IrrationalTwo_double___boxed(lean_object* v_n_4_){
+_start:
+{
+lean_object* v_res_5_; 
+v_res_5_ = lp_irrational__two_IrrationalTwo_double(v_n_4_);
+lean_dec(v_n_4_);
+return v_res_5_;
+}
+}
 lean_object* initialize_Init(uint8_t builtin);
 lean_object* initialize_Init(uint8_t builtin);
 lean_object* initialize_irrational__two_IrrationalTwo_SqrtTwo(uint8_t builtin);

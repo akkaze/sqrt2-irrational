@@ -10,6 +10,9 @@ namespace IrrationalTwo
 theorem identity (A : Prop) : A → A :=
   fun a => a
 
+/-- 类型的第一作用：约束输入与输出。 -/
+def double (n : Nat) : Nat := 2 * n
+
 /-- 「且」的交换律：交换的是证明的顺序。 -/
 theorem and_swap (A B : Prop) : A ∧ B → B ∧ A :=
   fun h => ⟨h.2, h.1⟩
