@@ -6,7 +6,7 @@
 <title>先认清一段 Lean 代码的骨架 · √2 是无理数</title>
 <meta name="description" content="用 Lean 4 逐步证明 √2 不是有理数的中文教程。">
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
-<meta name="build" content="1798643389">
+<meta name="build" content="1798674321">
 <link rel="stylesheet" href="assets/site.css?v=20261226d">
 </head>
 <body>
@@ -36,6 +36,8 @@
 <ul>
 <li>前四个环节是<strong>人写的</strong>，最后一环是<strong>机器验的</strong>——两者分工明确。</li>
 <li>边上四个标签正好是四个记号：<code>theorem</code>、<code>:</code>、<code>:=</code>、<code>by</code>；<span class="hi">漏掉任何一个都编不过</span>。</li>
+<li>顺序固定：名字与参数在前，要证的命题在后，最后才是证明；<code>:=</code> 之前的一切都算「声明」。</li>
+<li>报错时先判断卡在哪一环：声明写错、命题写错，还是证明没通过，三种改法完全不同。</li>
 <li><strong>关键字</strong> <code>theorem</code>：声明这是一个定理。同族的还有 <code>lemma</code>（等价）、<code>example</code>（不取名，用来试手）、<code>def</code>（定义一个对象而不是命题）。</li>
 <li><strong>名字</strong>：之后引用它时用这个名字。名字是给人和机器看的标签，不影响内容。</li>
 <li><strong>参数与陈述</strong>：冒号前面是参数，冒号后面是<span class="hi">要证的命题</span>。这一段决定了这个定理「说了什么」。</li>
@@ -49,7 +51,7 @@
 <ul>
 <li><code>def</code> 表示「定义」。它引入一个新名字 <code>Even</code>，并把它的含义固定下来。</li>
 <li><code>(n : Nat) : Prop</code> 读作：给一个自然数，返回一个命题。所以 <code>Even</code> 本身不是一个命题，<span class="hi"><code>Even 3</code> 才是命题</span>。</li>
-<li><code>∃ k, n = 2 * k</code> 是「存在某个自然数 <img class="eqi" src="assets/eqi-283.svg" alt="公式">，使 <img class="eqi" src="assets/eqi-284.svg" alt="公式">」。</li>
+<li><code>∃ k, n = 2 * k</code> 是「存在某个自然数 <img class="eqi" src="assets/eqi-288.svg" alt="公式">，使 <img class="eqi" src="assets/eqi-289.svg" alt="公式">」。</li>
 <li>纸面上说「给一个自然数，说它是偶数」；Lean 里就是冒号前后两半：参数写 <code>(n : Nat)</code>，命题写 <code>Even n</code>——冒号前是参数，冒号后是要证的命题，一段声明就是这两半。</li>
 <p>再看奇数，只改了右端：</p>
 </ul>
@@ -57,21 +59,23 @@
 <ul>
 <li>两个定义结构完全对称，这为后面「非奇即偶」的归纳铺好了路。</li>
 <li>注意 <code>2 * k + 1</code> 里乘号的优先级高于加号，所以它确实是「偶数加一」。</li>
+<li><code>Odd</code> 没有定义成「不是偶数」，因为「非奇即偶」正是后面要证的东西，写进定义就把它当成了假设。</li>
+<li>和 <code>Even</code> 一样，<code>Odd</code> 是 <code>Nat → Prop</code> 的函数，<code>Odd 3</code> 才是命题。</li>
 </ul>
 <aside class="note"><b>为什么不用现成的「能被 2 整除」</b><p>核心库里有除法与整除的概念，但它们牵扯到更多引理。<code>∃ k, n = 2 * k</code> 这条定义<strong>只用乘法和存在量词</strong>，展开后就是一句等式，处理起来最省力。形式化里选定义，标准往往是「展开成本最低」，不一定是「最贴近教材」。</p></aside>
 <h2 id="s3">用定义证明第一句话</h2>
 <p>定义摆好，马上就能证一个具体结论：</p>
 <pre data-lang="lean"><code><span class="k">theorem</span> even_zero : <span class="t">Even</span> <span class="n">0</span> := ⟨<span class="n">0</span>, <span class="k">rfl</span>⟩</code></pre>
 <ul>
-<li><code>Even 0</code> 展开是 <code>∃ k, 0 = 2 * k</code>。要证它，得<span class="hi">交出两样东西</span>：一个具体的 <img class="eqi" src="assets/eqi-285.svg" alt="公式">，以及「等式成立」的证明。</li>
+<li><code>Even 0</code> 展开是 <code>∃ k, 0 = 2 * k</code>。要证它，得<span class="hi">交出两样东西</span>：一个具体的 <img class="eqi" src="assets/eqi-290.svg" alt="公式">，以及「等式成立」的证明。</li>
 <li><code>⟨0, rfl⟩</code> 就是这份打包：<code>0</code> 是见证，<code>rfl</code> 证明 <code>0 = 2 * 0</code>（因为 <code>2 * 0</code> 计算出来就是 <code>0</code>）。</li>
 <li>尖括号 <code>⟨ ⟩</code> 是匿名构造子的写法，在这里对应「存在」的引入规则。</li>
-<li>纸面上说「存在某个 <img class="eqi" src="assets/eqi-286.svg" alt="公式"> 使 <img class="eqi" src="assets/eqi-287.svg" alt="公式">，就取 <img class="eqi" src="assets/eqi-288.svg" alt="公式">」；Lean 里就是 <code>⟨0, rfl⟩</code>——尖括号是匿名构造子，先见证后证据，正是「存在」的引入规则。</li>
+<li>纸面上说「存在某个 <img class="eqi" src="assets/eqi-291.svg" alt="公式"> 使 <img class="eqi" src="assets/eqi-292.svg" alt="公式">，就取 <img class="eqi" src="assets/eqi-293.svg" alt="公式">」；Lean 里就是 <code>⟨0, rfl⟩</code>——尖括号是匿名构造子，先见证后证据，正是「存在」的引入规则。</li>
 <p>同理，任何偶数都能由它的见证造出来：</p>
 </ul>
 <pre data-lang="lean"><code><span class="k">theorem</span> even_two_mul (k : <span class="t">Nat</span>) : <span class="t">Even</span> (<span class="n">2</span> * k) := ⟨k, <span class="k">rfl</span>⟩</code></pre>
 <ul>
-<li>这个定理的陈述里带参数 <code>(k : Nat)</code>，意思是「对任意 <img class="eqi" src="assets/eqi-289.svg" alt="公式">」。</li>
+<li>这个定理的陈述里带参数 <code>(k : Nat)</code>，意思是「对任意 <img class="eqi" src="assets/eqi-294.svg" alt="公式">」。</li>
 <li>证明依然是打包：见证就是 <code>k</code> 自己，等式 <code>2 * k = 2 * k</code> 由 <code>rfl</code> 完成。</li>
 <li>读法上，<span class="hi">这条引理几乎是把定义念了一遍</span>。形式化证明里有大量这种「把定义念一遍」的步骤，它们是后面所有推理的落脚点。</li>
 </ul>
@@ -106,6 +110,8 @@
 <ul>
 <li><code>{α : Type}</code> 是隐式参数，调用 <code>foo 3</code> 时不用写 <code>α</code>。</li>
 <li>想显式指定就加 <code>@</code>：<code>@foo Nat 3</code>——<span class="hi">读源码时看到 <code>@</code> 就知道是在关掉推断</span>。</li>
+<li>隐式参数不是「可省略」，而是「由 Lean 负责填」；从上下文推不出来时照样报错。</li>
+<li>写成 <code>(α : Type)</code> 就是显式参数，调用处必须写 <code>foo Nat 3</code>；两种写法读源码都会遇到。</li>
 <p><strong>局部变量与命名空间</strong>。文件开头常见：</p>
 </ul>
 <pre data-lang="lean"><code><span class="k">namespace</span> <span class="t">IrrationalTwo</span>
@@ -113,6 +119,8 @@
 <ul>
 <li><code>namespace</code> 只是给名字加前缀，<code>IrrationalTwo.foo</code> 可以简写成 <code>foo</code>。</li>
 <li><code>variable</code> 声明「本文件后面默认有这些参数」，<span class="hi">不代表已经假设成立</span>。</li>
+<li><code>variable</code> 只在当前文件里生效，直到文件结束或显式的 <code>section … end</code> 收尾。</li>
+<li>初学阶段可以完全不用 <code>variable</code>：把参数逐条写在定理上更直观，读源码时认得它就行。</li>
 <p><strong>三个查询命令</strong>。读代码时随手用：</p>
 <li><code>#check foo</code>：看类型，最快弄清「这个东西是什么」。</li>
 <li><code>#print foo</code>：看定义或证明的完整内容。</li>
